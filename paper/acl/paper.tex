@@ -364,7 +364,29 @@ Deal reached, free (macro-F1) & 1 & 0.873 & \textbf{0.880} & 0.873 \\
 
 \subsection{Cost}
 
-Building a classifier with 100 points costs \$1--5 per run on average and takes 9--16 minutes (Table~\ref{tab:10}). Once built, it costs \$0.07--0.35 per 1,000 records with Jev. The runs in this paper cost about \$1,680 in API calls. Appendix~\ref{app:costs} gives the costs outside the table.
+\textbf{Running the System 1 classifier costs 17--40 times less than having System 2 judge every record} (Table~\ref{tab:s2only}). We compare each task's chosen classifier, run by Jev, with Opus 5.5 answering the zero-shot question for each record itself. The Opus cost is an estimate at list price, from the tokens that Sonnet 5 used on the same prompts, without thinking. Building the classifier costs \$2--7 in API calls, so it pays for itself after about 250 to 1,200 records. At batch price, which is half, Opus still costs 9--20 times as much, and the classifier pays for itself within about 2,500 records.
+
+We did not measure how accurate Opus is in this role. Sonnet 5, given the same zero-shot prompts, scores below the chosen classifiers on five of the six tasks (Tables~\ref{tab:6} and~\ref{tab:8}). That comparison favours the classifiers, which had the user's labels and answers.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{lRRRRR}
+\toprule
+Task & System 2 only & System 1 & Ratio & Build & Break-even \\
+\midrule
+Intents & 10.73 & 0.44 & 25 & 4.69 & 460 \\
+Routing & 4.82 & 0.28 & 17 & 3.30 & 730 \\
+Hate speech & 4.42 & 0.21 & 21 & 4.93 & 1,170 \\
+Persuasion & 6.41 & 0.37 & 17 & 6.64 & 1,100 \\
+Donation & 7.09 & 0.18 & 40 & 1.72 & 250 \\
+Deal & 5.28 & 0.30 & 18 & 4.49 & 900 \\
+\bottomrule
+\end{tabularx}
+\caption{cost in USD per 1,000 records of Opus 5.5 judging every record (estimated) and of Jev running the classifier Opus built with 100 points. Build is the mean cost of the builder and its System 1 calls, without the user's time. Break-even is the number of records after which building is cheaper.}
+\label{tab:s2only}
+\end{table}
+
+Table~\ref{tab:10} gives the full cost of building. With 100 points it averages \$1--5 per run and takes 9--16 minutes, depending on the builder and the strategies. The runs in this paper cost about \$1,650 in API calls. Appendix~\ref{app:costs} gives the costs outside the table.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -373,13 +395,13 @@ Building a classifier with 100 points costs \$1--5 per run on average and takes 
 Setting & Runs & Builder & Simulated user & System 1 while building & Total to build & Minutes & Final classifier, per 1,000 records \\
 \midrule
 Budgeted, Opus (cross-model) & 9 & 2.40 & 0.01 & 3.02 & 5.43 & 15.7 & 0.34 \\
-Budgeted, Sonnet (cross-model) & 9 & 0.72 & 0.12 & 0.68 & 1.52 & 10.8 & 0.16 \\
-Budgeted, Haiku (cross-model) & 9 & 0.47 & 0.28 & 0.25 & 1.01 & 9.0 & 0.07 \\
-Budgeted, Opus (cross-strategy) & 90 & 1.58 & 0.31 & 1.44 & 3.34 & 11.7 & 0.24 \\
-Budgeted, Opus, interview lean & 18 & 2.14 & 0.28 & 1.75 & 4.17 & 12.2 & 0.24 \\
+Budgeted, Sonnet (cross-model) & 9 & 0.72 & 0.09 & 0.68 & 1.49 & 10.8 & 0.16 \\
+Budgeted, Haiku (cross-model) & 9 & 0.47 & 0.23 & 0.25 & 0.95 & 9.0 & 0.07 \\
+Budgeted, Opus (cross-strategy) & 90 & 1.58 & 0.25 & 1.44 & 3.28 & 11.7 & 0.24 \\
+Budgeted, Opus, interview lean & 18 & 2.14 & 0.22 & 1.75 & 4.12 & 12.2 & 0.24 \\
 Budgeted, Opus, rules only & 5 & 2.30 & --- & 3.07 & 5.37 & 12.7 & 0.35 \\
-Budgeted, Opus, 50 points & 24 & 1.30 & 0.13 & 1.56 & 2.99 & 15.2 & 0.25 \\
-Budgeted, Opus, 200 points & 24 & 3.10 & 0.20 & 6.26 & 9.55 & 58.3 & 0.42 \\
+Budgeted, Opus, 50 points & 24 & 1.30 & 0.11 & 1.56 & 2.97 & 15.2 & 0.25 \\
+Budgeted, Opus, 200 points & 24 & 3.10 & 0.16 & 6.26 & 9.52 & 58.3 & 0.42 \\
 All labels, Opus & 6 & 1.93 & --- & 6.09 & 8.02 & 19.6 & 0.25 \\
 All labels, Sonnet & 3 & 0.71 & --- & 3.14 & 3.85 & 8.7 & 0.12 \\
 All labels, Haiku & 3 & 0.55 & --- & 5.06 & 5.61 & 11.7 & 0.12 \\
@@ -391,17 +413,25 @@ All labels, Haiku & 3 & 0.55 & --- & 5.06 & 5.61 & 11.7 & 0.12 \\
 
 \section{Discussion: monitoring and updating}
 
-The experiments measure building, but System 2's job continues after a classifier is deployed. Its inputs drift, the user's definition changes, and errors surface that no building set contained. Three properties of NL classifiers make this part of the job tractable for an agent. First, monitoring can reuse the building strategies as sampling policies over the live stream: uncertainty sampling surfaces records near the decision boundary, a random audit estimates the current accuracy without bias, and running two versions side by side surfaces the records on which an edit would change the outcome. Our results suggest that no single policy is enough: on routing, a confidently wrong intent-to-team assignment never looks uncertain, so a monitor that only follows uncertainty would miss it, and an audit or a direct question would find it. Second, an update is an edit to a readable definition. When the user says that a kind of message now goes to another team, the agent changes one entry of the team map; a fine-tuned encoder would need labelled examples of the change and a retraining run before it applied the new rule. Third, the agent can judge its own classifier when it has a development set of a few hundred labels (\S{}6.1), which gives it a basis for deciding when to escalate to the user and when to stop. Measuring this loop, with drifting streams and users whose definitions change, is future work.
+We measure only how classifiers are built, but System 2's job continues after deployment: inputs drift, the user's definition changes, and new errors appear. NL classifiers should make this easier in two ways.
+
+\textbf{Monitoring} can reuse the building strategies on live data. Uncertainty sampling finds records near the decision boundary, and a random audit estimates current accuracy. Our routing results suggest using both, because confident mistakes never look uncertain.
+
+\textbf{Updating} is an edit to a readable definition. When a kind of message moves to another team, the agent changes one entry, while a fine-tuned encoder needs new labels and retraining.
+
+Testing this loop, with drifting data and changing definitions, is future work.
 
 \section*{Limitations}
 
 \textbf{The user is simulated.} Every answer comes from Claude Opus 5.5 holding the guideline, a note on how the labels apply it and a labelled sample. What the user knows matters: with an earlier version that lacked the note, answers about edge cases were often stricter than the labels, and builders that followed them lost accuracy. We therefore reran every run that had asked a question. A real user answers less consistently, may not know how their own labels apply the policy, and does not price questions by a fixed rubric. The simulated user is from the same model family as the builders, which may make its answers easier for them to use. We did not run a study with people.
 
-\textbf{Strategy selection is noisy.} We choose each task's strategy on a validation split of 100 to 224 records, and the strategies often differ by less than the spread between runs of one strategy. Validation and test agree on four of six tasks, and where they disagree the cost is small, but the ranking of close strategies should not be read as settled. The pilot, which narrowed the strategies we tried, compared them on test, and the transfer runs of Table~\ref{tab:9} were chosen before the full cross-strategy experiment. With three runs per cell, a permutation test over runs cannot go below p = 0.05, and the all-labels results are single runs.
+\textbf{The kinds of task are our interpretation.} We named the four kinds of task after seeing the results, and principles and preferences are each represented by one task. The link between kind of task and best strategy needs testing on more tasks.
+
+\textbf{Strategy selection is noisy.} The strategies often differ by less than the spread between runs of one strategy, so the ranking of close strategies should not be read as settled. Validation and test agree on the best strategy on four of the six tasks. The pilot, which narrowed the strategies we tried, compared them on test. The all-labels results are single runs.
 
 \textbf{The tasks are few and public.} We study six English tasks with one System 1 model used while building. Five come from public corpora that the builders may have seen in training; routing, whose mapping is our own, is the only task where the definition cannot have been memorised. Our hate speech splits are drawn from the official test set and are not comparable with published results.
 
-\textbf{The harness had faults.} Until we found it, a crash in the hook that checks each tool call let calls whose arguments it could not parse run unchecked: 511 of 8,790 tool calls in 188 runs. We checked all of them afterwards with a script that searches for access to the labelled data, the task files or other runs, and read the calls it flagged; none had accessed any of these. Seven runs that failed on network errors were rerun from scratch. Some runs that only bought labels were kept from earlier rounds with an earlier simulated user, since label requests return the same gold labels under every version.
+\textbf{The harness had a fault.} A crash in the hook that checks each tool call let some calls run unchecked. We audited all of them afterwards and found none that had accessed the labelled data, the task files or other runs (Appendix~\ref{app:harness}).
 
 \bibliography{references}
 
@@ -493,6 +523,11 @@ Donation outcome & Uncertainty & 0.731 & 0.725 & 0 / 4--22 \\
 \section{Other costs}
 \label{app:costs}
 
-Writing the simulated user's note on how the labels apply the policy cost \$6--25 per task, once. Fine-tuning RoBERTa-base took from a minute to five hours on one M4 Max GPU, depending on the task. Luna costs two to four times as much per record as Jev on the zero-shot and all-labels classifiers.
+Writing the simulated user's note on how the labels apply the policy cost \$5--20 per task, once. Fine-tuning RoBERTa-base took from a minute to five hours on one M4 Max GPU, depending on the task. Luna costs two to four times as much per record as Jev on the zero-shot and all-labels classifiers.
+
+\section{Harness faults and reruns}
+\label{app:harness}
+
+The hook that checks each tool call crashed on calls whose arguments it could not parse, and until we found the fault those calls ran unchecked: 511 of 8,790 tool calls in 188 runs. We checked all of them with a script that searches for access to the labelled data, the task files or other runs, and read the calls it flagged. Seven runs that failed on network errors were rerun from scratch. Some runs that only bought labels were kept from earlier rounds with an earlier simulated user, since label requests return the same gold labels under every version.
 
 \end{document}

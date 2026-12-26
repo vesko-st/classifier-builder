@@ -22,7 +22,7 @@ from common import ROOT, RUNS_DIR
 
 HARNESS = RUNS_DIR / "_harness"
 # USD per 1M input / output tokens; log entries without a model are from the Sonnet 5 simulated user.
-USER_RATES = {"claude-sonnet-5": (2.0, 10.0), "claude-opus-5-5": (5.0, 25.0)}
+USER_RATES = {"claude-sonnet-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
 JEV_RATE = 0.042  # USD per 1M input tokens
 
 
