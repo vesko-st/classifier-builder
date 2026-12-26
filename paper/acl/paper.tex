@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-Agentic systems often use a reasoning model both as the controller and as the worker that performs repeatable judgements, spending its compute on work a fast classifier could do. We argue that such classifiers should act as the agent's System 1, with the agent as System 2 that builds, monitors and updates them. A fine-tuned classifier could fill this role, but its decision rule is hidden in its weights, and changing it means relabelling and retraining. A natural-language (NL) classifier, composed of questions put to a small judgement model such as Jev, can be read and edited by the agent and its user. We first ask whether agent-built NL classifiers are as effective as fine-tuned ones: given the same training labels, an Opus builder matches or beats RoBERTa fine-tuned on them on all six of our tasks, and its classifiers keep their scores, unchanged, when three other System 1 models answer their questions, including one forty times as expensive. We then study the more common case for an agent, where no labelled data exists: the agent receives a brief description and unlabelled data, and spends a budget of a simulated user's time on labels and on questions about the definition. With 100 points, about 50 labels, it beats zero-shot wherever the user has something to teach, and on two tasks it beats an encoder fine-tuned on twenty times as many labels. The best strategy, chosen on a validation split, depends on where the missing knowledge lies: labels turned into rules suffice when the definition shows in the text or in the labels, and fail when it is a private policy that must be probed with questions. Builder capability matters at every step: Sonnet trails Opus, Haiku trails both, and Haiku gains nothing from plentiful labels, suggesting that acting on evidence, more than access to it, limits what an agent can build.
+Agentic systems often use a reasoning model both as the controller and as the worker that performs repeatable judgements, spending its compute on work a fast classifier could do. We argue that such classifiers should act as the agent's System 1, with the agent as System 2 that builds, monitors and updates them. A fine-tuned classifier could fill this role, but its decision rule is hidden in its weights, and changing it means relabelling and retraining. A natural-language (NL) classifier, composed of questions put to a small judgement model such as Jev, can be read and edited by the agent and its user. We first ask whether agent-built NL classifiers are as effective as fine-tuned ones: given the same training labels, an Opus builder matches or beats RoBERTa fine-tuned on them on all six of our tasks, and its classifiers keep their scores, unchanged, when three other System 1 models answer their questions, including one forty times as expensive. We then study the more common case for an agent, where no labelled data exists: the agent receives a brief description and unlabelled data, and spends a budget of a simulated user's time on labels and on questions about the definition. With 100 points, about 50 labels, it beats zero-shot wherever the user has something to teach, and on two tasks it beats an encoder fine-tuned on twenty times as many labels. In our tasks, the best strategy, chosen on a validation split, depends on the nature of the task: asking works best when the user follows a principle they can state, and labelling uncertain examples when the task turns on preferences that are easier to show. Builder capability matters at every step: Sonnet trails Opus, Haiku trails both, and Haiku gains nothing from plentiful labels, suggesting that acting on evidence, more than access to it, limits what an agent can build.
 \end{abstract}
 
 \section{Introduction}
@@ -42,7 +42,7 @@ In this paper, we explore whether a highly capable model given an NL classifier 
 \item \textbf{RQ3:} which interview strategies work well, and does the answer depend on the task?
 \end{itemize}
 
-We find that a frontier model can use an NL classifier effectively as a System 1 routine. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. With a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. The best strategy depends on the task: labelling a few uncertain examples is usually enough, but when the task follows a private policy, it is better to ask the user about it. We also find that other available options can play the role of System 1 with little difference in accuracy, but the System 2 model matters: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
+We find that a frontier model can use an NL classifier effectively as a System 1 routine. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. With a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. In our tasks, the best strategy depends on the nature of the task: when the user follows a principle they can state, it is better to ask, and when the task turns on preferences that are easier to show, it is better to label a few uncertain examples. We also find that other available options can play the role of System 1 with little difference in accuracy, but the System 2 model matters: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
 
 We start with a review of related work in Section 2. Section 3 formulates budgeted building with a simulated user, and Section 4 describes the toolkit and builder. We describe the experiments in Section 5 and discuss the results in Section 6. Finally, we conclude with a discussion of monitoring and updating deployed classifiers as part of a functioning agentic system in Section 7, followed by the limitations of this study.
 
@@ -54,7 +54,7 @@ We start with a review of related work in Section 2. Section 3 formulates budget
 
 \textbf{Prompt optimisation.} Methods that search over instructions, such as APE, ProTeGi, OPRO and DSPy, improve a prompt against a labelled set \citep{zhou2023ape,pryzant2023automatic,yang2024opro,khattab2024dspy}. Our setting with every training label is closest to this work, with a general agent in place of a fixed search procedure. Without labels, these methods have nothing to optimise against, and the builder must first acquire the evidence.
 
-\textbf{Active learning, machine teaching and elicitation.} Active learning chooses which examples a person should label \citep{settles2009active}, and some variants also ask the annotator about features, at a different cost \citep{raghavan2006active,druck2009active}. Machine teaching shifts the focus to how a person transfers a concept to a learner \citep{simard2017machine}. Closest to our setting, language models have been used to elicit a user's preferences by asking open questions as well as for labels \citep{li2023eliciting}, motivated by the ambiguity of tasks specified in a few words \citep{tamkin2023task}. We study the same trade-off between labels and questions when the learner is an agent that must also encode what it learns in a classifier, and compare strategies for it on tasks where the missing knowledge lies in different places.
+\textbf{Active learning, machine teaching and elicitation.} Active learning chooses which examples a person should label \citep{settles2009active}, and some variants also ask the annotator about features, at a different cost \citep{raghavan2006active,druck2009active}. Machine teaching shifts the focus to how a person transfers a concept to a learner \citep{simard2017machine}. Closest to our setting, language models have been used to elicit a user's preferences by asking open questions as well as for labels \citep{li2023eliciting}, motivated by the ambiguity of tasks specified in a few words \citep{tamkin2023task}. We study the same trade-off between labels and questions when the learner is an agent that must also encode what it learns in a classifier, and compare strategies for it on different kinds of task.
 
 \textbf{Few-shot text classification.} With a few dozen labels, contrastive fine-tuning of sentence encoders is a strong baseline \citep{tunstall2022setfit}. We compare against RoBERTa \citep{liu2019roberta} fine-tuned on 50 labels, about what our budget buys, and on every training label.
 
@@ -94,27 +94,27 @@ The builder's tools run a classifier, buy labels, ask questions, score and compa
 
 \subsection{Tasks and data}
 
-We pick six tasks that differ in how much the user can teach the builder, from intents that the class names already explain to outcomes that no definition decides (Table~\ref{tab:1}). Three judge single messages and three judge conversations.
+We pick six tasks of four kinds (Table~\ref{tab:1}). Some rest on knowledge the builder already shares with the user, some on a principle the user can state, some on the user's preferences, and some on an outcome that no definition decides. Three judge single messages and three judge conversations.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{>{\hsize=1.05\hsize}L>{\hsize=1.05\hsize}Llrl>{\hsize=.9\hsize}L}
 \toprule
-Task & Input & Classes & Pool / val / test & Zero-shot (test) & Where the builder can learn the definition \\
+Task & Input & Classes & Pool / val / test & Zero-shot (test) & Kind of task \\
 \midrule
-Banking77 intents \citep{casanueva2020efficient} & a customer message & 77 & 1,000 / 200 / 3,080 & 80.2\% acc & mostly from the text \\
-Banking77 routing & a customer message & 6 teams & 1,000 / 200 / 3,080 & 73.7\% acc & from the user: a private mapping of intents to teams \\
-Hate speech (HatEval \citep{basile2019semeval}) & a tweet & 2 & 1,000 / 200 / 1,766 & 0.741 macro-F1 & from the user: an unstated annotation policy \\
-Persuasion strategy (Persuasion for Good \citep{wang2019persuasion}) & a persuader's message with the dialogue so far & 18 & 1,002 / 224 / 1,517 & 0.455 macro-F1 & from the user: a scheme defined by its annotation manual \\
-Donation outcome (Persuasion for Good) & a whole charity-solicitation dialogue & 2 & 500 / 100 / 417 & 0.733 macro-F1 & nowhere: the label is an outcome \\
-Deal reached (CraigslistBargain \citep{he2018decoupling}) & a price negotiation without the formal offer and accept events & 2 & 1,000 / 200 / 582 & 0.889 macro-F1 & nowhere: the label is an outcome, and zero-shot is near the ceiling \\
+Banking77 intents \citep{casanueva2020efficient} & a customer message & 77 & 1,000 / 200 / 3,080 & 80.2\% acc & shared knowledge: informative class names \\
+Banking77 routing & a customer message & 6 teams & 1,000 / 200 / 3,080 & 73.7\% acc & principle: a private mapping of intents to teams \\
+Hate speech (HatEval \citep{basile2019semeval}) & a tweet & 2 & 1,000 / 200 / 1,766 & 0.741 macro-F1 & preference: judgement calls under an unstated policy \\
+Persuasion strategy (Persuasion for Good \citep{wang2019persuasion}) & a persuader's message with the dialogue so far & 18 & 1,002 / 224 / 1,517 & 0.455 macro-F1 & shared knowledge: mostly familiar persuasion strategies \\
+Donation outcome (Persuasion for Good) & a whole charity-solicitation dialogue & 2 & 500 / 100 / 417 & 0.733 macro-F1 & outcome \\
+Deal reached (CraigslistBargain \citep{he2018decoupling}) & a price negotiation without the formal offer and accept events & 2 & 1,000 / 200 / 582 & 0.889 macro-F1 & outcome, with zero-shot near the ceiling \\
 \bottomrule
 \end{tabularx}
 \caption{tasks. Zero-shot is the classifier built from the task description and class names alone.}
 \label{tab:1}
 \end{table*}
 
-\textbf{Banking77 intents} has informative class names, and the difficulty is separating near-synonyms such as a pending card payment and a pending transfer. \textbf{Banking77 routing} sends the same messages to six support teams by a private mapping of our own, which includes some counter-intuitive assignments. \textbf{Hate speech} labels follow a policy restricted to hate against women and immigrants, but the builder is told only that they follow ``our annotation policy for hate speech''. In \textbf{persuasion strategy} the definitions are the difficulty: citing the charity's track record, for example, counts as a credibility appeal rather than a logical one. In \textbf{donation outcome} no definition decides whether the persuadee gave, so any gain has to come from labels. \textbf{Deal reached} is nearly solved zero-shot and tests whether builders know when to stop.
+\textbf{Banking77 intents} has informative class names, and the difficulty is separating near-synonyms such as a pending card payment and a pending transfer. \textbf{Banking77 routing} sends the same messages to six support teams by a private mapping of our own, which includes some counter-intuitive assignments. \textbf{Hate speech} labels follow a policy restricted to hate against women and immigrants, but the builder is told only that they follow ``our annotation policy for hate speech''. \textbf{Persuasion strategy} has mostly familiar classes, but its annotation manual settles some boundaries by convention: citing the charity's track record, for example, counts as a credibility appeal rather than a logical one. In \textbf{donation outcome} no definition decides whether the persuadee gave, so any gain has to come from labels. \textbf{Deal reached} is nearly solved zero-shot and tests whether builders know when to stop.
 
 We write each task's description and private guideline from the corpus's annotation instructions, keeping the description as brief as a request to an assistant. Appendix~\ref{app:data} describes the splits.
 
@@ -254,7 +254,7 @@ Builder cost per run (USD) & 2.40 & 0.72 & 0.47 \\
 
 \subsection{RQ3: which interview strategies work}
 
-\textbf{The best strategy depends on where the definition can be learned} (Table~\ref{tab:6}). On routing, only the user knows the mapping, and it is the one task where validation picks a strategy built around asking. On hate speech, the policy can be learned from labels: the two uncertainty strategies score 0.816 and 0.818, against at most 0.801 for the others. On Banking77 intents and persuasion strategy, all six strategies end within about a point or 0.02 macro-F1 of each other.
+\textbf{The best strategy depends on the nature of the task} (Table~\ref{tab:6}). A builder can learn what the user wants in two ways: as principles, which the user states when asked, or from preferences, which show in how the user labels examples. Our tasks differ in which of the two works.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -275,9 +275,13 @@ Interview, lean & 86.3 & 0.799 & 0.600 & 93.2 & 0.720 & 0.853 \\
 \label{tab:6}
 \end{table*}
 
-\textbf{Uncertainty sampling misses confident mistakes.} On routing, every run of the two uncertainty strategies scored 84.6--89.8\%, and every run of the other four scored 91.9--94.9\%. Uncertainty sampling labels records the classifier is unsure about, but a surprising team assignment sends a whole intent to the wrong team with confidence, so its records never look uncertain. Asking which team handles each kind of message finds these mistakes.
+\textbf{Principles: ask.} Routing follows a mapping from intents to teams, which the user can state but the messages do not reveal. It is the one task where validation picks a strategy built around asking. Every run of the two uncertainty strategies, which learn from labels, scored 84.6--89.8\%, and every run of the other four scored 91.9--94.9\%. Uncertainty sampling labels records the classifier is unsure about, but a surprising team assignment sends a whole intent to the wrong team with confidence, so its records never look uncertain. Asking which team handles each kind of message finds these mistakes.
 
-\textbf{Questions can hurt when there is nothing to learn.} On deal reached, the two uncertainty strategies match zero-shot (0.886--0.890), while the others end at 0.846--0.871. In all three lean-interview runs, the version saved right after the user's answers scored 0.015--0.051 below the one before.
+\textbf{Preferences: label.} Hate speech turns on judgement calls, such as when an insult or a slogan becomes hate, which we expect to be easier to show than to state. Here the two uncertainty strategies score 0.816 and 0.818, against at most 0.801 for the others.
+
+\textbf{Shared knowledge: either.} On Banking77 intents and persuasion strategy, the builder already knows most of what the classes mean, and all six strategies end within about a point or 0.02 macro-F1 of each other.
+
+\textbf{Outcomes: neither.} Whether someone donated or a deal closed is a fact, with no principle or preference behind it. No strategy beats zero-shot by more than 0.001 on average, and questions can hurt: on deal reached, the two uncertainty strategies match zero-shot (0.886--0.890), while the others end at 0.846--0.871. In all three lean-interview runs, the version saved right after the user's answers scored 0.015--0.051 below the one before.
 
 \textbf{Classifiers do not need pasted examples.} The uncertainty strategy tells builders to add labelled texts as examples. On five tasks we also ran it under the rules-only constraint, which forbids this, and each run scored at or above the average of the three unconstrained runs (Appendix~\ref{app:rules}). With one run per task, this shows that examples are not needed, not that rules are better.
 
@@ -432,7 +436,7 @@ Snapshot & save a version with an estimate of its score & free \\
 \section{Data}
 \label{app:data}
 
-The grouping of tasks by where the builder can learn the definition (Table~\ref{tab:1}) came from the pilot on Banking77 intents and hate speech; we placed the other four tasks before running any budgeted builder on them.
+We named the four kinds of task in Table~\ref{tab:1} after seeing the results. Our original grouping, fixed before running any budgeted builder on the four tasks added after the pilot, asked where the builder could learn the definition: from the text (Banking77 intents), from the user (routing, hate speech and persuasion strategy) or nowhere (the two outcomes). The new grouping splits the second group into principles and preferences, and moves persuasion strategy to shared knowledge because most of its gain was already in the first draft. Principles and preferences are each represented by one task, so the link between kind of task and best strategy is a hypothesis for further tests.
 
 Splits are stratified, deduplicated and fixed by seed. Banking77 draws the pool and validation split from the official training split and tests on the official test set. HatEval (SemEval-2019 Task 5, English) comes from TweetEval \citep{barbieri2020tweeteval}; its official test set is shifted from its training distribution, so we draw all three splits from the test set, and our scores are not comparable with published HatEval results. Persuasion strategy is split by dialogue, and deal reached tests on the corpus's validation split.
 
