@@ -208,7 +208,7 @@ Deal reached (macro-F1) & 4,947 & 0.889 & --- & 0.886 & 0.889 & \textbf{0.896} &
 
 \subsection{RQ2: building from a user interview}
 
-\textbf{Without labels, Opus beats zero-shot wherever the user has something to teach} (Table~\ref{tab:4}). On Banking77 intents, routing, hate speech and persuasion strategy, the final classifier with the strategy chosen on validation beats zero-shot in every run, by 6.1 points, 20.3 points, 0.077 and 0.158 on average, closing 52\%, 85\%, 94\% and 98\% of the gap to the all-labels builder. With a budget worth about 50 labels, it beats RoBERTa fine-tuned on all 1,000 on hate speech and persuasion strategy in every run, while RoBERTa fine-tuned on 50 labels is far behind on every task. The encoder needs labels to learn what the classes mean; the builder brings that knowledge and uses labels to learn where the user draws the lines.
+\textbf{Without labels, Opus beats zero-shot wherever the user has something to teach} (Table~\ref{tab:4}). It does so in every run on Banking77 intents, routing, hate speech and persuasion strategy, and closes 52\%, 85\%, 94\% and 98\% of the gap between zero-shot and the all-labels builder. On hate speech and persuasion strategy, every run also beats RoBERTa fine-tuned on about 1,000 labels. RoBERTa fine-tuned on 50 labels is far behind on all three tasks where we ran it: the encoder needs labels to learn what the classes mean, while the builder uses them to learn where the user draws the lines.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -228,11 +228,11 @@ Deal reached & macro-F1 & Uncertainty + rules & 0.889 & 0.864 & 0.886 (0.865--0.
 \label{tab:4}
 \end{table*}
 
-\textbf{Where the gain comes from depends on the task.} On Banking77 intents, the first draft, written from the description and the pool, closes 3.9 of the 6.1 points, and on persuasion strategy first drafts already reach 0.600--0.611 from the builder's knowledge of the scheme, close to the final 0.613. On hate speech the gain comes from labels: first drafts close 0.027 of the 0.077, and rules drawn from about 50 labels supply the rest. On routing, the chosen strategy asks about the mapping before its first draft, and those 25--30 points of questions bring it from 73.7\% to 92.9\%; the labels that follow add a point.
+\textbf{What produces the gain depends on the task.} On Banking77 intents and persuasion strategy, most of it is already in the first draft, before the builder has spent any points. On routing it comes from asking: the chosen strategy asks about the mapping before drafting, and its first draft scores 92.9\% against 73.7\% for zero-shot. On hate speech it comes mostly from labels, which take the score from 0.768 to 0.818.
 
-\textbf{Where no definition decides the label, building does not help.} No run beats zero-shot on donation outcome by more than 0.001. On deal reached, where zero-shot already scores 0.889, one of three runs beats it and two end below it. When the zero-shot classifier is already good, building mainly adds the risk of moving it.
+\textbf{Where no definition decides the label, building does not help.} On donation outcome and deal reached, the average final score is slightly below zero-shot. When zero-shot is already good, building mainly risks making it worse.
 
-\textbf{Building gets worse with each smaller builder.} With the strategy chosen for Opus, Sonnet 5.5 trails Opus 5.5 on all three cross-model tasks (Table~\ref{tab:5}), by 2.3 points on Banking77 intents, 0.023 macro-F1 on hate speech and 0.040 on persuasion strategy, and Haiku 4.5 trails Sonnet by a further 4.4 points, 0.073 and 0.036. Every pairwise difference is significant over test records (paired bootstrap p < 0.001). Over runs, every Opus run beats every Haiku run on all three tasks and every Sonnet run on Banking77 intents and persuasion strategy (permutation p = 0.05, the minimum with three runs); one Sonnet run on hate speech scores above all three Opus runs (p = 0.2). Haiku's mean ends below zero-shot on Banking77 intents and hate speech. The smaller builders do not follow the strategy as written: Opus asked a question in one of its nine runs, Sonnet in eight and Haiku in six, spending up to 40 points on them. Haiku also kept fewer revisions, one to four snapshots against four to eight for Opus, and in three of its nine runs saved its first snapshot only after spending 65--100 points. Its estimates of its own score were off by 0.059 on average, against 0.04 for the larger builders.
+\textbf{Smaller builders build worse classifiers} (Table~\ref{tab:5}). With the same strategy and budget, Opus beats Sonnet and Sonnet beats Haiku on all three tasks, and every difference is significant over test records (p < 0.001). Over runs, Opus's lead over Haiku is as clear as three runs allow (p = 0.05), but one Sonnet run on hate speech beats all three Opus runs. Haiku ends below zero-shot on Banking77 intents and hate speech. The smaller builders also asked more: Sonnet asked questions in eight of its nine runs and Haiku in six, against one for Opus.
 
 \begin{table}[t]
 \centering\small
@@ -254,7 +254,7 @@ Builder cost per run (USD) & 2.40 & 0.72 & 0.47 \\
 
 \subsection{RQ3: which interview strategies work}
 
-\textbf{The best strategy depends on where the missing knowledge lies} (Table~\ref{tab:6}). On Banking77 intents, whose meaning is in the text, the six strategies end within a point of one another (85.9--86.9\%); validation picks free, and uncertainty sampling is highest on test. On hate speech, where the labels follow a policy the builder cannot infer, the policy shows in the labels: uncertainty sampling (0.816) and uncertainty + rules (0.818) learn it almost entirely from labels, with a single 10-point question across their six runs, and beat every other strategy (0.789--0.801). On persuasion strategy, a scheme the builder largely knows, the strategies span 0.593--0.613, close to the spread between repeats of one strategy. Only on routing does validation pick a strategy built around asking the user. Validation picks the strategy with the best test mean on four of the six tasks; on Banking77 intents and deal reached its choice is within 0.6 points and 0.004 macro-F1 of the best.
+\textbf{The best strategy depends on where the definition can be learned} (Table~\ref{tab:6}). On routing, only the user knows the mapping, and it is the one task where validation picks a strategy built around asking. On hate speech, the policy can be learned from labels: the two uncertainty strategies score 0.816 and 0.818, against at most 0.801 for the others. On Banking77 intents and persuasion strategy, all six strategies end within about a point or 0.02 macro-F1 of each other.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -275,32 +275,12 @@ Interview, lean & 86.3 & 0.799 & 0.600 & 93.2 & 0.720 & 0.853 \\
 \label{tab:6}
 \end{table*}
 
-\textbf{On routing, the strategies that probe the private mapping win.} Every run of free, policy first and policy with labels first scored 92.0--94.9\%, and every run of uncertainty and uncertainty + rules scored 84.6--89.8\% (permutation test over 15 runs, p < 0.001). The better strategies ask which team gets each kind of message, or buy one label for each intent whose team the builder cannot guess. Uncertainty sampling instead buys the records on which the classifier is torn between two teams, but a counter-intuitive assignment sends a whole intent to the wrong team with confidence, so its records never look uncertain. Questions about the routing rules lift a first draft from 78--81\% to 92--94\% in one step, and policy with labels first, which asks such questions before its first draft and then checks it against random labels, finishes highest, at 94.0\%.
+\textbf{Uncertainty sampling misses confident mistakes.} On routing, every run of the two uncertainty strategies scored 84.6--89.8\%, and every run of the other four scored 91.9--94.9\%. Uncertainty sampling labels records the classifier is unsure about, but a surprising team assignment sends a whole intent to the wrong team with confidence, so its records never look uncertain. Asking which team handles each kind of message finds these mistakes.
 
-\textbf{Where nothing is left to learn, questions can hurt.} On donation outcome no strategy beats zero-shot on average. On deal reached the label-driven strategies are level with zero-shot (0.886--0.890), while the strategies that ask end at 0.846--0.871. Each lean-interview run saved a snapshot right after the user's answers, and each of those snapshots scored 0.015--0.051 below the draft before it: the answers about borderline negotiations moved a boundary that was already in the right place. Policy with labels first fares worst because it asks before it drafts: its first drafts, written from the answers, score 0.819--0.861, and no later snapshot in its three runs climbs above 0.861.
+\textbf{Questions can hurt when there is nothing to learn.} On deal reached, the two uncertainty strategies match zero-shot (0.886--0.890), while the others end at 0.846--0.871. In all three lean-interview runs, the version saved right after the user's answers scored 0.015--0.051 below the one before.
 
-\textbf{The simulated user shaped the conclusions.} Our first simulated user answered from the guideline and the 150-record sample alone. Its answers about edge cases were stricter than its own labels, as annotation guidelines often are stricter than annotators, and builders that followed them paid for it: on hate speech, builders that mirrored the answers fell to 0.61--0.68 macro-F1 before recovering with labels, and on deal reached policy first ended at 0.832. Writing the note of Section 3 removed most of these conflicts, and we reran every run that asked a question. The gap between policy first and pure uncertainty on routing grew, but the lead of policy first on hate speech, 0.813 against 0.790 for uncertainty + rules under the first user, reversed. A simulated user that knows only the written definition rewards builders for trusting labels over answers; one that knows how the labels apply it does not.
+\textbf{Classifiers do not need pasted examples.} The uncertainty strategy tells builders to add labelled texts as examples. On five tasks we also ran it under the rules-only constraint, which forbids this, and each run scored at or above the average of the three unconstrained runs (Appendix~\ref{app:rules}). With one run per task, this shows that examples are not needed, not that rules are better.
 
-\textbf{Classifiers do not need pasted examples.} The uncertainty strategy tells builders to add the texts they label as examples, and 1 to 50 pool records per run share a six-word run with the final definition. Under the rules-only constraint, which forbids this (Table~\ref{tab:7}), every builder kept pool text out of its classifier, and every rules-only run scored at or above the mean of the three unconstrained runs. With one rules-only run per cell, the conclusion is that examples are not needed, not that rules are better.
-
-\begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{lLRLR}
-\toprule
-Task & Strategy & Rules only & Without constraint & Records copied (rules only / without) \\
-\midrule
-Persuasion strategy & Uncertainty & 0.615 & 0.613 & 0 / 31--41 \\
-Deal reached & Uncertainty & 0.904 & 0.890 & 0 / 1--31 \\
-Banking77 intents & Uncertainty & 87.5 & 86.9 & 0 / 21--50 \\
-Banking77 routing & Uncertainty & 87.7 & 87.4 & 0 / 32--44 \\
-Donation outcome & Uncertainty & 0.731 & 0.725 & 0 / 4--22 \\
-\bottomrule
-\end{tabularx}
-\caption{the rules-only constraint against the same strategy without it, Opus builders, 100 points, one rules-only run per cell against the mean and range of the three unconstrained runs of Table~\ref{tab:6}. Records copied are pool records sharing a six-word run with the final definition. Five further matched runs, with strategies that ask questions, used the earlier simulated user and are omitted.}
-\label{tab:7}
-\end{table*}
-
-In short, the budget should go to the definition when the definition is what the builder lacks and labels cannot reveal it cheaply, as with routing's private mapping. Where a policy shows in the labels, as on hate speech, rules drawn from labels do better than questions. When the builder already knows the definition, or no definition decides the label, most strategies add little after a good first draft, questions can move a boundary that was already right, and none of our strategies encodes when to stop.
 
 \subsection{Budget}
 
@@ -411,7 +391,7 @@ The experiments measure building, but System 2's job continues after a classifie
 
 \section*{Limitations}
 
-\textbf{The user is simulated.} Every answer comes from Claude Opus 5.5 holding the guideline, a note on how the labels apply it and a labelled sample, and Section 6.3 shows that what the simulated user knows changes which strategies win. A real user answers less consistently, may not know how their own labels apply the policy, and does not price questions by a fixed rubric. The simulated user is from the same model family as the builders, which may make its answers easier for them to use. We did not run a study with people.
+\textbf{The user is simulated.} Every answer comes from Claude Opus 5.5 holding the guideline, a note on how the labels apply it and a labelled sample. What the user knows matters: with an earlier version that lacked the note, answers about edge cases were often stricter than the labels, and builders that followed them lost accuracy. We therefore reran every run that had asked a question. A real user answers less consistently, may not know how their own labels apply the policy, and does not price questions by a fixed rubric. The simulated user is from the same model family as the builders, which may make its answers easier for them to use. We did not run a study with people.
 
 \textbf{Strategy selection is noisy.} We choose each task's strategy on a validation split of 100 to 224 records, and the strategies often differ by less than the spread between runs of one strategy. Validation and test agree on four of six tasks, and where they disagree the cost is small, but the ranking of close strategies should not be read as settled. The pilot, which narrowed the strategies we tried, compared them on test, and the transfer runs of Table~\ref{tab:9} were chosen before the full cross-strategy experiment. With three runs per cell, a permutation test over runs cannot go below p = 0.05, and the all-labels results are single runs.
 
@@ -483,5 +463,27 @@ Mean & 0.754 & \textbf{0.761} \\
 \caption{Opus all-labels builders without a strategy and with the boundary strategy, one run each. Each per-task difference is within the noise of a single run.}
 \label{tab:3}
 \end{table}
+
+\section{Rules-only runs}
+\label{app:rules}
+
+Table~\ref{tab:7} compares the uncertainty strategy with and without the rules-only constraint (Section 5.2).
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{lLRLR}
+\toprule
+Task & Strategy & Rules only & Without constraint & Records copied (rules only / without) \\
+\midrule
+Persuasion strategy & Uncertainty & 0.615 & 0.613 & 0 / 31--41 \\
+Deal reached & Uncertainty & 0.904 & 0.890 & 0 / 1--31 \\
+Banking77 intents & Uncertainty & 87.5 & 86.9 & 0 / 21--50 \\
+Banking77 routing & Uncertainty & 87.7 & 87.4 & 0 / 32--44 \\
+Donation outcome & Uncertainty & 0.731 & 0.725 & 0 / 4--22 \\
+\bottomrule
+\end{tabularx}
+\caption{the rules-only constraint against the same strategy without it, Opus builders, 100 points, one rules-only run per cell against the mean and range of the three unconstrained runs of Table~\ref{tab:6}. Records copied are pool records sharing a six-word run with the final definition. Five further matched runs, with strategies that ask questions, used the earlier simulated user and are omitted.}
+\label{tab:7}
+\end{table*}
 
 \end{document}
