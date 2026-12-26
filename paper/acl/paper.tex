@@ -288,7 +288,7 @@ Interview, lean & 86.3 & 0.799 & 0.600 & 93.2 & 0.720 & 0.853 \\
 
 \subsection{Budget}
 
-\textbf{More points help most where the policy is private} (Figure 1). We reran the two strategies that are best on routing and hate speech at 50 and 200 points on the four tasks with something to teach. On routing, policy with labels first gains 2.1 points from 50 to 100 and 1.6 more to 200, ending at 95.6\%, 1.9 points short of the all-labels builder; at 50 points it already matches uncertainty + rules at 200 (91.9\% and 92.0\%). On Banking77 intents both strategies gain about a point per doubling. On hate speech, policy with labels first rises steadily to 0.826 at 200 points, above the all-labels builder's 0.823 with a thousand labels, while uncertainty + rules peaks at 100 points (0.818) and ends at 0.803. On persuasion strategy neither strategy moves by more than 0.016 across the three budgets: what the builder lacks there, the labels rarely reveal. Policy with labels first fixes its allowances for questions (about 20--25 points), check labels (20) and minimal pairs (at most 10), and only the remainder scales with the budget, so at 50 points it has few labels of its own choosing. A run at 200 points costs \$9.55 and takes an hour, three times the cost of a run at 100.
+\textbf{On routing, asking is worth four times the budget} (Figure 1). We reran two strategies at 50 and 200 points on the four tasks where the user has something to teach. On routing, policy with labels first scores 91.9\% with 50 points, level with uncertainty + rules at 200 (92.0\%), and reaches 95.6\% at 200. On hate speech it gains the most, from 0.772 to 0.826, level with the all-labels builder (0.823), while uncertainty + rules shows no steady gain. On Banking77 intents both strategies gain about a point per doubling, and on persuasion strategy neither improves.
 
 \begin{figure}[t]
 \centering
@@ -321,7 +321,7 @@ Interview, lean & 86.3 & 0.799 & 0.600 & 93.2 & 0.720 & 0.853 \\
 
 \subsection{Other System 1 models}
 
-\textbf{The classifiers transfer between System 1 models without retuning} (Table~\ref{tab:8}). The zero-shot classifiers spread by up to 0.07 macro-F1 across the four models, and no model is best on more than two tasks. Once Opus has written the definition from every label, the four models land within 0.031 macro-F1 of one another on every task and within one point on Banking77, and Jev, against which the classifiers were tuned, leads only on Banking77. A larger model adds little to a classifier that already states the definition: Sonnet 5 costs 40--75 times as much per record as Jev and is level with it.
+\textbf{The classifiers transfer between System 1 models without retuning} (Table~\ref{tab:8}). With the zero-shot classifiers, the four models differ by up to 0.07 macro-F1. With the all-labels classifiers, they differ by at most 0.031, and by about one point on the Banking77 tasks. Sonnet 5 costs 37--52 times as much per record as Jev on the all-labels classifiers and is no better overall.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -335,14 +335,14 @@ Hate speech (macro-F1) & \textbf{0.741} & 0.740 & 0.709 & 0.691 & 0.823 & \textb
 Persuasion strategy (macro-F1) & 0.455 & 0.461 & 0.462 & \textbf{0.524} & 0.616 & \textbf{0.621} & 0.615 & 0.605 \\
 Donation outcome (macro-F1) & \textbf{0.733} & 0.721 & 0.724 & 0.703 & 0.680 & 0.681 & 0.708 & \textbf{0.711} \\
 Deal reached (macro-F1) & 0.889 & 0.899 & 0.896 & \textbf{0.905} & 0.896 & \textbf{0.912} & 0.906 & 0.896 \\
-Cost per 1,000 records (USD) & 0.02--0.05 & 0.04--0.09 & 0.01--0.03 & 1.1--2.7 & 0.09--0.45 & 0.10--0.97 & 0.06--0.36 & 4.8--16.7 \\
+Cost per 1,000 records (USD) & 0.02--0.05 & 0.04--0.09 & 0.01--0.03 & 1.1--2.7 & 0.09--0.45 & 0.22--0.97 & 0.06--0.36 & 4.8--16.7 \\
 \bottomrule
 \end{tabularx}
 \caption{the zero-shot and Opus all-labels classifiers, built against Jev and run unchanged on four System 1 models. Sonnet costs are at batch (half) price.}
 \label{tab:8}
 \end{table*}
 
-The budgeted classifiers transfer at least as well (Table~\ref{tab:9}). Luna is within 0.003 of Jev on every task mean and matches or beats it in 10 of the 14 runs, and Perplexity's decision model is within 0.4 points of Jev on Banking77 and level with it or ahead on the conversation tasks, by up to 0.028 macro-F1 on hate speech. These classifiers were tuned on a few dozen labels rather than fitted option by option to Jev's answers on thousands of records, which may be why they lose nothing in transfer.
+The budgeted classifiers transfer as well (Table~\ref{tab:9}). On average, Luna is never more than 0.003 below Jev on any task, and Perplexity's model is never more than 0.4 points below.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -364,7 +364,7 @@ Deal reached, free (macro-F1) & 1 & 0.873 & \textbf{0.880} & 0.873 \\
 
 \subsection{Cost}
 
-Building a classifier from a user interview with 100 points costs \$1.01--5.43 per run on average (Table~\ref{tab:10}), most of it the builder's own API calls and System 1 calls while building; the simulated user adds at most \$0.31 per run on average, and writing its note on how the labels apply the policy cost \$6--25 per task, once. Doubling the budget to 200 points triples the cost, mostly in System 1 calls on the larger set of bought labels. With every label, running drafts over thousands of records raises the System 1 cost of building to \$3--6 per run. Once built, the classifiers cost \$0.07--0.35 per 1,000 records with Jev, two to four times as much with Luna, and \$4.8--16.7 with Sonnet 5 even at batch price. Fine-tuning RoBERTa-base took from a minute to five hours on one M4 Max GPU, depending on the task. The runs reported in this paper cost about \$1,680 in API calls.
+Building a classifier with 100 points costs \$1--5 per run on average and takes 9--16 minutes (Table~\ref{tab:10}). Once built, it costs \$0.07--0.35 per 1,000 records with Jev. The runs in this paper cost about \$1,680 in API calls. Appendix~\ref{app:costs} gives the costs outside the table.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -489,5 +489,10 @@ Donation outcome & Uncertainty & 0.731 & 0.725 & 0 / 4--22 \\
 \caption{the rules-only constraint against the same strategy without it, Opus builders, 100 points, one rules-only run per cell against the mean and range of the three unconstrained runs of Table~\ref{tab:6}. Records copied are pool records sharing a six-word run with the final definition. Five further matched runs, with strategies that ask questions, used the earlier simulated user and are omitted.}
 \label{tab:7}
 \end{table*}
+
+\section{Other costs}
+\label{app:costs}
+
+Writing the simulated user's note on how the labels apply the policy cost \$6--25 per task, once. Fine-tuning RoBERTa-base took from a minute to five hours on one M4 Max GPU, depending on the task. Luna costs two to four times as much per record as Jev on the zero-shot and all-labels classifiers.
 
 \end{document}
