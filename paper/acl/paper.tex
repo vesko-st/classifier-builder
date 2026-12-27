@@ -22,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-Agentic systems often use a frontier model for every repeated judgement, even when a fast classifier could do the job. We propose that the agent act as System 2, which builds and maintains natural-language classifiers that a small judgement model runs as System 1. We test whether agents can build such classifiers on six tasks. Given a full labelled set, Claude Opus 5.5 matches or beats a fine-tuned RoBERTa on every task. Without labelled data, it learns what the user wants from a brief description, unlabelled data and a short interview with a simulated user. With a budget worth about 50 labels, it beats zero-shot on the four tasks where the user has something to teach. In our tasks, asking questions works best when the user follows a principle they can state, and labelling examples when the task turns on preferences. We estimate that running these classifiers on the small model costs 130--150 times less than running them on Opus.
+Agentic systems often use a frontier model for every repeated judgement, even when a fast classifier could do the job. We propose that the agent act as System 2, which builds and maintains natural-language classifiers that a small judgement model runs as System 1. We test whether agents can build such classifiers on six tasks. Given a full labelled set, Claude Opus 5.5 matches or beats a fine-tuned RoBERTa on every task. Without labelled data, it learns what the user wants from a brief description, unlabelled data and a short interview with a simulated user. With a budget worth about 50 labels, it beats zero-shot on the four tasks where the user has something to teach. In our tasks, asking questions works best when the user follows a principle they can state, and labelling examples when the task turns on preferences. We estimate that running these classifiers on the small model costs 130--150 times less than running them on Opus. Our experiments demonstrate that a two-system architecture is practical for agentic systems, and that modern models can operate it successfully.
 \end{abstract}
 
 \section{Introduction}
@@ -361,15 +361,15 @@ With 100 points, building costs \$1--5 and takes 9--16 minutes on average, depen
 
 \section{Discussion: monitoring and updating}
 
-System 2's job continues after deployment: inputs drift, the user's definition changes, and new errors appear. NL classifiers should make this easier in two ways, which we leave to future work to test.
+System 2's job continues after deployment: inputs drift, the user's definition changes, and new errors appear. NL classifiers should make this easier, which we leave to future work to test.
 
-\textbf{Monitoring} can reuse the building strategies on live data. Uncertainty sampling finds records near the decision boundary, and a random audit estimates current accuracy. Our routing results suggest using both, because confident mistakes never look uncertain.
+\textbf{Monitoring} can reuse the building strategies on live data. Uncertainty sampling finds records near the decision boundary, and a random audit estimates accuracy and catches the confident mistakes we saw on routing.
 
 \textbf{Updating} is an edit to a readable definition. When a kind of message moves to another team, the agent changes one entry, while a fine-tuned encoder needs new labels and retraining.
 
 \section{Conclusion}
 
-An agent can act as System 2 and build its own System 1. Given every label, Claude Opus 5.5 writes classifiers that match or beat a fine-tuned RoBERTa on six tasks. Without labels, it recovers much of the user's intent from a short interview, by asking about principles and labelling examples of preferences. The result is text that the user can read and the agent can revise, and we estimate that it costs 130--150 times less to run on Jev than on Opus.
+A practical agentic system should not spend a frontier model on every repeated judgement. Our experiments demonstrate that a two-system architecture is a practical alternative, and that modern models can operate it successfully: the agent, as System 2, builds the classifiers that a small model runs as System 1. Given every label, Opus 5.5 matches or beats a fine-tuned RoBERTa on six tasks. Without labels, it recovers much of the user's intent from a short interview. The classifiers are text that user and agent can read and revise, and we estimate that they cost 130--150 times less to run on Jev than on Opus.
 
 \section*{Limitations}
 
