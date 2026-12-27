@@ -23,28 +23,28 @@
 \maketitle
 
 \begin{abstract}
-Agentic systems often use a reasoning model both as the controller and as the worker that performs repeatable judgements, spending its compute on work a fast classifier could do. We argue that such classifiers should act as the agent's System 1, with the agent as System 2 that builds, monitors and updates them. A fine-tuned classifier could fill this role, but its decision rule is hidden in its weights, and changing it means relabelling and retraining. A natural-language (NL) classifier, composed of questions put to a small judgement model such as Jev, can be read and edited by the agent and its user. We first ask whether agent-built NL classifiers are as effective as fine-tuned ones: given the same training labels, an Opus builder matches or beats RoBERTa fine-tuned on them on all six of our tasks, and its classifiers keep their scores, unchanged, when three other System 1 models answer their questions, including one forty times as expensive. We then study the more common case for an agent, where no labelled data exists: the agent receives a brief description and unlabelled data, and spends a budget of a simulated user's time on labels and on questions about the definition. With 100 points, about 50 labels, it beats zero-shot wherever the user has something to teach, and on two tasks it beats an encoder fine-tuned on twenty times as many labels. In our tasks, the best strategy, chosen on a validation split, depends on the nature of the task: asking works best when the user follows a principle they can state, and labelling uncertain examples when the task turns on preferences that are easier to show. Builder capability matters at every step: Sonnet trails Opus, Haiku trails both, and Haiku gains nothing from plentiful labels, suggesting that acting on evidence, more than access to it, limits what an agent can build.
+Agentic systems often use a frontier model for every repeated judgement, even when a fast classifier could do the job. We propose that the agent act as System 2, which builds and maintains natural-language classifiers that a small judgement model runs as System 1. We test whether agents can build such classifiers on six tasks. Given a full labelled set, Claude Opus 5.5 matches or beats a fine-tuned RoBERTa on every task. Without labelled data, it learns what the user wants from a brief description, unlabelled data and a short interview with a simulated user. With a budget worth about 50 labels, it beats zero-shot on the four tasks where the user has something to teach. In our tasks, asking questions works best when the user follows a principle they can state, and labelling examples when the task turns on preferences. We estimate that running these classifiers on the small model costs 130--150 times less than running them on Opus.
 \end{abstract}
 
 \section{Introduction}
 
-The field of Natural Language Processing has been driven by the rise of ever more capable models, and intelligent agentic systems that communicate in natural language are becoming a reality \citep{yao2023react,schick2023toolformer,wang2024survey}. In these systems a highly capable model that can reason serves as the controller: it plans, calls tools, and decides what to do next. Often, however, the same model also serves as the worker, performing repeatable, well-understood tasks such as routing a message, checking whether a record matches a filter, or deciding whether an email needs a reply, one input at a time. Each such call spends the compute and latency of a reasoning model, which results in a waste of compute and of intelligence.
+The field of Natural Language Processing has been driven by the rise of ever more capable models, and intelligent agentic systems that communicate in natural language are becoming a reality \citep{yao2023react,schick2023toolformer,wang2024survey}. In these systems a highly capable model that can reason serves as the controller: it plans, calls tools, and decides what to do next. Often, however, the same model also serves as the worker, performing repeatable, well-understood tasks such as routing a message, checking whether a record matches a filter, or deciding whether an email needs a reply, one input at a time. Each such call spends the compute and latency of a reasoning model, even when the judgement is simple enough for a much smaller model.
 
 Human cognition offers a parallel in its two modes of thinking \citep{kahneman2011thinking}: System 1, fast and automatic, and System 2, slow and deliberate. A new task first takes the effort of System 2; with practice, System 1 learns to do it, while System 2 monitors it and steps in when it errs. The distinction has been proposed as a template for AI \citep{bengio2019system2,booch2021thinking}, but most agentic systems never make the hand-off: the reasoning model performs every judgement itself, however often it recurs.
 
-The recent resurgence of classification models such as Jev \citep{typesafe2026} offers an interesting option for the role of System 1 in an agentic system. They answer a precisely stated question about an input, a choice among options or a yes/no judgement, with a typed answer and a probability, quickly, cheaply and consistently. Encoding a classifier in natural language rather than in parameters, as traditional classifiers fine-tuned from encoders such as BERT and RoBERTa do \citep{devlin2019bert,liu2019roberta}, is a clear advantage for a system controlled by an agent. Both the agent and the user can interpret the rules of such a \textbf{natural-language (NL) classifier}, build and iterate on it, and the system needs no traditional training loop. Put succinctly: the agent can write a decision policy for a classifier, the user can read it, and a change of policy is an edit to a sentence.
+The recent resurgence of classification models such as Jev \citep{typesafe2026} offers an interesting option for the role of System 1 in an agentic system. We call classifiers built on such models \emph{System 1 primitives}: small, reusable judgements that an agent can build, call and revise. They answer a precisely stated question about an input, a choice among options or a yes/no judgement, with a typed answer and a probability, quickly, cheaply and consistently. Encoding a classifier in natural language rather than in parameters, as traditional classifiers fine-tuned from encoders such as BERT and RoBERTa do \citep{devlin2019bert,liu2019roberta}, is a clear advantage for a system controlled by an agent. Both the agent and the user can interpret the rules of such a \textbf{natural-language (NL) classifier}, build and iterate on it, and the system needs no traditional training loop. Put succinctly: the agent can write a decision policy for a classifier, the user can read it, and a change of policy is an edit to a sentence.
 
 In this paper, we explore whether a highly capable model given an NL classifier as a subroutine can act as System 2: interpret labels and user feedback to build a classifier that performs its repeatable judgements. This translates into three research questions:
 
 \begin{itemize}
 \item \textbf{RQ1:} given training labels, can an agent build NL classifiers as effective as a supervised classifier trained on the same labels?
 \item \textbf{RQ2:} without labelled data, can an agent understand the user's intent through a brief task description, unlabelled data and a short interview, and build an effective classifier from it?
-\item \textbf{RQ3:} which interview strategies work well, and does the answer depend on the task?
+\item \textbf{RQ3:} which interview strategies are most effective at eliciting that intent, and does the answer depend on the task?
 \end{itemize}
 
-We find that a frontier model can use an NL classifier effectively as a System 1 routine. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. With a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. In our tasks, the best strategy depends on the nature of the task: when the user follows a principle they can state, it is better to ask, and when the task turns on preferences that are easier to show, it is better to label a few uncertain examples. We also find that other available options can play the role of System 1 with little difference in accuracy, but the System 2 model matters: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
+We find that a frontier model can use an NL classifier effectively as a System 1 routine. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. Without labelled data, it can recover much of the user's intent from a short interview: with a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. In our tasks, the best strategy depends on the nature of the task: when the user follows a principle they can state, it is better to ask, and when the task turns on preferences that are easier to show, it is better to label a few uncertain examples. We also find that other available options can play the role of System 1 with little difference in accuracy, at a small fraction of the cost: we estimate that Opus 5.5 would cost 130--150 times as much as Jev to run the same classifiers. The System 2 model matters more: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
 
-We start with a review of related work in Section 2. Section 3 formulates budgeted building with a simulated user, and Section 4 describes the toolkit and builder. We describe the experiments in Section 5 and discuss the results in Section 6. Finally, we conclude with a discussion of monitoring and updating deployed classifiers as part of a functioning agentic system in Section 7, followed by the limitations of this study.
+We start with a review of related work in Section 2. Section 3 formulates budgeted building with a simulated user, and Section 4 describes the toolkit and builder. We describe the experiments in Section 5 and discuss the results in Section 6. Section 7 discusses monitoring and updating deployed classifiers, and Section 8 concludes, followed by the limitations of this study.
 
 \section{Related Work}
 
@@ -166,7 +166,7 @@ The last column gives the number of runs for each combination of task, strategy,
 
 \subsection{System 1 models}
 
-Jev answers every question while building, at \$0.042 per million input tokens. To see whether the classifiers depend on Jev, we test three other models as the System 1, without changing the classifiers. Perplexity's decision model \citep{perplexity2026} takes Jev's request format directly. GPT-6 Luna \citep{openai2026}, a small general model at low reasoning effort, and Claude Sonnet 5 \citep{anthropic2026}, a large one without thinking, receive each question as a prompt with the options and their descriptions and return one option with a confidence. The other options share the remaining probability, so every classifier shape runs unchanged.
+Jev answers every question while building, at \$0.042 per million input tokens. To see whether the classifiers depend on Jev, we test three other models as the System 1, without changing the classifiers. Perplexity's decision model \citep{perplexity2026} takes Jev's request format directly. GPT-6 Luna \citep{openai2026}, a small general model at low reasoning effort, and Claude Sonnet 5 \citep{anthropic2026}, a large one without thinking, receive each question as a prompt with the options and their descriptions and return one option with a confidence. The other options share the remaining probability, so every classifier shape runs unchanged. We also run Opus 5.5, at low reasoning effort, on the zero-shot classifiers only.
 
 \subsection{Baselines and metrics}
 
@@ -321,24 +321,24 @@ Interview, lean & 86.3 & 0.799 & 0.600 & 93.2 & 0.720 & 0.853 \\
 
 \subsection{Other System 1 models}
 
-\textbf{The classifiers transfer between System 1 models without retuning} (Table~\ref{tab:8}). With the zero-shot classifiers, the four models differ by up to 0.07 macro-F1. With the all-labels classifiers, they differ by at most 0.031, and by about one point on the Banking77 tasks. Sonnet 5 costs 37--52 times as much per record as Jev on the all-labels classifiers and is no better overall.
+\textbf{The classifiers transfer between System 1 models without retuning} (Table~\ref{tab:8}). With the zero-shot classifiers, the models differ by up to 0.16 macro-F1, and Opus 5.5 is best on four of the six tasks. With the all-labels classifiers, which we did not run on Opus, the other four differ by at most 0.031, and by about one point on the Banking77 tasks. Sonnet 5 costs 37--52 times as much per record as Jev on the all-labels classifiers and is no better overall.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{lRRRRRRRR}
+\begin{tabularx}{\textwidth}{lRRRRRRRRR}
 \toprule
-Task & Zero-shot: Jev & Luna & Perplexity & Sonnet 5 & Opus, all labels: Jev & Luna & Perplexity & Sonnet 5 \\
+Task & Zero-shot: Jev & Luna & Perplexity & Sonnet 5 & Opus 5.5 & All labels: Jev & Luna & Perplexity & Sonnet 5 \\
 \midrule
-Banking77 intents (acc) & 80.2 & \textbf{82.8} & 79.3 & 81.2 & \textbf{91.9} & 91.5 & 91.1 & 91.0 \\
-Banking77 routing (acc) & 73.7 & \textbf{77.6} & 72.6 & 76.5 & \textbf{97.5} & 96.5 & 96.6 & 96.7 \\
-Hate speech (macro-F1) & \textbf{0.741} & 0.740 & 0.709 & 0.691 & 0.823 & \textbf{0.826} & 0.800 & 0.821 \\
-Persuasion strategy (macro-F1) & 0.455 & 0.461 & 0.462 & \textbf{0.524} & 0.616 & \textbf{0.621} & 0.615 & 0.605 \\
-Donation outcome (macro-F1) & \textbf{0.733} & 0.721 & 0.724 & 0.703 & 0.680 & 0.681 & 0.708 & \textbf{0.711} \\
-Deal reached (macro-F1) & 0.889 & 0.899 & 0.896 & \textbf{0.905} & 0.896 & \textbf{0.912} & 0.906 & 0.896 \\
-Cost per 1,000 records (USD) & 0.02--0.05 & 0.04--0.09 & 0.01--0.03 & 1.1--2.7 & 0.09--0.45 & 0.22--0.97 & 0.06--0.36 & 4.8--16.7 \\
+Banking77 intents (acc) & 80.2 & 82.8 & 79.3 & 81.2 & \textbf{88.6} & \textbf{91.9} & 91.5 & 91.1 & 91.0 \\
+Banking77 routing (acc) & 73.7 & 77.6 & 72.6 & 76.5 & \textbf{79.3} & \textbf{97.5} & 96.5 & 96.6 & 96.7 \\
+Hate speech (macro-F1) & 0.741 & 0.740 & 0.709 & 0.691 & \textbf{0.748} & 0.823 & \textbf{0.826} & 0.800 & 0.821 \\
+Persuasion strategy (macro-F1) & 0.455 & 0.461 & 0.462 & 0.524 & \textbf{0.619} & 0.616 & \textbf{0.621} & 0.615 & 0.605 \\
+Donation outcome (macro-F1) & \textbf{0.733} & 0.721 & 0.724 & 0.703 & 0.718 & 0.680 & 0.681 & 0.708 & \textbf{0.711} \\
+Deal reached (macro-F1) & 0.889 & 0.899 & 0.896 & \textbf{0.905} & 0.838 & 0.896 & \textbf{0.912} & 0.906 & 0.896 \\
+Cost per 1,000 records (USD) & 0.02--0.05 & 0.04--0.09 & 0.01--0.03 & 1.1--2.7 & 1.3--4.6 & 0.09--0.45 & 0.22--0.97 & 0.06--0.36 & 4.8--16.7 \\
 \bottomrule
 \end{tabularx}
-\caption{the zero-shot and Opus all-labels classifiers, built against Jev and run unchanged on four System 1 models. Sonnet costs are at batch (half) price.}
+\caption{the zero-shot and Opus all-labels classifiers, built against Jev and run unchanged on other models. Sonnet and Opus costs are at batch (half) price.}
 \label{tab:8}
 \end{table*}
 
@@ -364,29 +364,29 @@ Deal reached, free (macro-F1) & 1 & 0.873 & \textbf{0.880} & 0.873 \\
 
 \subsection{Cost}
 
-\textbf{Running the System 1 classifier costs 17--40 times less than having System 2 judge every record} (Table~\ref{tab:s2only}). We compare each task's chosen classifier, run by Jev, with Opus 5.5 answering the zero-shot question for each record itself. The Opus cost is an estimate at list price, from the tokens that Sonnet 5 used on the same prompts, without thinking. Building the classifier costs \$2--7 in API calls, so it pays for itself after about 250 to 1,200 records. At batch price, which is half, Opus still costs 9--20 times as much, and the classifier pays for itself within about 2,500 records.
+\textbf{We estimate that running a finished classifier on System 1 costs 130--150 times less than running it on System 2} (Table~\ref{tab:s2only}). We compare Jev with Opus 5.5 on the same classifier, with the same definitions and questions. Jev is 95 times cheaper per input token, and the ratio is higher because Opus also charges for output and counts more tokens in the same text. At batch price, which is half, Opus would still cost 65--75 times as much. Most of these classifiers ask each question in several wordings, and with a single wording Opus's cost would fall to about a third on those tasks.
 
-We did not measure how accurate Opus is in this role. Sonnet 5, given the same zero-shot prompts, scores below the chosen classifiers on five of the six tasks (Tables~\ref{tab:6} and~\ref{tab:8}). That comparison favours the classifiers, which had the user's labels and answers.
+We did not measure how accurate Opus is with these definitions. On the all-labels classifiers, Sonnet 5 is no better overall than Jev (Table~\ref{tab:8}), which suggests that a larger model adds little once the definition is written.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\linewidth}{lRRRRR}
+\begin{tabularx}{\linewidth}{lRRR}
 \toprule
-Task & System 2 only & System 1 & Ratio & Build & Break-even \\
+Task & Opus 5.5 & Jev & Ratio \\
 \midrule
-Intents & 10.73 & 0.44 & 25 & 4.69 & 460 \\
-Routing & 4.82 & 0.28 & 17 & 3.30 & 730 \\
-Hate speech & 4.42 & 0.21 & 21 & 4.93 & 1,170 \\
-Persuasion & 6.41 & 0.37 & 17 & 6.64 & 1,100 \\
-Donation & 7.09 & 0.18 & 40 & 1.72 & 250 \\
-Deal & 5.28 & 0.30 & 18 & 4.49 & 900 \\
+Banking77 intents & 68.5 & 0.47 & 148 \\
+Banking77 routing & 62.8 & 0.42 & 149 \\
+Hate speech & 26.9 & 0.19 & 144 \\
+Persuasion strategy & 52.9 & 0.38 & 140 \\
+Donation outcome & 19.1 & 0.14 & 141 \\
+Deal reached & 29.8 & 0.23 & 131 \\
 \bottomrule
 \end{tabularx}
-\caption{cost in USD per 1,000 records of Opus 5.5 judging every record (estimated) and of Jev running the classifier Opus built with 100 points. Build is the mean cost of the builder and its System 1 calls, without the user's time. Break-even is the number of records after which building is cheaper.}
+\caption{cost in USD per 1,000 records of running the same classifier on Opus 5.5 and on Jev, at list price. We use the run with the middle validation score for each task's chosen strategy. Opus is an estimate: input tokens are counted on 50 test records per task, and we assume 35 output tokens per question. Jev is measured on the full test set.}
 \label{tab:s2only}
 \end{table}
 
-Table~\ref{tab:10} gives the full cost of building. With 100 points it averages \$1--5 per run and takes 9--16 minutes, depending on the builder and the strategies. The runs in this paper cost about \$1,650 in API calls. Appendix~\ref{app:costs} gives the costs outside the table.
+Table~\ref{tab:10} gives the full cost of building. With 100 points it averages \$1--5 per run and takes 9--16 minutes, depending on the builder and the strategies. The runs in this paper cost about \$1,680 in API calls. Appendix~\ref{app:costs} gives the costs outside the table.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3.5pt}

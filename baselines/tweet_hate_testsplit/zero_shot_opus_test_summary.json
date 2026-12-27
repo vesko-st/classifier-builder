@@ -1,0 +1,66 @@
+{
+  "classifier": "tweet_hate_zero_shot",
+  "type": "choice",
+  "backend": "claude",
+  "total": 1766,
+  "answered": 1766,
+  "errors": {},
+  "cached": 1766,
+  "input_tokens_billed": 0,
+  "output_tokens_billed": 0,
+  "est_cost_usd": 0.0,
+  "prediction_counts": {
+    "not_hate": 1142,
+    "hate": 624
+  },
+  "labeled": 1766,
+  "accuracy": 0.761,
+  "macro_f1": 0.7484,
+  "per_class": {
+    "hate": {
+      "n": 746,
+      "precision": 0.7596,
+      "recall": 0.6354,
+      "f1": 0.692
+    },
+    "not_hate": {
+      "n": 1020,
+      "precision": 0.7618,
+      "recall": 0.8529,
+      "f1": 0.8048
+    }
+  },
+  "top_confusions": [
+    {
+      "gold": "hate",
+      "predicted": "not_hate",
+      "n": 272
+    },
+    {
+      "gold": "not_hate",
+      "predicted": "hate",
+      "n": 150
+    }
+  ],
+  "accuracy_by_confidence": [
+    {
+      "confidence": "[0.5, 0.7)",
+      "n": 566,
+      "accuracy": 0.6643
+    },
+    {
+      "confidence": "[0.7, 0.9)",
+      "n": 914,
+      "accuracy": 0.7582
+    },
+    {
+      "confidence": "[0.9, 1.0]",
+      "n": 286,
+      "accuracy": 0.9615
+    }
+  ],
+  "claude": {
+    "model": "claude-opus-5-5",
+    "thinking": "low effort"
+  }
+}

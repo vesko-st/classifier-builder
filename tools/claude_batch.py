@@ -21,6 +21,8 @@ import jev_classifier as jc
 
 BATCH_DIR = Path(__file__).resolve().parent.parent / "runs" / "_harness" / "claude_batches"
 BATCH_DISCOUNT = 0.5
+# USD per 1M input / output tokens.
+RATES = {"claude-sonnet-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
 MAX_REQUESTS = 50_000
 MAX_BYTES = 150_000_000
 
@@ -93,7 +95,8 @@ def cmd_collect(args) -> None:
                 stored += 1
             except jc.ServiceError as e:
                 failed[str(e)[:60]] = failed.get(str(e)[:60], 0) + 1
-        cost = BATCH_DISCOUNT * (tin * jc.CLAUDE_USD_PER_INPUT_TOKEN + tout * jc.CLAUDE_USD_PER_OUTPUT_TOKEN)
+        rate_in, rate_out = RATES[manifest["model"]]
+        cost = BATCH_DISCOUNT * (tin * rate_in + tout * rate_out) / 1e6
         entry = {"batch_id": batch.id, "model": manifest["model"], "requests": len(manifest["requests"]),
                  "stored": stored, "failed": failed, "input_tokens": tin, "output_tokens": tout,
                  "est_cost_usd": round(cost, 4)}

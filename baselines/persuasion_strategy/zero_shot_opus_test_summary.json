@@ -1,0 +1,248 @@
+{
+  "classifier": "persuasion_strategy_zero_shot",
+  "type": "choice",
+  "backend": "claude",
+  "total": 1517,
+  "answered": 1517,
+  "errors": {},
+  "cached": 1517,
+  "input_tokens_billed": 0,
+  "output_tokens_billed": 0,
+  "est_cost_usd": 0.0,
+  "prediction_counts": {
+    "credibility-appeal": 242,
+    "acknowledgement": 155,
+    "donation-information": 131,
+    "emotion-appeal": 118,
+    "greeting": 105,
+    "proposition-of-donation": 98,
+    "other": 94,
+    "thank": 77,
+    "self-modeling": 76,
+    "logical-appeal": 73,
+    "off-task": 52,
+    "source-related-inquiry": 51,
+    "foot-in-the-door": 48,
+    "praise-user": 45,
+    "personal-related-inquiry": 44,
+    "ask-donation-amount": 42,
+    "task-related-inquiry": 37,
+    "personal-story": 29
+  },
+  "labeled": 1517,
+  "accuracy": 0.6282,
+  "macro_f1": 0.619,
+  "per_class": {
+    "acknowledgement": {
+      "n": 71,
+      "precision": 0.4065,
+      "recall": 0.8873,
+      "f1": 0.5575
+    },
+    "ask-donation-amount": {
+      "n": 26,
+      "precision": 0.5476,
+      "recall": 0.8846,
+      "f1": 0.6765
+    },
+    "credibility-appeal": {
+      "n": 247,
+      "precision": 0.7893,
+      "recall": 0.7733,
+      "f1": 0.7812
+    },
+    "donation-information": {
+      "n": 124,
+      "precision": 0.7786,
+      "recall": 0.8226,
+      "f1": 0.8
+    },
+    "emotion-appeal": {
+      "n": 95,
+      "precision": 0.5678,
+      "recall": 0.7053,
+      "f1": 0.6291
+    },
+    "foot-in-the-door": {
+      "n": 51,
+      "precision": 0.6458,
+      "recall": 0.6078,
+      "f1": 0.6263
+    },
+    "greeting": {
+      "n": 79,
+      "precision": 0.7143,
+      "recall": 0.9494,
+      "f1": 0.8152
+    },
+    "logical-appeal": {
+      "n": 109,
+      "precision": 0.411,
+      "recall": 0.2752,
+      "f1": 0.3297
+    },
+    "off-task": {
+      "n": 36,
+      "precision": 0.4038,
+      "recall": 0.5833,
+      "f1": 0.4773
+    },
+    "other": {
+      "n": 256,
+      "precision": 0.6064,
+      "recall": 0.2227,
+      "f1": 0.3257
+    },
+    "personal-related-inquiry": {
+      "n": 40,
+      "precision": 0.6364,
+      "recall": 0.7,
+      "f1": 0.6667
+    },
+    "personal-story": {
+      "n": 35,
+      "precision": 0.5862,
+      "recall": 0.4857,
+      "f1": 0.5312
+    },
+    "praise-user": {
+      "n": 44,
+      "precision": 0.5111,
+      "recall": 0.5227,
+      "f1": 0.5169
+    },
+    "proposition-of-donation": {
+      "n": 81,
+      "precision": 0.6633,
+      "recall": 0.8025,
+      "f1": 0.7263
+    },
+    "self-modeling": {
+      "n": 49,
+      "precision": 0.5789,
+      "recall": 0.898,
+      "f1": 0.704
+    },
+    "source-related-inquiry": {
+      "n": 43,
+      "precision": 0.6667,
+      "recall": 0.7907,
+      "f1": 0.7234
+    },
+    "task-related-inquiry": {
+      "n": 50,
+      "precision": 0.5676,
+      "recall": 0.42,
+      "f1": 0.4828
+    },
+    "thank": {
+      "n": 81,
+      "precision": 0.7922,
+      "recall": 0.7531,
+      "f1": 0.7722
+    }
+  },
+  "top_confusions": [
+    {
+      "gold": "other",
+      "predicted": "acknowledgement",
+      "n": 41
+    },
+    {
+      "gold": "other",
+      "predicted": "off-task",
+      "n": 29
+    },
+    {
+      "gold": "logical-appeal",
+      "predicted": "emotion-appeal",
+      "n": 26
+    },
+    {
+      "gold": "other",
+      "predicted": "greeting",
+      "n": 24
+    },
+    {
+      "gold": "other",
+      "predicted": "credibility-appeal",
+      "n": 21
+    },
+    {
+      "gold": "praise-user",
+      "predicted": "acknowledgement",
+      "n": 16
+    },
+    {
+      "gold": "logical-appeal",
+      "predicted": "credibility-appeal",
+      "n": 16
+    },
+    {
+      "gold": "foot-in-the-door",
+      "predicted": "logical-appeal",
+      "n": 13
+    },
+    {
+      "gold": "credibility-appeal",
+      "predicted": "donation-information",
+      "n": 12
+    },
+    {
+      "gold": "task-related-inquiry",
+      "predicted": "source-related-inquiry",
+      "n": 12
+    },
+    {
+      "gold": "other",
+      "predicted": "self-modeling",
+      "n": 12
+    },
+    {
+      "gold": "credibility-appeal",
+      "predicted": "other",
+      "n": 11
+    },
+    {
+      "gold": "emotion-appeal",
+      "predicted": "logical-appeal",
+      "n": 11
+    },
+    {
+      "gold": "other",
+      "predicted": "donation-information",
+      "n": 11
+    },
+    {
+      "gold": "other",
+      "predicted": "ask-donation-amount",
+      "n": 10
+    }
+  ],
+  "accuracy_by_confidence": [
+    {
+      "confidence": "[0.0, 0.5)",
+      "n": 199,
+      "accuracy": 0.2915
+    },
+    {
+      "confidence": "[0.5, 0.7)",
+      "n": 626,
+      "accuracy": 0.5048
+    },
+    {
+      "confidence": "[0.7, 0.9)",
+      "n": 485,
+      "accuracy": 0.7959
+    },
+    {
+      "confidence": "[0.9, 1.0]",
+      "n": 207,
+      "accuracy": 0.9324
+    }
+  ],
+  "claude": {
+    "model": "claude-opus-5-5",
+    "thinking": "low effort"
+  }
+}

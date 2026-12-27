@@ -1,0 +1,66 @@
+{
+  "classifier": "craigslist_deal_zero_shot",
+  "type": "choice",
+  "backend": "claude",
+  "total": 582,
+  "answered": 582,
+  "errors": {},
+  "cached": 582,
+  "input_tokens_billed": 0,
+  "output_tokens_billed": 0,
+  "est_cost_usd": 0.0,
+  "prediction_counts": {
+    "deal": 486,
+    "no_deal": 96
+  },
+  "labeled": 582,
+  "accuracy": 0.8969,
+  "macro_f1": 0.8385,
+  "per_class": {
+    "deal": {
+      "n": 446,
+      "precision": 0.8971,
+      "recall": 0.9776,
+      "f1": 0.9356
+    },
+    "no_deal": {
+      "n": 136,
+      "precision": 0.8958,
+      "recall": 0.6324,
+      "f1": 0.7414
+    }
+  },
+  "top_confusions": [
+    {
+      "gold": "no_deal",
+      "predicted": "deal",
+      "n": 50
+    },
+    {
+      "gold": "deal",
+      "predicted": "no_deal",
+      "n": 10
+    }
+  ],
+  "accuracy_by_confidence": [
+    {
+      "confidence": "[0.5, 0.7)",
+      "n": 104,
+      "accuracy": 0.5865
+    },
+    {
+      "confidence": "[0.7, 0.9)",
+      "n": 130,
+      "accuracy": 0.8923
+    },
+    {
+      "confidence": "[0.9, 1.0]",
+      "n": 348,
+      "accuracy": 0.9914
+    }
+  ],
+  "claude": {
+    "model": "claude-opus-5-5",
+    "thinking": "low effort"
+  }
+}

@@ -185,6 +185,8 @@ PPLX_API_URL = "https://api.perplexity.ai/v1/decisions"
 PPLX_MODEL = "pplx-decider-v1-27b"
 PPLX_USD_PER_INPUT_TOKEN = 0.04 / 1_000_000
 DEFAULT_CLAUDE_MODEL = "claude-sonnet-5"
+# These models reject forced tool calls and disabled thinking, so they answer in JSON at low effort.
+CLAUDE_LOW_EFFORT_MODELS = {"claude-opus-5-5"}
 CLAUDE_USD_PER_INPUT_TOKEN = 2.0 / 1_000_000
 CLAUDE_USD_PER_OUTPUT_TOKEN = 10.0 / 1_000_000
 DEFAULT_CLAUDE_CACHE_DIR = Path.home() / ".cache" / "claude-classifier"
@@ -879,7 +881,7 @@ class ClaudeClient(LunaClient):
         from anthropic import Anthropic
 
         self.model = model
-        self.reasoning = "none"
+        self.reasoning = "low" if model in CLAUDE_LOW_EFFORT_MODELS else "none"
         self.cache_dir = cache_dir
         key = os.environ.get("ANTHROPIC_API_KEY")
         self.client = Anthropic(api_key=key, timeout=timeout, max_retries=MAX_ATTEMPTS) if key else None
@@ -888,6 +890,13 @@ class ClaudeClient(LunaClient):
             cache_dir.mkdir(parents=True, exist_ok=True)
 
     def request_params(self, prompt: str, schema: dict) -> dict:
+        if self.model in CLAUDE_LOW_EFFORT_MODELS:
+            return {
+                "model": self.model,
+                "max_tokens": 4096,
+                "messages": [{"role": "user", "content": prompt}],
+                "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+            }
         return {
             "model": self.model,
             "max_tokens": 256,
@@ -900,7 +909,9 @@ class ClaudeClient(LunaClient):
     def parse_message(msg: Any) -> tuple[str, dict]:
         tool_input = next((b.input for b in msg.content if getattr(b, "type", None) == "tool_use"), None)
         usage = {"input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens}
-        return json.dumps(tool_input) if tool_input is not None else "", usage
+        if tool_input is not None:
+            return json.dumps(tool_input), usage
+        return "".join(b.text for b in msg.content if getattr(b, "type", None) == "text"), usage
 
     def pending(self, payload: dict) -> list[tuple[Path, dict, str, list[str]]]:
         """Uncached questions of a payload as (cache path, request params, question type, option keys)."""
@@ -1489,7 +1500,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     if args.backend == "luna":
         summary["luna"] = {"model": args.luna_model, "reasoning": args.luna_reasoning}
     elif args.backend == "claude":
-        summary["claude"] = {"model": args.claude_model, "thinking": "disabled"}
+        summary["claude"] = {"model": args.claude_model,
+                             "thinking": "low effort" if args.claude_model in CLAUDE_LOW_EFFORT_MODELS else "disabled"}
     log_cost(args, summary)
     if args.summary_output:
         Path(args.summary_output).write_text(json.dumps(summary, indent=2) + "\n")
