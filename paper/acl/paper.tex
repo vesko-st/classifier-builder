@@ -389,6 +389,10 @@ A practical agentic system should not spend a frontier model on every repeated j
 
 \textbf{Data.} We collected no new data and recruited no participants. The hate speech corpus contains offensive tweets, and some classifiers quote records from their unlabelled pool as examples; in the files we release, quoted tweets are replaced with record ids. The rules-only constraint avoids such quotes, and we recommend it when records are private or sensitive. Appendix~\ref{app:data} lists the dataset licences.
 
+\section*{Acknowledgements}
+
+We used an AI coding assistant to write code, run analyses, and draft and edit text. The authors reviewed all of it and take full responsibility for the content.
+
 \bibliography{references}
 
 \appendix
@@ -428,7 +432,7 @@ Splits are stratified, deduplicated and fixed by seed. Banking77 draws the pool 
 
 With all labels, the Banking77 tasks and deal reached use the full training split (9,792 messages and 4,947 negotiations). The other three tasks use the pool, which is all their labelled data outside the validation and test splits.
 
-We chose the three conversation tasks from an earlier benchmark of Jev of our own. We exclude its fourth task, yes/no answers to Amazon product questions \citep{mcauley2016addressing}, on which Jev scores below the majority class.
+We also considered yes/no answers to Amazon product questions \citep{mcauley2016addressing}, but left this task out because Jev scores below the majority class on it.
 
 \textbf{Licences.} Banking77 is released under CC BY 4.0 and Persuasion for Good under Apache 2.0. HatEval is available from its organisers on request, and its tweets are also subject to Twitter's terms; we use the copy in TweetEval. We found no stated licence for the CraigslistBargain data.
 
