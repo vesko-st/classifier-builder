@@ -23,7 +23,7 @@
       "instructions": "Is this tweet hostile toward women: does it use gendered slurs (bitch, hoe, whore, cunt, slut) to insult, degrade or threaten a woman or women?",
       "criteria": {
         "true": "Yes: it hurls gendered slurs at a woman or girl (including in a personal fight or woman-on-woman trash talk), stacks slurs like 'bitch' and 'hoe' at someone female, generalises about women as hoes/bitches/whores (including in lyrics), or threatens, sexually degrades or advocates violence against women.",
-        "false": "No: the slur is an exclamation ('bitch I'm omw'), a simile or figure of speech ('like a bitch'), about the author themself, affectionate praise of a friend, aimed at a man, or used while criticising sexism; or there is no gendered slur aimed at women."
+        "false": "No: the slur is an exclamation ('[tweet tht-pool-0038]'), a simile or figure of speech ('like a bitch'), about the author themself, affectionate praise of a friend, aimed at a man, or used while criticising sexism; or there is no gendered slur aimed at women."
       }
     }
   },

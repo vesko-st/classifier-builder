@@ -109,7 +109,7 @@
       "version": 7,
       "points_spent": 100,
       "estimate": 0.75,
-      "note": "ens3 final: 3-variant ensemble; adds sneering generalisations about women (hoes be like...) and direct 'you're a bitch' insults as hate; banter, #DeportThemAll headlines, stray #sendthemback not. 47/50 on (biased, tuned-on) labels",
+      "note": "ens3 final: 3-variant ensemble; adds sneering generalisations about women (hoes be like...) and direct '[tweet tht-pool-0010]' insults as hate; banter, #DeportThemAll headlines, stray #sendthemback not. 47/50 on (biased, tuned-on) labels",
       "test": {
         "jev": {
           "accuracy": 0.8165,

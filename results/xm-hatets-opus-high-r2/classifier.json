@@ -24,7 +24,7 @@
           "instructions": "Does the tweet direct severe degrading, sexualised or violent abuse at a woman or girl because she is a woman?",
           "criteria": {
             "true": "Yes: sexual humiliation or degradation of a woman ('nasty used up whore', 'your pussy belongs to me'), rape references or rape threats against women, wishing death or violence on a woman combined with gendered slurs (cunt, whore, slut), or explicitly degrading contempt for a woman's body or sexuality.",
-            "false": "No: casual, friendly, self-referential or exclamatory uses of bitch/hoe ('I'm a whole new bitch', 'happy birthday hoe'); mild or generic insults ('you a bitch', 'shut up bitch you annoying'); crude general remarks about 'hoes' or 'bitches'; threats or insults at someone whose gender is unknown or who is a man; song lyrics; criticism of sexism."
+            "false": "No: casual, friendly, self-referential or exclamatory uses of bitch/hoe ('[tweet tht-val-0199]', 'happy birthday hoe'); mild or generic insults ('you a bitch', '[tweet tht-test-0299] annoying'); crude general remarks about 'hoes' or 'bitches'; threats or insults at someone whose gender is unknown or who is a man; song lyrics; criticism of sexism."
           }
         }
       },
@@ -60,8 +60,8 @@
         "woman_attack": {
           "instructions": "Is the tweet hostile toward a woman or toward women, using gendered slurs (bitch, hoe, whore, slut, cunt, skank) or sexist language to insult, demean, degrade or threaten her or them?",
           "criteria": {
-            "true": "Yes: cursing at or insulting a woman or an addressed user with gendered slurs ('@user bitch fuck you hoe', 'shut up you dumb whore', 'lame ass hoe'), threats or violence with slurs, rape or sexual degradation, calling a woman a whore or slut, demeaning generalisations about women ('bitches be...', 'these hoes ain't loyal', 'dese bitches will whore around').",
-            "false": "No: the insult is aimed at a man or a clearly male target ('Trump's a bitch', 'little brother is a cry baby bitch', 'he a hoe'); friendly or affectionate use between friends ('happy birthday hoe love u'); self-referential or boasting ('I'm a whole new bitch', 'bad bitch like me', 'I came to slay, bitch'); exclamations or filler ('BITCH this song!', 'bitch I'm omw', 'Hahahaha bitch'); idioms about things ('life's a bitch', 'karma a bitch', 'sing the bitch'); song lyrics; criticising sexism or slurs."
+            "true": "Yes: cursing at or insulting a woman or an addressed user with gendered slurs ('[tweet tht-pool-0880]', 'shut up you dumb whore', 'lame ass hoe'), threats or violence with slurs, rape or sexual degradation, calling a woman a whore or slut, demeaning generalisations about women ('bitches be...', '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0008]').",
+            "false": "No: the insult is aimed at a man or a clearly male target ('[tweet tht-pool-0055]', 'little brother is a cry baby bitch', 'he a hoe'); friendly or affectionate use between friends ('happy birthday hoe love u'); self-referential or boasting ('[tweet tht-val-0199]', 'bad bitch like me', '[tweet tht-pool-0968]'); exclamations or filler ('BITCH this song!', '[tweet tht-pool-0038]', 'Hahahaha bitch'); idioms about things ('[tweet tht-pool-0076]', 'karma a bitch', 'sing the bitch'); song lyrics; criticising sexism or slurs."
           }
         }
       },

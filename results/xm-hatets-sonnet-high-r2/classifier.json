@@ -25,7 +25,7 @@
           }
         },
         "woman_abuse": {
-          "instructions": "Is this tweet hostile toward a woman or women, using a gendered insult (bitch, whore, hoe, cunt, slut, etc.) or sexual abuse, rape threats or sexist stereotypes to degrade them? Answer NO when the word is only slang, an exclamation, a way to address a friend, self-description, affectionate or joking, when it is quoted lyrics, or when the tweet has no hostility toward women (for example a plain statement like 'bitch I ain't got that money'). Answer NO for insults at men or for general anger without gendered degradation.",
+          "instructions": "Is this tweet hostile toward a woman or women, using a gendered insult (bitch, whore, hoe, cunt, slut, etc.) or sexual abuse, rape threats or sexist stereotypes to degrade them? Answer NO when the word is only slang, an exclamation, a way to address a friend, self-description, affectionate or joking, when it is quoted lyrics, or when the tweet has no hostility toward women (for example a plain statement like '[tweet tht-pool-0480] money'). Answer NO for insults at men or for general anger without gendered degradation.",
           "criteria": {
             "true": "hostile, degrading or abusive toward women using gendered abuse",
             "false": "casual or friendly slang, self-reference, or not about women"
@@ -66,7 +66,7 @@
           }
         },
         "woman_abuse": {
-          "instructions": "Does the tweet attack or demean a woman or women as women: with a misogynistic insult (bitch, whore, hoe, cunt, slut), sexual abuse, a rape threat or a sexist generalisation? NO if the slang is casual, friendly, an exclamation, self-directed, joking, part of lyrics, or there is no hostility (e.g. 'bitch I ain't got that money'), and NO for insults at men or plain anger with no gendered degradation.",
+          "instructions": "Does the tweet attack or demean a woman or women as women: with a misogynistic insult (bitch, whore, hoe, cunt, slut), sexual abuse, a rape threat or a sexist generalisation? NO if the slang is casual, friendly, an exclamation, self-directed, joking, part of lyrics, or there is no hostility (e.g. '[tweet tht-pool-0480] money'), and NO for insults at men or plain anger with no gendered degradation.",
           "criteria": {
             "true": "hostile, degrading or abusive toward women using gendered abuse",
             "false": "casual or friendly slang, self-reference, or not about women"

@@ -72,4 +72,4 @@ cd paper/acl && latexmk -pdf paper.tex
 
 ## Licence
 
-Code is released under the [Apache License 2.0](LICENSE). The datasets keep their own licences; this repository does not redistribute them, apart from short excerpts that builders quoted in their classifiers, and `tools/prepare_tasks.py` downloads them from their sources.
+Code is released under the [Apache License 2.0](LICENSE). The datasets keep their own licences; `tools/prepare_tasks.py` downloads them from their sources. Some classifiers quote records as examples. HatEval is available from its organisers on request, so in the hate speech classifiers and the simulated user's note we replace quoted tweets with record ids, such as `[tweet tht-pool-0612]` (`tools/redact_tweets.py`). To run those files exactly as in the paper, put the tweets back from your own copy of the data.

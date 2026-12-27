@@ -19,10 +19,10 @@
       "criteria": {
         "immigrant_hate": "Hostile to immigrants, refugees, migrants or 'illegals' themselves: dehumanising labels (scum, invaders, animals, rapefugees), portraying them as criminals, rapists, disease, a flood or a threat, or demanding they be deported, sent back, kept out or got rid of (e.g. 'they keep coming, build the wall and deport', #DeportThemAll, #SendThemBack aimed at them); also hashtags that reject the people themselves, such as StopImmigration, #NoIllegals, #NoChainMigration, #DeportThemAll, #SendThemBack, or mocking immigrant women and children",
         "immigration_politics": "About immigration politics without hostility to immigrants themselves: policy debate, partisan rants about Democrats/DACA/amnesty, news, arguing over the term 'illegal alien' or insisting that they follow legal procedures, or pro-Trump/MAGA posts that merely include general hashtags like #BuildThatWall, #MAGA or #NoDACA without saying anything hostile about immigrants",
-        "misogynistic_attack": "Degrades a woman or women: a gendered slur (bitch, hoe, whore, slut, cunt) hurled at someone the author says they are mad at, can't stand or is scolding (e.g. 'I can't stand you hoe 😭', 'I'm so mad... you're a bitch', 'bitch thats my cousin hoe cool your beans!'), sexual objectification, threats, repeating a violent misogynistic phrase (even to mock whoever said it), or demeaning women in general; addressing someone as both bitch and hoe while telling them off counts here (e.g. 'Bitch stop it, bum ass hoe you lame as hell Rudy')",
+        "misogynistic_attack": "Degrades a woman or women: a gendered slur (bitch, hoe, whore, slut, cunt) hurled at someone the author says they are mad at, can't stand or is scolding (e.g. '[tweet tht-pool-0566] 😭', '[tweet tht-pool-0010]... you're a bitch', '[tweet tht-pool-0347]!'), sexual objectification, threats, repeating a violent misogynistic phrase (even to mock whoever said it), or demeaning women in general; addressing someone as both bitch and hoe while telling them off counts here (e.g. '[tweet tht-pool-0168]')",
         "criticism_of_a_woman": "Criticises or insults a specific woman (e.g. a politician or public figure) for her politics, conduct or character, without gendered slurs and without degrading her as a woman",
-        "casual_slur": "Uses words like bitch or hoe as filler, an exclamation or a form of address with no real hostility (e.g. 'drink some water bitch'), in playful, nostalgic or teasing banter with no stated anger (e.g. 'youza creep ass bitch😂', 'sell me your makeup then hoe! lmao'), affectionately or flirtatiously ('you just my bitch ;)'), about oneself, as a compliment or in sexual desire ('bad bitch'), or in song lyrics",
-        "slur_at_man": "Uses bitch, hoe, cunt etc. about someone the tweet explicitly marks as male with words like he/him/his, dude, bro, boy, man (e.g. 'he is a bitch', 'bitch boy', 'son of a bitch', 'this dude... shut up little bitch'), even when the author is angry with him, or as praise ('he is that bitch'). A first name alone does not show the target is male",
+        "casual_slur": "Uses words like bitch or hoe as filler, an exclamation or a form of address with no real hostility (e.g. 'drink some water bitch'), in playful, nostalgic or teasing banter with no stated anger (e.g. '[tweet tht-pool-0165]😂', '[tweet tht-pool-0484]! lmao'), affectionately or flirtatiously ('[tweet tht-pool-0034] ;)'), about oneself, as a compliment or in sexual desire ('bad bitch'), or in song lyrics",
+        "slur_at_man": "Uses bitch, hoe, cunt etc. about someone the tweet explicitly marks as male with words like he/him/his, dude, bro, boy, man (e.g. 'he is a bitch', 'bitch boy', '[tweet tht-pool-0253]', 'this dude... shut up little bitch'), even when the author is angry with him, or as praise ('[tweet tht-pool-0648]'). A first name alone does not show the target is male",
         "other": "Anything else: unrelated topics, insults not aimed at women or immigrants, or condemning someone else's sexism without repeating violent content"
       },
       "map": {
@@ -45,10 +45,10 @@
       "criteria": {
         "immigrant_hate": "Expresses hostility toward immigrants/refugees/migrants as people: calls them vermin, invaders, criminals, rapists, a disease or a danger; wants them deported, sent home, kept out or removed ('they keep coming, deport them'); uses hashtags aimed at the people such as StopImmigration, #NoIllegals, #DeportThemAll, #SendThemBack; or mocks migrant women and children",
         "immigration_politics": "Discusses immigration as a political issue without hostility to the immigrants: policy views, attacks on Democrats or DACA, news reports, debating the label 'illegal alien' or saying people should follow legal channels, or MAGA/pro-Trump posts that just tack on general tags like #BuildThatWall, #MAGA, #NoDACA",
-        "misogynistic_attack": "Demeans a woman or women: throws a gendered slur (bitch, hoe, whore, slut, cunt) at a person the author openly says annoys them, they dislike or they are scolding (even with emoji, e.g. 'I can't stand you hoe 😭', 'so mad... you're a bitch', 'bitch thats my cousin hoe cool your beans!'), objectifies women sexually, threatens them, repeats a violent phrase about women even while mocking its author, or belittles women generally; addressing someone as both bitch and hoe while telling them off counts here (e.g. 'Bitch stop it, bum ass hoe you lame as hell Rudy')",
+        "misogynistic_attack": "Demeans a woman or women: throws a gendered slur (bitch, hoe, whore, slut, cunt) at a person the author openly says annoys them, they dislike or they are scolding (even with emoji, e.g. '[tweet tht-pool-0566] 😭', 'so mad... you're a bitch', '[tweet tht-pool-0347]!'), objectifies women sexually, threatens them, repeats a violent phrase about women even while mocking its author, or belittles women generally; addressing someone as both bitch and hoe while telling them off counts here (e.g. '[tweet tht-pool-0168]')",
         "criticism_of_a_woman": "Attacks a particular woman, such as a politician or celebrity, over her views, actions or character, using no gendered slurs and not belittling her for being a woman",
-        "casual_slur": "Bitch/hoe used without real hostility: as filler or an exclamation, as a way of addressing someone ('drink some water bitch'), in playful or nostalgic teasing where no anger is stated ('youza creep ass bitch😂', 'sell me your makeup then hoe lmao'), between friends or partners ('you just my bitch ;)'), about oneself, as praise or desire ('bad bitch'), or quoting lyrics",
-        "slur_at_man": "The slur (bitch, hoe, cunt, son of a bitch, bitch boy) is aimed at someone the text clearly identifies as a man or boy (he, him, dude, bro, boy), even in an angry insult, or praises someone ('he is that bitch'). A name alone is not enough to treat the target as male",
+        "casual_slur": "Bitch/hoe used without real hostility: as filler or an exclamation, as a way of addressing someone ('drink some water bitch'), in playful or nostalgic teasing where no anger is stated ('[tweet tht-pool-0165]😂', '[tweet tht-pool-0484] lmao'), between friends or partners ('[tweet tht-pool-0034] ;)'), about oneself, as praise or desire ('bad bitch'), or quoting lyrics",
+        "slur_at_man": "The slur (bitch, hoe, cunt, son of a bitch, bitch boy) is aimed at someone the text clearly identifies as a man or boy (he, him, dude, bro, boy), even in an angry insult, or praises someone ('[tweet tht-pool-0648]'). A name alone is not enough to treat the target as male",
         "other": "Something else: unrelated topics, insults that don't target women or immigrants, or a tweet condemning someone else's sexism without repeating violent content"
       },
       "map": {
@@ -95,11 +95,11 @@
         "misogynistic_attack": {
           "definition": "Degrades a woman or women",
           "includes": [
-            "a gendered slur (bitch, hoe, whore, slut, cunt) used as an insult toward someone the author states they are mad at, can't stand or is telling off, even with emoji ('I can't stand you hoe 😭', 'bitch thats my cousin hoe cool your beans!')",
+            "a gendered slur (bitch, hoe, whore, slut, cunt) used as an insult toward someone the author states they are mad at, can't stand or is telling off, even with emoji ('[tweet tht-pool-0566] 😭', '[tweet tht-pool-0347]!')",
             "sexual objectification or threats",
             "repeating a violent misogynistic phrase, even to mock whoever said it",
             "contempt for women in general",
-            "calling someone both bitch and hoe while telling them off ('Bitch stop it, bum ass hoe you lame as hell Rudy')"
+            "calling someone both bitch and hoe while telling them off ('[tweet tht-pool-0168]')"
           ]
         },
         "criticism_of_a_woman": {
@@ -113,15 +113,15 @@
           "definition": "bitch/hoe without real hostility",
           "includes": [
             "filler, exclamation, form of address ('drink some water bitch')",
-            "playful or nostalgic teasing with no stated anger ('youza creep ass bitch😂', 'sell me your makeup then hoe lmao')",
-            "affection between friends or partners ('you just my bitch ;)')",
+            "playful or nostalgic teasing with no stated anger ('[tweet tht-pool-0165]😂', '[tweet tht-pool-0484] lmao')",
+            "affection between friends or partners ('[tweet tht-pool-0034] ;)')",
             "about oneself",
             "compliment or desire ('bad bitch')",
             "song lyrics"
           ]
         },
         "slur_at_man": {
-          "definition": "Slur aimed at someone the tweet explicitly identifies as male (he/him/his, dude, bro, boy, man), even an angry insult, or used as praise ('he is that bitch')",
+          "definition": "Slur aimed at someone the tweet explicitly identifies as male (he/him/his, dude, bro, boy, man), even an angry insult, or used as praise ('[tweet tht-pool-0648]')",
           "examples": [
             "bitch boy",
             "son of a bitch",

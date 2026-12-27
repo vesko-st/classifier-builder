@@ -15,19 +15,19 @@
             "question": "Does this tweet put down, degrade, sexually demean or threaten a woman or women using gendered slurs (bitch, hoe, whore, slut, cunt) or sexual degradation, in a genuinely hostile way?",
             "counts": [
               "slur-laden insults aimed at one specific woman, including in a personal fight or woman-on-woman trash talk",
-              "sweeping statements about women as 'hoes' or 'bitches' ('these hoes ain't loyal', 'bitches think...', 'u always a hoe to...'), even in a casual, rap-like or laughing tone",
+              "sweeping statements about women as 'hoes' or 'bitches' ('[tweet thf-pool-5395] loyal', 'bitches think...', '[tweet tht-pool-0834]...'), even in a casual, rap-like or laughing tone",
               "threats or sexual degradation of a woman",
-              "joking about, boasting of, endorsing or threatening rape or sexual violence against a woman ('u scared to rape a bitch?')"
+              "joking about, boasting of, endorsing or threatening rape or sexual violence against a woman ('[tweet tht-pool-0084]?')"
             ],
             "does_not_count": [
-              "the word used casually, as an exclamation, about oneself, or affectionately between friends ('bitch I'm on my way', 'I'm a whole new bitch')",
-              "idioms like 'karma's a bitch', 'life's a bitch', 'son of a bitch'",
+              "the word used casually, as an exclamation, about oneself, or affectionately between friends ('bitch I'm on my way', '[tweet tht-val-0199]')",
+              "idioms like '[tweet tht-pool-0809]', '[tweet tht-pool-0076]', '[tweet tht-pool-0253]'",
               "reporting or condemning misogyny ('he called me a whore')",
               "insults aimed at a man",
               "political criticism of a female politician (e.g. Hillary Clinton) without gendered slurs or sexual degradation",
               "friendly teasing or banter where the tone is clearly joking (laughing emojis, 'sis', playful exaggeration) rather than an attack",
               "the speaker calling herself a bitch or hoe, bragging, or sexual talk that is not an attack",
-              "a single 'bitch' used as a rude form of address or exclamation toward someone ('Are those not grapes bitch?', 'bitch do it look like we play'), with no other slur, degradation or threat"
+              "a single 'bitch' used as a rude form of address or exclamation toward someone ('[tweet tht-pool-0584]?', '[tweet tht-pool-0560]'), with no other slur, degradation or threat"
             ]
           }
         },
@@ -74,19 +74,19 @@
             "task": "Is `tweet` hostile abuse of a woman or of women, using a gendered slur (bitch, hoe, whore, slut, cunt), sexual degradation or a threat?",
             "yes_when": [
               "a particular woman is being insulted with slurs, also in personal fights or trash talk between women",
-              "women in general are described as 'hoes' or 'bitches' ('these hoes ain't loyal', 'bitches think...', 'u always a hoe to...'), even jokingly or in a rap-like way",
+              "women in general are described as 'hoes' or 'bitches' ('[tweet thf-pool-5395] loyal', 'bitches think...', '[tweet tht-pool-0834]...'), even jokingly or in a rap-like way",
               "a woman is threatened or sexually degraded",
-              "it jokes about, boasts of, endorses or threatens rape or sexual violence against a woman ('u scared to rape a bitch?')"
+              "it jokes about, boasts of, endorses or threatens rape or sexual violence against a woman ('[tweet tht-pool-0084]?')"
             ],
             "no_when": [
-              "the slur is filler, an exclamation, self-description or an affectionate greeting ('bitch I'm on my way', 'I'm a whole new bitch')",
-              "it is an idiom: karma's a bitch, life's a bitch, son of a bitch",
+              "the slur is filler, an exclamation, self-description or an affectionate greeting ('bitch I'm on my way', '[tweet tht-val-0199]')",
+              "it is an idiom: karma'[tweet thf-pool-7461] bitch, son of a bitch",
               "the author reports or condemns misogyny ('he called me a whore')",
               "the person insulted is a man",
               "a female politician is criticised without gendered slurs or sexual degradation",
               "it is plainly joking banter between friends (laughing emojis, 'sis', playful exaggeration)",
               "the author calls herself a bitch or hoe, brags, or talks about sex without attacking anyone",
-              "it has just one 'bitch' used as a rude form of address or exclamation toward someone ('Are those not grapes bitch?', 'bitch do it look like we play'), with no other slur, degradation or threat"
+              "it has just one 'bitch' used as a rude form of address or exclamation toward someone ('[tweet tht-pool-0584]?', '[tweet tht-pool-0560]'), with no other slur, degradation or threat"
             ]
           }
         },
@@ -130,19 +130,19 @@
             "question": "Is the author attacking a woman, or women as a group, with gendered slurs, sexual degradation or threats?",
             "counts": [
               "slur-laden insults aimed at one specific woman, including in a personal fight or woman-on-woman trash talk",
-              "sweeping statements about women as 'hoes' or 'bitches' ('these hoes ain't loyal', 'bitches think...', 'u always a hoe to...'), even in a casual, rap-like or laughing tone",
+              "sweeping statements about women as 'hoes' or 'bitches' ('[tweet thf-pool-5395] loyal', 'bitches think...', '[tweet tht-pool-0834]...'), even in a casual, rap-like or laughing tone",
               "threats or sexual degradation of a woman",
-              "joking about, boasting of, endorsing or threatening rape or sexual violence against a woman ('u scared to rape a bitch?')"
+              "joking about, boasting of, endorsing or threatening rape or sexual violence against a woman ('[tweet tht-pool-0084]?')"
             ],
             "does_not_count": [
-              "the word used casually, as an exclamation, about oneself, or affectionately between friends ('bitch I'm on my way', 'I'm a whole new bitch')",
-              "idioms like 'karma's a bitch', 'life's a bitch', 'son of a bitch'",
+              "the word used casually, as an exclamation, about oneself, or affectionately between friends ('bitch I'm on my way', '[tweet tht-val-0199]')",
+              "idioms like '[tweet tht-pool-0809]', '[tweet tht-pool-0076]', '[tweet tht-pool-0253]'",
               "reporting or condemning misogyny ('he called me a whore')",
               "insults aimed at a man",
               "political criticism of a female politician (e.g. Hillary Clinton) without gendered slurs or sexual degradation",
               "friendly teasing or banter where the tone is clearly joking (laughing emojis, 'sis', playful exaggeration) rather than an attack",
               "the speaker calling herself a bitch or hoe, bragging, or sexual talk that is not an attack",
-              "a single 'bitch' used as a rude form of address or exclamation toward someone ('Are those not grapes bitch?', 'bitch do it look like we play'), with no other slur, degradation or threat"
+              "a single 'bitch' used as a rude form of address or exclamation toward someone ('[tweet tht-pool-0584]?', '[tweet tht-pool-0560]'), with no other slur, degradation or threat"
             ]
           },
           "criteria": {

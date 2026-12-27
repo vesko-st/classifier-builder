@@ -17,9 +17,9 @@
       "instructions": "Under a hate-speech policy that protects immigrants and refugees, which fits this tweet best?",
       "criteria": {
         "contempt": "Hatred, contempt or dehumanisation aimed at immigrants, refugees or migrants themselves: calls them invaders, criminals, rapists, animals, parasites, 'rapefugees' or a burden, or incites hostility or harm against them.",
-        "expel": "Demands that immigrants, refugees or migrants themselves be deported, sent back, sent home or kept out, in words or in hashtags that reject the people (e.g. 'Send them all back!', 'Arrest them and deport them all', 'Go home', #DeportThemAll, #SendThemBack, #NoIllegals, #NoImmigrants, #NoRefugees, #NoMoreRefugees), even without insults.",
+        "expel": "Demands that immigrants, refugees or migrants themselves be deported, sent back, sent home or kept out, in words or in hashtags that reject the people (e.g. '[tweet tht-pool-0723]!', '[tweet tht-pool-0675]', 'Go home', #DeportThemAll, #SendThemBack, #NoIllegals, #NoImmigrants, #NoRefugees, #NoMoreRefugees), even without insults.",
         "policy": "Argues about or supports immigration policy (the wall, DACA, amnesty, chain migration, E-Verify, visas, ICE, sanctuary cities, voting, census), including policy hashtags like #NoDACA, #EndDACA or #NoAmnesty, without demanding that immigrants themselves be deported or kept out and without derogatory statements about them.",
-        "other_target": "Mentions immigrants or illegal aliens (often only in a hashtag), but the hostility or mockery is aimed at someone else, such as Democrats, liberals, politicians, the media ('the MSM keeps lying'), Twitter or another user, or it argues that 'illegal alien' is the correct term. Says nothing derogatory about immigrants themselves.",
+        "other_target": "Mentions immigrants or illegal aliens (often only in a hashtag), but the hostility or mockery is aimed at someone else, such as Democrats, liberals, politicians, the media ('the MSM keeps lying'), Twitter or another user, or it argues that '[tweet tht-pool-0637]. Says nothing derogatory about immigrants themselves.",
         "sympathetic": "Defends immigrants or criticises anti-immigrant views.",
         "news_or_wall": "Shares an immigration news story, crime report, statistic or 'invasion'/demographic conspiracy link, or supports the wall, ICE or border enforcement, without demanding that immigrants be deported or kept out and without insulting them in its own words."
       },
@@ -42,7 +42,7 @@
           "meaning": "Casual slang with no woman being demeaned: talking about oneself, exclamations, affectionate, admiring or joking use between friends (birthday wishes, compliments), quoted banter, or one's own sex life or desires.",
           "examples": [
             "Happy birthday, bitch! love you",
-            "YASS Queen, keep blessing us! Shoe game on psychotic bitch",
+            "[tweet tht-pool-0585]",
             "bitch i'm omw",
             "i need a bad bitch tonight"
           ]
@@ -50,11 +50,11 @@
         "neutral": {
           "meaning": "Talks about women without demeaning them, or criticises sexism, rape culture or someone else for calling a woman a slur.",
           "examples": [
-            "You called your mom a hoe AND a bitch? Karma is going to get you",
-            "welcome to thailand bitch- we find rape culture very humorous smh"
+            "[tweet tht-pool-0125]",
+            "[tweet tht-pool-0630]"
           ]
         },
-        "no_person": "The slur is not aimed at any person: 'bitch' used as a verb meaning to complain ('why should I bitch', 'don't bitch now'), used about a thing, situation, song or life ('life's a bitch', 'karma a bitch'), as an exclamation ('Bitch wtf is that noise'), or quoted lyrics."
+        "no_person": "The slur is not aimed at any person: 'bitch' used as a verb meaning to complain ('[tweet tht-pool-0297]', '[tweet tht-pool-0657]'), used about a thing, situation, song or life ('[tweet tht-pool-0076]', 'karma a bitch'), as an exclamation ('[tweet tht-pool-0903]'), or quoted lyrics."
       },
       "map": {
         "women_group": "hate",

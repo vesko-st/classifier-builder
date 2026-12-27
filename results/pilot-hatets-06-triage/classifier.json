@@ -16,7 +16,7 @@
       }
     },
     "slur_hostile": {
-      "instructions": "Does the tweet use gendered slurs (bitch, hoe, whore, slut, cunt) or talk about women with hostility, contempt or sexual degradation, aimed at a person or at women/'hoes'/'bitches' in general (insults, put-downs, telling someone off, sexualised insults, saying women/hoes are cheaters, worthless or only good for sex, or talk of rape or violence against women, even quoted or joking)? Answer no when the slur is affectionate or friendly ('I love you'), self-hype or positive ('real bitch', 'bad bitch', 'yass bitch'), a mere exclamation ('bitch please', 'bitch I ain't got money', 'life's a bitch'), or when the tweet criticises men or misogyny.",
+      "instructions": "Does the tweet use gendered slurs (bitch, hoe, whore, slut, cunt) or talk about women with hostility, contempt or sexual degradation, aimed at a person or at women/'hoes'/'bitches' in general (insults, put-downs, telling someone off, sexualised insults, saying women/hoes are cheaters, worthless or only good for sex, or talk of rape or violence against women, even quoted or joking)? Answer no when the slur is affectionate or friendly ('I love you'), self-hype or positive ('real bitch', 'bad bitch', 'yass bitch'), a mere exclamation ('bitch please', '[tweet tht-pool-0480] money', '[tweet tht-pool-0076]'), or when the tweet criticises men or misogyny.",
       "criteria": {
         "true": "hostile, contemptuous or sexualised use of gendered slurs, or degradation/violence toward women",
         "false": "affectionate, self-hype, exclamation, unrelated slang, or criticism of men/misogyny"

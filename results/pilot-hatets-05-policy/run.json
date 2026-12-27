@@ -88,7 +88,7 @@
       "version": 6,
       "points_spent": 100,
       "estimate": 0.76,
-      "note": "ensemble of v04 + v7b (dehum: insinuated DACA/refugee crimes count, foreign-country insults don't) + v7 (also 'karma's a bitch' idiom excluded); averages out threshold-band jitter; hate>=0.6; 29/32 on (mostly non-random) labels",
+      "note": "ensemble of v04 + v7b (dehum: insinuated DACA/refugee crimes count, foreign-country insults don't) + v7 (also '[tweet tht-pool-0809]' idiom excluded); averages out threshold-band jitter; hate>=0.6; 29/32 on (mostly non-random) labels",
       "test": {
         "jev": {
           "accuracy": 0.8273,

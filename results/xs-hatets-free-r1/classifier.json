@@ -21,7 +21,7 @@
     "slur_casual": "Uses bitch/hoe etc. casually, affectionately, self-referentially, in lyrics, about a thing, or as an exclamation",
     "insult_man_or_unclear": "Insults a man, a group of men, or someone whose gender is unclear",
     "immigrants_vilified": "Frames immigrants, refugees, migrants or illegal aliens as criminals, rapists, gang members (MS-13), drug or human traffickers, invaders, vermin, parasites, disease or scum, including sharing stories of crimes by illegal aliens/migrants to argue for the wall or deportation",
-    "immigrants_expel": "The tweet's own text is about immigrants/refugees/migrants and calls for them to be deported, sent back, kicked out or kept out (e.g. 'Sweden needs to clean house #sendthemback', 'get them out of our country')",
+    "immigrants_expel": "The tweet's own text is about immigrants/refugees/migrants and calls for them to be deported, sent back, kicked out or kept out (e.g. '[tweet tht-pool-0858] #sendthemback', '[tweet tht-pool-0293] our country')",
     "border_policy_or_hashtags": "Supports the wall or discusses DACA, ICE, border or immigration policy without vilifying immigrants or calling for their removal, or is about another topic (Trump, Democrats, economy, elections) with immigration hashtags such as #DeportThemAll merely appended",
     "other": "Other politics, attacks on politicians/other groups, news, unrelated content, or opposing hate"
   },

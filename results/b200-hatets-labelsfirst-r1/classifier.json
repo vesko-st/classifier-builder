@@ -16,9 +16,9 @@
           "portrays them generally as criminals, rapists, killers, disease carriers, welfare leeches or a threat",
           "reports a crime by an illegal alien/migrant framed as typical ('another', 'yet another victim') together with calls to deport them",
           "a short approving tweet consisting mostly of hashtags like #DeportThemAll, #SendThemBack, #SendThemHome",
-          "short emphatic demands to get rid of or deport them ('Get rid of #IllegalAliens', 'They just keep on coming. Deport!')",
+          "short emphatic demands to get rid of or deport them ('[tweet tht-pool-0589]', '[tweet tht-pool-0402]. Deport!')",
           "says they should be sent back, kept out or removed because of who they are, with contempt",
-          "sarcasm mocking immigrants or dreamers, e.g. 'another wonderful dreamer', 'another fine example of a refugee' with anti-immigration hashtags",
+          "sarcasm mocking immigrants or dreamers, e.g. 'another wonderful dreamer', '[tweet tht-test-1683] a refugee' with anti-immigration hashtags",
           "violence or harm wished on them"
         ],
         "does_not_count": [
@@ -53,7 +53,7 @@
           "the author uses 'bitch' or 'hoe' about herself or as an exclamation ('bitch I'm on my way')",
           "friendly or celebratory messages to a friend, even with 'bitch' and 'hoe' (happy birthday bitch, love you hoe, my bff bitch)",
           "a single 'bitch' aimed at 'you' or 'whoever' with no sign the target is a woman and no other slur",
-          "sayings, jokes or wordplay using the words without attacking anyone ('life's a bitch', 'you can rent a hoe')",
+          "sayings, jokes or wordplay using the words without attacking anyone ('[tweet tht-pool-0076]', '[tweet tht-pool-0396]')",
           "the author criticises or reports sexism or slurs",
           "no woman or women are targeted"
         ]

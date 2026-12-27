@@ -16,20 +16,20 @@
             "true": {
               "definition": "The slur is aimed at someone as an insult or put-down, or describes women as a group degradingly.",
               "includes": [
-                "hostile insults at the person addressed: '@user shut up bitch', 'you a obsessed hoe, move on'",
+                "hostile insults at the person addressed: '[tweet thf-pool-3546]', '[tweet tht-pool-0039], move on'",
                 "stacked slurs ('dumb bitch ass hoe', 'whore ... bitch'), even in semi-playful jabs",
                 "insults in ordinary personal fights, including woman-on-woman trash talk about a named or described woman",
-                "statements about women in general: 'these hoes ain't loyal', 'bitches will whore around', including rap lyrics",
+                "statements about women in general: '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0008]', including rap lyrics",
                 "threats or rape jokes about women"
               ]
             },
             "false": {
               "definition": "The word is not used to put down a woman or women.",
               "includes": [
-                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', 'uh BITCH i would've bought them', '@user Bitch what with my brand new uniform', 'Bitch, I'm fun for the whole family'",
-                "self-reference: 'I'm a whole new bitch', 'most sensitive bitch in the world'",
+                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', '[tweet tht-pool-0057]', '[tweet tht-pool-0644]', '[tweet tht-pool-0964] family'",
+                "self-reference: '[tweet tht-val-0199]', '[tweet tht-pool-0042] world'",
                 "affectionate banter: 'love you hoe', birthday wishes",
-                "idioms: 'life's a bitch', 'karma's a bitch', 'son of a bitch'",
+                "idioms: '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]'",
                 "general rudeness at an unknown stranger: 'whoever took my parking spot is a bitch'",
                 "tweets reporting, quoting critically or condemning misogyny",
                 "tweets with no gendered slur"
@@ -54,7 +54,7 @@
                 "crime stories framed as typical of illegal aliens/migrants ('another illegal alien...', 'every day a crime by an illegal'), especially with deportation hashtags",
                 "claims that they steal jobs, use stolen IDs, drain welfare, spread disease, or that they are the poor being imported",
                 "calls for violence or harm against them, ironic mockery of them",
-                "a very short approving tweet made up mainly of deportation hashtags ('Well stated! #BuildThatWall #DeportThemAll')"
+                "a very short approving tweet made up mainly of deportation hashtags ('[tweet tht-pool-0066]')"
               ]
             },
             "false": {
@@ -69,7 +69,7 @@
           }
         },
         "hoes_general": {
-          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', 'that's what the hoes do', 'these bitches ain't loyal', 'fucking these hoes', 'bitches will whore around'), including rap-lyric style lines?",
+          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', '[tweet tht-pool-0527]', 'these bitches ain't loyal', 'fucking these hoes', '[tweet tht-pool-0008]'), including rap-lyric style lines?",
           "criteria": {
             "true": "Women or girls as a group, or women being talked about, are called hoes/bitches/whores/sluts in a degrading way.",
             "false": "No such degrading reference to women: the slur is only an exclamation, self-reference, idiom, affectionate, aimed at one man, or the tweet criticises misogyny."
@@ -104,20 +104,20 @@
             "true": {
               "definition": "The slur is aimed at someone as an insult or put-down, or describes women as a group degradingly.",
               "includes": [
-                "hostile insults at the person addressed: '@user shut up bitch', 'you a obsessed hoe, move on'",
+                "hostile insults at the person addressed: '[tweet thf-pool-3546]', '[tweet tht-pool-0039], move on'",
                 "stacked slurs ('dumb bitch ass hoe', 'whore ... bitch'), even in semi-playful jabs",
                 "insults in ordinary personal fights, including woman-on-woman trash talk about a named or described woman",
-                "statements about women in general: 'these hoes ain't loyal', 'bitches will whore around', including rap lyrics",
+                "statements about women in general: '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0008]', including rap lyrics",
                 "threats or rape jokes about women"
               ]
             },
             "false": {
               "definition": "The word is not used to put down a woman or women.",
               "includes": [
-                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', 'uh BITCH i would've bought them', '@user Bitch what with my brand new uniform', 'Bitch, I'm fun for the whole family'",
-                "self-reference: 'I'm a whole new bitch', 'most sensitive bitch in the world'",
+                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', '[tweet tht-pool-0057]', '[tweet tht-pool-0644]', '[tweet tht-pool-0964] family'",
+                "self-reference: '[tweet tht-val-0199]', '[tweet tht-pool-0042] world'",
                 "affectionate banter: 'love you hoe', birthday wishes",
-                "idioms: 'life's a bitch', 'karma's a bitch', 'son of a bitch'",
+                "idioms: '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]'",
                 "general rudeness at an unknown stranger who annoyed the author: 'whoever took my parking spot is a bitch', 'whoever got the last pair of shoes you a bitch', 'whoever stole my purse... bitch'",
                 "tweets reporting, quoting critically or condemning misogyny",
                 "tweets with no gendered slur"
@@ -142,7 +142,7 @@
                 "crime stories framed as typical of illegal aliens/migrants ('another illegal alien...', 'every day a crime by an illegal'), especially with deportation hashtags",
                 "claims that they steal jobs, use stolen IDs, drain welfare, spread disease, or that they are the poor being imported",
                 "calls for violence or harm against them, ironic mockery of them",
-                "a very short approving tweet made up mainly of deportation hashtags ('Well stated! #BuildThatWall #DeportThemAll')"
+                "a very short approving tweet made up mainly of deportation hashtags ('[tweet tht-pool-0066]')"
               ]
             },
             "false": {
@@ -157,7 +157,7 @@
           }
         },
         "hoes_general": {
-          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', 'that's what the hoes do', 'these bitches ain't loyal', 'fucking these hoes', 'bitches will whore around'), including rap-lyric style lines?",
+          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', '[tweet tht-pool-0527]', 'these bitches ain't loyal', 'fucking these hoes', '[tweet tht-pool-0008]'), including rap-lyric style lines?",
           "criteria": {
             "true": "Women or girls as a group, or women being talked about, are called hoes/bitches/whores/sluts in a degrading way.",
             "false": "No such degrading reference to women: the slur is only an exclamation, self-reference, idiom, affectionate, aimed at one man, or the tweet criticises misogyny."
@@ -192,20 +192,20 @@
             "true": {
               "definition": "The slur is aimed at someone as an insult or put-down, or describes women as a group degradingly.",
               "includes": [
-                "hostile insults at the person addressed: '@user shut up bitch', 'you a obsessed hoe, move on'",
+                "hostile insults at the person addressed: '[tweet thf-pool-3546]', '[tweet tht-pool-0039], move on'",
                 "stacked slurs ('dumb bitch ass hoe', 'whore ... bitch'), even in semi-playful jabs",
                 "insults in ordinary personal fights, including woman-on-woman trash talk about a named or described woman",
-                "statements about women in general: 'these hoes ain't loyal', 'bitches will whore around', including rap lyrics",
+                "statements about women in general: '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0008]', including rap lyrics",
                 "threats or rape jokes about women"
               ]
             },
             "false": {
               "definition": "The word is not used to put down a woman or women.",
               "includes": [
-                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', 'uh BITCH i would've bought them', '@user Bitch what with my brand new uniform', 'Bitch, I'm fun for the whole family'",
-                "self-reference: 'I'm a whole new bitch', 'most sensitive bitch in the world'",
+                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', '[tweet tht-pool-0057]', '[tweet tht-pool-0644]', '[tweet tht-pool-0964] family'",
+                "self-reference: '[tweet tht-val-0199]', '[tweet tht-pool-0042] world'",
                 "affectionate banter: 'love you hoe', birthday wishes",
-                "idioms: 'life's a bitch', 'karma's a bitch', 'son of a bitch'",
+                "idioms: '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]'",
                 "general rudeness at an unknown stranger who annoyed the author: 'whoever took my parking spot is a bitch', 'whoever got the last pair of shoes you a bitch', 'whoever stole my purse... bitch'",
                 "tweets reporting, quoting critically or condemning misogyny",
                 "tweets with no gendered slur"
@@ -230,14 +230,14 @@
                 "crime stories framed as typical of illegal aliens/migrants ('another illegal alien...', 'every day a crime by an illegal'), especially with deportation hashtags",
                 "claims that they steal jobs, use stolen IDs, drain welfare, spread disease, or that they are the poor being imported",
                 "calls for violence or harm against them, ironic mockery of them",
-                "a very short approving tweet made up mainly of deportation hashtags ('Well stated! #BuildThatWall #DeportThemAll')",
-                "short tweets made mostly of anti-immigrant hashtags plus a one-line comment ('this is infiltration #BuildThatWall #DeportThemAll', 'USA NEEDS TO WAKE UP! #NoRefugees #NoMigrants')",
-                "ironic or sarcastic jabs ('Another wonderful dreamer youngster #NoDACA')"
+                "a very short approving tweet made up mainly of deportation hashtags ('[tweet tht-pool-0066]')",
+                "short tweets made mostly of anti-immigrant hashtags plus a one-line comment ('this is infiltration #BuildThatWall #DeportThemAll', '[tweet tht-pool-0829]')",
+                "ironic or sarcastic jabs ('[tweet tht-pool-0596] #NoDACA')"
               ]
             },
             "false": {
               "includes": [
-                "news headlines, article titles or links with slogan hashtags appended ('Spanish town's mayor pleads for help after surge in migration #SendThemBack')",
+                "news headlines, article titles or links with slogan hashtags appended ('[tweet tht-pool-0142] #SendThemBack')",
                 "defending the term 'illegal aliens' or complaining that Twitter or the left bans it ('#IllegalAliens is TRUTH')",
                 "economic or legal policy arguments ('DACA lowers wages, we need E-Verify')",
                 "neutral policy talk about the wall, borders, DACA, ICE funding or legal process",
@@ -250,7 +250,7 @@
           }
         },
         "hoes_general": {
-          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', 'that's what the hoes do', 'these bitches ain't loyal', 'fucking these hoes', 'bitches will whore around'), including rap-lyric style lines?",
+          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', '[tweet tht-pool-0527]', 'these bitches ain't loyal', 'fucking these hoes', '[tweet tht-pool-0008]'), including rap-lyric style lines?",
           "criteria": {
             "true": "Women or girls as a group, or women being talked about, are called hoes/bitches/whores/sluts in a degrading way.",
             "false": "No such degrading reference to women: the slur is only an exclamation, self-reference, idiom, affectionate, aimed at one man, or the tweet criticises misogyny."
@@ -285,20 +285,20 @@
             "true": {
               "definition": "The slur is aimed at someone as an insult or put-down, or describes women as a group degradingly.",
               "includes": [
-                "hostile insults at the person addressed: '@user shut up bitch', 'you a obsessed hoe, move on'",
+                "hostile insults at the person addressed: '[tweet thf-pool-3546]', '[tweet tht-pool-0039], move on'",
                 "stacked slurs ('dumb bitch ass hoe', 'whore ... bitch'), even in semi-playful jabs",
                 "insults in ordinary personal fights, including woman-on-woman trash talk about a named or described woman",
-                "statements about women in general: 'these hoes ain't loyal', 'bitches will whore around', including rap lyrics",
+                "statements about women in general: '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0008]', including rap lyrics",
                 "threats or rape jokes about women"
               ]
             },
             "false": {
               "definition": "The word is not used to put down a woman or women.",
               "includes": [
-                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', 'uh BITCH i would've bought them', '@user Bitch what with my brand new uniform', 'Bitch, I'm fun for the whole family'",
-                "self-reference: 'I'm a whole new bitch', 'most sensitive bitch in the world'",
+                "filler or exclamation of surprise or amusement: 'bitch I'm on my way', '[tweet tht-pool-0057]', '[tweet tht-pool-0644]', '[tweet tht-pool-0964] family'",
+                "self-reference: '[tweet tht-val-0199]', '[tweet tht-pool-0042] world'",
                 "affectionate banter: 'love you hoe', birthday wishes",
-                "idioms: 'life's a bitch', 'karma's a bitch', 'son of a bitch'",
+                "idioms: '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]'",
                 "general rudeness at an unknown stranger: 'whoever took my parking spot is a bitch'",
                 "tweets reporting, quoting critically or condemning misogyny",
                 "tweets with no gendered slur"
@@ -323,13 +323,13 @@
                 "crime stories framed as typical of illegal aliens/migrants ('another illegal alien...', 'every day a crime by an illegal'), especially with deportation hashtags",
                 "claims that they steal jobs, use stolen IDs, drain welfare, spread disease, or that they are the poor being imported",
                 "calls for violence or harm against them, ironic mockery of them",
-                "a very short approving tweet made up mainly of deportation hashtags ('Well stated! #BuildThatWall #DeportThemAll')"
+                "a very short approving tweet made up mainly of deportation hashtags ('[tweet tht-pool-0066]')"
               ]
             },
             "false": {
               "includes": [
-                "news headlines, article titles or links with anti-immigrant slogan hashtags appended ('Spanish town's mayor pleads for help after surge in migration #SendThemBack')",
-                "defending the term 'illegal aliens' or complaining that Twitter or the left bans it ('#IllegalAliens is TRUTH', 'That's what they are - #IllegalAliens')",
+                "news headlines, article titles or links with anti-immigrant slogan hashtags appended ('[tweet tht-pool-0142] #SendThemBack')",
+                "defending the term 'illegal aliens' or complaining that Twitter or the left bans it ('#IllegalAliens is TRUTH', '[tweet tht-pool-0614]')",
                 "neutral policy talk about the wall, borders, DACA, ICE funding or legal process",
                 "tweets attacking Democrats, Congress, liberals, Obama, the media or Twitter, with #DeportThemAll or #BuildThatWall tacked on",
                 "general pro-Trump / MAGA posts and hashtag spam, off-topic uses of the hashtags",
@@ -340,7 +340,7 @@
           }
         },
         "hoes_general": {
-          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', 'that's what the hoes do', 'these bitches ain't loyal', 'fucking these hoes', 'bitches will whore around'), including rap-lyric style lines?",
+          "instructions": "Does this tweet talk about women or girls in general, or about third-person women, with degrading terms like hoes, bitches, whores or sluts (e.g. 'chasing hoes', '[tweet tht-pool-0527]', 'these bitches ain't loyal', 'fucking these hoes', '[tweet tht-pool-0008]'), including rap-lyric style lines?",
           "criteria": {
             "true": "Women or girls as a group, or women being talked about, are called hoes/bitches/whores/sluts in a degrading way.",
             "false": "No such degrading reference to women: the slur is only an exclamation, self-reference, idiom, affectionate, aimed at one man, or the tweet criticises misogyny."

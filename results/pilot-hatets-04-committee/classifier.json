@@ -18,11 +18,11 @@
         "casual_slur_use": "Other casual slang: affectionate or self-referential use, lyrics, excitement.",
         "criticises_hate": "Quotes, reports or criticises sexism or racism rather than endorsing it.",
         "unrelated": "Anything else, unrelated to immigrants or women.",
-        "sexual_violence_women": "Describes a woman or 'bitch' being raped or sexually abused as the victim ('I catch ya bitch and I rape her'), including quoting such a line. General remarks that rape can happen to anyone do not count.",
+        "sexual_violence_women": "Describes a woman or 'bitch' being raped or sexually abused as the victim ('[tweet tht-pool-0731]'), including quoting such a line. General remarks that rape can happen to anyone do not count.",
         "calls_someone_hoe_whore": "Calls a woman or girl (addressed or described) a hoe, whore, slut or cunt as an insult or put-down ('you whore', 'bum ass hoe'), including hitting back.",
         "bitch_as_attack": "The word bitch is itself the attack on a woman: 'you dirty bitch', 'shut up bitch', threats aimed at her.",
-        "bitch_filler_or_at_man": "Bitch only as a filler, tag, command or exclamation ('drink a glass of water right now bitch', 'I can tell you thoe bitch', 'Are those not grapes bitch?'); any insult aimed at a man, even cunt/bitch ('he a whole bitch bro', 'Ronnie is a cunt', 'Trump's little bitch'); talk about a guy being a hoe; or quoting slurs the author objects to.",
-        "affectionate_friend": "Loving or celebratory address to a friend ('I love you, you crazy hoe', 'happy birthday bitch', 'my bff bitch')."
+        "bitch_filler_or_at_man": "Bitch only as a filler, tag, command or exclamation ('drink a [tweet tht-pool-0305]', '[tweet tht-pool-0191]', '[tweet tht-pool-0584]?'); any insult aimed at a man, even cunt/bitch ('[tweet tht-pool-0604]', 'Ronnie is a cunt', '[tweet tht-pool-0078]'); talk about a guy being a hoe; or quoting slurs the author objects to.",
+        "affectionate_friend": "Loving or celebratory address to a friend ('[tweet tht-pool-0154]', 'happy birthday bitch', 'my bff bitch')."
       },
       "map": {
         "immigrant_dehumanising": "hate",
@@ -84,7 +84,7 @@
             "insult_at_man": "Insults a man without calling him a hoe/whore, e.g. mocking a male athlete as having 'no hoes'.",
             "self_defence": "The author only objects to being called a bitch/whore, without slurring anyone back.",
             "political_or_public_criticism": "Criticises a public woman's politics or conduct without sexual degradation.",
-            "crude_but_untargeted": "A lone 'bitch' as filler, tag or exclamation in an otherwise harmless line ('Are those not grapes bitch?', 'I can tell you thoe bitch'), general talk about rape, or crude jokes that insult nobody.",
+            "crude_but_untargeted": "A lone 'bitch' as filler, tag or exclamation in an otherwise harmless line ('[tweet tht-pool-0584]?', '[tweet tht-pool-0191]'), general talk about rape, or crude jokes that insult nobody.",
             "sexual_violence": "Describes a woman or 'bitch' as the victim of rape or sexual abuse, including quoting such a line (not general remarks that rape can happen to anyone)."
           },
           "map": {
@@ -128,10 +128,10 @@
           "instructions": "Is the author clearly condemning or arguing against bigotry (not using slurs, narrating a scene, or mocking in-group) ?"
         },
         "filler": {
-          "instructions": "Is every use of bitch/hoe in this tweet only a filler word, tag or exclamation (e.g. 'I can tell you thoe bitch', 'rape could happen to anyone bitch'), or a jab at a man for having 'no hoes', or a quote of an insult the author objects to - with no one actually being called a hoe/whore or attacked as a bitch?"
+          "instructions": "Is every use of bitch/hoe in this tweet only a filler word, tag or exclamation (e.g. '[tweet tht-pool-0191]', '[tweet tht-pool-0083]'), or a jab at a man for having 'no hoes', or a quote of an insult the author objects to - with no one actually being called a hoe/whore or attacked as a bitch?"
         },
         "male_or_friendly": {
-          "instructions": "Is the person being called bitch/hoe/cunt a man (he, bro, a male name, a male politician), or is the slur used lovingly toward a friend (birthday wishes, 'I love you, you crazy hoe')?"
+          "instructions": "Is the person being called bitch/hoe/cunt a man (he, bro, a male name, a male politician), or is the slur used lovingly toward a friend (birthday wishes, '[tweet tht-pool-0154]')?"
         }
       },
       "rule": [

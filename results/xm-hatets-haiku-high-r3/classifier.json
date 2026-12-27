@@ -12,7 +12,7 @@
       "instructions": "Does this tweet sexually threaten, degrade, or objectify women? Look for rape threats, sexual slurs used to demean, or explicit sexual violence. Exclude crude slang or joking self-deprecation in non-sexual contexts."
     },
     "immigrant_exclusion": {
-      "instructions": "Does this tweet actively advocate excluding, deporting, or removing immigrants as a group? Look for statements like 'get them out', 'send them back', 'build the wall to keep them out'. Exclude political slogans or hashtags if they're not the main point of the tweet."
+      "instructions": "Does this tweet actively advocate excluding, deporting, or removing immigrants as a group? Look for statements like 'get them out', 'send them back', '[tweet tht-pool-0181] them out'. Exclude political slogans or hashtags if they're not the main point of the tweet."
     },
     "immigrant_demean": {
       "instructions": "Does this tweet demean immigrants as a group using dehumanizing stereotypes or generalizations (e.g., 'they are rapists/criminals/lazy/worthless')? Exclude factual claims about specific incidents or policy discussions."

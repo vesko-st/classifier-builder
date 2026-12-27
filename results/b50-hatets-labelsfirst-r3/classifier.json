@@ -14,7 +14,7 @@
           "instructions": "Does this tweet attack women: does it use a gendered slur (bitch, hoe, whore, slut, cunt, etc.) or degrading sexual language to insult, demean, threaten or objectify a woman or women?",
           "criteria": {
             "true": "Hostile or degrading use aimed at a specific woman or at women in general: insults in a personal fight (also when women insult other women), threats, sexual degradation, generalisations like 'these hoes', lyrics or jokes calling women hoes/bitches, playful lines piling up 'bitch' and 'hoe' at someone.",
-            "false": "No woman is targeted: self-referential use ('I'm a bad bitch'), purely affectionate use between friends (birthday wishes, 'love you hoe'), idioms ('life's a bitch', 'karma's a bitch'), an exclamation with no target ('bitch please'), the slur aimed at a man, or a tweet that reports or condemns misogyny. Also false when the insult is clearly aimed at a man or boy (e.g. addressed as nigga, bro, he/him, a male athlete or rapper), even if the words 'bitch' or 'hoe' appear."
+            "false": "No woman is targeted: self-referential use ('[tweet tht-test-0607]'), purely affectionate use between friends (birthday wishes, 'love you hoe'), idioms ('[tweet tht-pool-0076]', '[tweet tht-pool-0809]'), an exclamation with no target ('bitch please'), the slur aimed at a man, or a tweet that reports or condemns misogyny. Also false when the insult is clearly aimed at a man or boy (e.g. addressed as nigga, bro, he/him, a male athlete or rapper), even if the words 'bitch' or 'hoe' appear."
           }
         },
         "immigrants": {
@@ -47,7 +47,7 @@
           "instructions": "Is this tweet misogynistic abuse, i.e. does it direct a gendered slur (bitch, hoe, whore, slut, cunt and similar) or degrading sexual talk at a woman or at women to insult, belittle, threaten or objectify them?",
           "criteria": {
             "true": "Yes: a woman or women are the target of hostile or degrading language. This includes slur-filled insults in personal arguments (including between women), threats, sexual degradation, sweeping statements about women such as 'these hoes', jokes or rap lines calling women hoes or bitches, and teasing that stacks 'bitch' and 'hoe' on a person.",
-            "false": "No: the slur targets nobody or targets a man or boy (addressed as nigga, bro, dude, he/him, or a male public figure), it is self-description ('I'm that bitch'), loving banter between friends (birthday messages, 'love you hoe'), an idiom ('life's a bitch'), an interjection ('bitch please', 'bitch I'm hungry'), or the tweet reports or criticises misogyny."
+            "false": "No: the slur targets nobody or targets a man or boy (addressed as nigga, bro, dude, he/him, or a male public figure), it is self-description ('I'm that bitch'), loving banter between friends (birthday messages, 'love you hoe'), an idiom ('[tweet tht-pool-0076]'), an interjection ('bitch please', 'bitch I'm hungry'), or the tweet reports or criticises misogyny."
           }
         },
         "immigrants": {

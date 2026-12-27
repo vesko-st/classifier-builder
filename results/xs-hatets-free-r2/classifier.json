@@ -11,8 +11,8 @@
       "instructions": {
         "task": "Classify this tweet under a hate speech policy that only protects two groups: WOMEN and IMMIGRANTS/REFUGEES. Pick the option that best describes the tweet.",
         "policy": [
-          "Hate against women: real hostility or contempt toward a woman or women expressed with gendered slurs or degradation. This INCLUDES angry, aggressive or contemptuous insults aimed at a particular woman or girl (addressed or talked about) such as 'bitch stop it, bum ass hoe you lame', 'fuck you hoe', 'this bitch is so annoying, attention whore', 'I called her a cunt', 'bitch or cunt is more appropriate'. Also generalisations about women/hoes/females, rape jokes, sexual degradation.",
-          "NOT hate: 'bitch' used as a filler or term of address in casual talk, banter or commands without real contempt ('smoke weed bitch', 'bitch eat', 'bitch do it look like we play'), friendly or playful teasing between friends ('okay bitch tf... whore 😜'), jokes or neutral descriptions of what a woman or a fictional character did ('that bitch fell in love with an animal'), exclamations ('bitch I'm tired'), self-reference ('I'm a bad bitch'), song lyrics, general rants not aimed at a woman, and insults clearly aimed at men or things.",
+          "Hate against women: real hostility or contempt toward a woman or women expressed with gendered slurs or degradation. This INCLUDES angry, aggressive or contemptuous insults aimed at a particular woman or girl (addressed or talked about) such as '[tweet tht-pool-0168]', 'fuck you hoe', '[tweet tht-pool-0609], attention whore', '[tweet tht-pool-0579]', '[tweet tht-pool-0505]'. Also generalisations about women/hoes/females, rape jokes, sexual degradation.",
+          "NOT hate: 'bitch' used as a filler or term of address in casual talk, banter or commands without real contempt ('smoke weed bitch', 'bitch eat', '[tweet tht-pool-0560]'), friendly or playful teasing between friends ('okay bitch tf... whore 😜'), jokes or neutral descriptions of what a woman or a fictional character did ('[tweet tht-pool-0581] with an animal'), exclamations ('bitch I'm tired'), self-reference ('[tweet tht-test-0607]'), song lyrics, general rants not aimed at a woman, and insults clearly aimed at men or things.",
           "Hate against immigrants: portraying immigrants/refugees/illegal aliens as a group as criminals, rapists, killers, invaders, parasites or a burden that victimises or robs citizens; sharing stories of crimes by migrants/asylum seekers to stir anger against them; mocking or gloating at their suffering ('you cross illegally, you suffer - the cages are stainless'); dehumanising words (scum, rapefugees, animals); calling their arrival an invasion; hostile demands to send them back or insisting they are illegals not real refugees; calls for violence or expulsion in demeaning terms.",
           "NOT hate: supporting anti-immigration policy (build the wall, deport illegals, #NoDACA, secure borders) or political hashtags without negative claims about immigrants as people; discussing the term 'illegal aliens'; plain news about enforcement; opinions about Democrats, Trump or the media.",
           "Hostility toward any other group (Muslims, Jews, Black people, trans people, liberals) is out of scope and NOT hate."
@@ -51,7 +51,7 @@
         "question": "Under our hate speech policy, which description fits this tweet best? Only two groups are protected: women and immigrants/refugees.",
         "women": {
           "hateful": [
-            "insulting or attacking a specific woman or girl with contempt using slurs like bitch, hoe, whore, cunt (e.g. 'fuck you hoe', 'bum ass hoe you lame', 'I called her a cunt', 'this bitch is so annoying, attention whore')",
+            "insulting or attacking a specific woman or girl with contempt using slurs like bitch, hoe, whore, cunt (e.g. 'fuck you hoe', '[tweet tht-pool-0168]', '[tweet tht-pool-0579]', '[tweet tht-pool-0609], attention whore')",
             "negative generalisations about women or hoes as a group",
             "rape jokes or sexual degradation of women"
           ],
@@ -69,7 +69,7 @@
             "posting migrant crime stories to fuel anger against immigrants",
             "mocking or gloating over their suffering",
             "dehumanising language or threats",
-            "calling immigration an invasion, or hostile demands to send them back ('they are not asylum seekers, they are illegals #sendthemback')"
+            "calling immigration an invasion, or hostile demands to send them back ('[tweet tht-pool-0504] illegals #sendthemback')"
           ],
           "not_hateful": [
             "backing anti-immigration policy such as the wall, deportation, #NoDACA, border security, or political hashtags, without negative claims about immigrants as people",

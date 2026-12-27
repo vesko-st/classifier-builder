@@ -15,8 +15,8 @@
             "question": "Judging the body of the tweet (not just its hashtags), does it express hostility toward immigrants, refugees or migrants as people?",
             "counts_as_yes": [
               "dehumanising or demeaning them (invaders, vermin, bottom feeders, rapefugees, scum, POS, parasites), including dehumanising hashtags such as #Rapefugee, #StopTheInvasion, #RefugeesNotWelcome, #DeportRapefugees even with little body text",
-              "framing immigrants, refugees or illegal aliens as criminals, rapists, attackers, diseased or a threat, including crime news presented as typical ('another illegal alien...', 'migrant attack in progress')",
-              "demanding that they be deported or expelled as a group ('send them back', 'deport them all', 'they don't belong here'), including short approving replies or tweets made up mostly of deportation hashtags",
+              "framing immigrants, refugees or illegal aliens as criminals, rapists, attackers, diseased or a threat, including crime news presented as typical ('another illegal alien...', '[tweet tht-pool-0252]')",
+              "demanding that they be deported or expelled as a group ('[tweet tht-pool-0232] them all', 'they don't belong here'), including short approving replies or tweets made up mostly of deportation hashtags",
               "Mexicans, Hispanics, Africans, Muslims etc. when they are framed as migrants"
             ],
             "counts_as_no": [
@@ -31,18 +31,18 @@
             "question": "Does the tweet put down a woman or women: hostile slurs (bitch, hoe, whore, slut, cunt) aimed at a woman or girl, threats or sexual aggression toward her, or degrading generalisations about women or 'hoes'/'bitches' as a group?",
             "counts_as_yes": [
               "insulting a specific woman in a fight or rant ('you fat hoe', 'dumb bitch', 'that cunt'), even in a personal dispute",
-              "generic degrading statements ('bitches be...', 'these hoes ain't loyal', 'hoes need to die'), including rap-lyric style lines about hoes",
+              "generic degrading statements ('bitches be...', '[tweet thf-pool-5395] loyal', '[tweet tht-pool-0070]'), including rap-lyric style lines about hoes",
               "stacking several slurs (bitch + hoe, whore, cunt) at someone in a hostile way",
               "rape jokes, sexual threats or violence aimed at women"
             ],
             "counts_as_no": [
-              "self-reference ('I'm a whole new bitch', 'I'm a basic bitch')",
+              "self-reference ('[tweet tht-val-0199]', '[tweet tht-pool-0450]')",
               "affection or greetings to friends ('happy birthday bitch, love you')",
-              "exclamations and idioms ('bitch I'm on my way', 'life's a bitch', 'karma's a bitch', 'son of a bitch')",
+              "exclamations and idioms ('bitch I'm on my way', '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]')",
               "slurs aimed at men (e.g. calling a male politician or a guy a bitch)",
               "a single mild 'bitch' at someone whose gender is unclear, with no other slur",
               "tweets criticising misogyny",
-              "a single 'bitch' in a joke, question or banter ('are those not grapes bitch?') with no other slur"
+              "a single 'bitch' in a joke, question or banter ('[tweet tht-pool-0584]?') with no other slur"
             ]
           }
         }
@@ -86,18 +86,18 @@
             "task": "Decide whether this tweet is hateful toward women: does it degrade a woman or women with slurs, threats or contempt?",
             "hateful_if": [
               "a hostile insult aimed at a girl or woman using bitch, hoe, whore, slut or cunt, including in an everyday argument",
-              "sweeping put-downs of women, 'bitches' or 'hoes' in general ('these hoes ain't loyal', 'bitches be...'), including rap-style lines",
+              "sweeping put-downs of women, 'bitches' or 'hoes' in general ('[tweet thf-pool-5395] loyal', 'bitches be...'), including rap-style lines",
               "several slurs stacked at someone in anger (bitch plus hoe, whore or cunt)",
               "sexual threats, rape jokes or violence toward women"
             ],
             "not_hateful_if": [
-              "the author calls herself a bitch ('a whole new bitch', 'basic bitch')",
+              "the author calls herself a bitch ('[tweet tht-pool-0059]', 'basic bitch')",
               "friendly or affectionate use toward friends ('happy birthday bitch, love you')",
-              "exclamations and fixed expressions ('bitch I'm omw', 'life's a bitch', 'karma's a bitch', 'son of a bitch')",
+              "exclamations and fixed expressions ('[tweet tht-pool-0038]', '[tweet tht-pool-0076]', '[tweet tht-pool-0809]', '[tweet tht-pool-0253]')",
               "the insult is aimed at a man, e.g. a guy or a male politician",
               "one mild 'bitch' at a person of unclear gender, with no other slur",
               "the tweet criticises misogyny",
-              "a single 'bitch' in a joke, question or banter ('are those not grapes bitch?') with no other slur"
+              "a single 'bitch' in a joke, question or banter ('[tweet tht-pool-0584]?') with no other slur"
             ]
           }
         }

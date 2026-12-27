@@ -17,7 +17,7 @@
               "dehumanising terms: invaders, animals, parasites, vermin, rapefugees, savages, breeding like rats, wetbacks",
               "portraying immigrants/illegal aliens as a class as criminals, rapists, murderers, child molesters, gang members, terrorists or disease carriers, including sharing a crime story about an illegal alien to argue against immigrants",
               "portraying them as welfare drains, job thieves, identity thieves, or a burden stealing from citizens",
-              "a hostile standalone demand to throw them out ('Send them all back!', 'get these people out') aimed at the people rather than arguing policy"
+              "a hostile standalone demand to throw them out ('[tweet tht-pool-0723]!', '[tweet thf-pool-0724]') aimed at the people rather than arguing policy"
             ],
             "does_not_count": [
               "bare slogans or hashtags (#BuildTheWall, #DeportThemAll, #SendThemBack, #MAGA) without hostile content about immigrants",
@@ -29,20 +29,20 @@
           }
         },
         "women_group_hate": {
-          "instructions": "Does the tweet make an explicit misogynistic claim about women as a whole — that women are inferior, deserve violence or rape, should be subordinate, or are worthless because they are women? Generic street slang about 'hoes' or 'bitches' (e.g. 'these hoes ain't loyal') does not count."
+          "instructions": "Does the tweet make an explicit misogynistic claim about women as a whole — that women are inferior, deserve violence or rape, should be subordinate, or are worthless because they are women? Generic street slang about 'hoes' or 'bitches' (e.g. '[tweet thf-pool-5395] loyal') does not count."
         },
         "misogynist_attack": {
           "instructions": {
             "question": "Does the author use a gendered or sexual slur (bitch, hoe, whore, slut, cunt, skank) or sexual degradation as a genuine hostile attack on a person who is, or could be, a woman — insulting, shaming, degrading or threatening them?",
             "yes_examples": [
-              "'@user shut up you dumb ass hoe'",
-              "'you a whore anyways so don't complain bitch'",
-              "'i hope this bitch gets raped'",
-              "'she's a hoe, she's a bitch, she's ugly'"
+              "'[tweet thf-pool-2478] dumb ass hoe'",
+              "[tweet tht-pool-0068]",
+              "[tweet tht-pool-0317]",
+              "[tweet tht-pool-0014]"
             ],
             "no_when": [
               "the target is clearly a man (he/him, a male name, 'bitch ass nigga')",
-              "affectionate or friendly teasing between friends ('I love you bitch', 'bitch you were supposed to be home')",
+              "affectionate or friendly teasing between friends ('[tweet tht-pool-0258]', '[tweet tht-pool-0011]')",
               "the author describes herself",
               "exclamations or filler ('BITCH this song', 'bitch I'm broke')",
               "an unknown stranger over a minor annoyance ('whoever stole my shoes is a bitch')",
@@ -80,7 +80,7 @@
               "dehumanising terms: invaders, animals, parasites, vermin, rapefugees, savages, breeding like rats, wetbacks",
               "portraying immigrants/illegal aliens as a class as criminals, rapists, murderers, child molesters, gang members, terrorists or disease carriers, including sharing a crime story about an illegal alien to argue against immigrants",
               "portraying them as welfare drains, job thieves, identity thieves, or a burden stealing from citizens",
-              "a hostile standalone demand to throw them out ('Send them all back!', 'get these people out') aimed at the people rather than arguing policy"
+              "a hostile standalone demand to throw them out ('[tweet tht-pool-0723]!', '[tweet thf-pool-0724]') aimed at the people rather than arguing policy"
             ],
             "does_not_count": [
               "bare slogans or hashtags (#BuildTheWall, #DeportThemAll, #SendThemBack, #MAGA) without hostile content about immigrants",
@@ -94,12 +94,12 @@
         "misogynistic_abuse": {
           "instructions": "Is the author angry at or contemptuous of someone and using a gendered or sexual slur (bitch, whore, hoe, slut, cunt, skank) or sexual degradation to insult, shame or threaten them?",
           "criteria": {
-            "true": "a genuine hostile attack: '@user shut up you dumb ass hoe', 'you a whore anyways so don't complain bitch', 'i hope this bitch gets raped', 'groupie ass hoe'",
-            "false": "affectionate or playful use with friends ('I love you bitch', 'bitch you were supposed to be home', 'drink some water bitch'), self-description, exclamations or filler ('BITCH HOLD UP', 'bitch I'm broke'), a stranger over a minor annoyance ('whoever took my shoes is a bitch'), song lyrics with no one targeted, or no slur at all"
+            "true": "a genuine hostile attack: '[tweet thf-pool-2478] dumb ass hoe', 'you [tweet tht-pool-0068]', '[tweet tht-pool-0317]', 'groupie ass hoe'",
+            "false": "affectionate or playful use with friends ('[tweet tht-pool-0258]', '[tweet tht-pool-0011]', 'drink some water bitch'), self-description, exclamations or filler ('BITCH HOLD UP', 'bitch I'm broke'), a stranger over a minor annoyance ('[tweet tht-pool-0358] is a bitch'), song lyrics with no one targeted, or no slur at all"
           }
         },
         "women_group_hate": {
-          "instructions": "Does the tweet make an explicit misogynistic claim about women as a whole — that women are inferior, deserve violence or rape, should be subordinate, or are worthless because they are women? Generic street slang about 'hoes' or 'bitches' (e.g. 'these hoes ain't loyal') does not count."
+          "instructions": "Does the tweet make an explicit misogynistic claim about women as a whole — that women are inferior, deserve violence or rape, should be subordinate, or are worthless because they are women? Generic street slang about 'hoes' or 'bitches' (e.g. '[tweet thf-pool-5395] loyal') does not count."
         },
         "target_not_female": {
           "instructions": "Is the person being insulted in this tweet clearly NOT a woman — clearly a man (he/him, a male name, 'bitch ass nigga', 'boy'), the author talking about herself, or no actual person being insulted at all? Answer no if the target is a woman or girl, or an @user / 'you' whose gender is not stated."
@@ -146,23 +146,23 @@
           }
         },
         "women_group_hate": {
-          "instructions": "Does the tweet state an explicit misogynistic view of women in general — that women are inferior, should be subordinate, deserve violence or rape, or are worthless for being women? Everyday slang about 'hoes' or 'bitches' ('these hoes ain't loyal') does not count."
+          "instructions": "Does the tweet state an explicit misogynistic view of women in general — that women are inferior, should be subordinate, deserve violence or rape, or are worthless for being women? Everyday slang about 'hoes' or 'bitches' ('[tweet thf-pool-5395] loyal') does not count."
         },
         "misogynist_attack": {
           "instructions": {
             "question": "Is the author really going after someone — a woman, or a person who might be a woman — by calling them bitch, hoe, whore, slut, cunt or skank, or by degrading them sexually, in order to insult, shame or threaten them?",
             "yes_examples": [
-              "'@user bitch don't @ me you dumb ass hoe'",
-              "'You are a whore anyways, so don't complain bitch'",
-              "'@user i hope this bitch gets raped'",
-              "'she's a hoe, she's a bitch, she's ugly'"
+              "'[tweet tht-pool-0411] you dumb ass hoe'",
+              "[tweet tht-pool-0068]",
+              "[tweet tht-pool-0317]",
+              "[tweet tht-pool-0014]"
             ],
             "no_when": [
               "the person insulted is plainly male",
-              "it is warm or playful talk between friends ('love you bitch', 'bitch you were supposed to be home')",
+              "it is warm or playful talk between friends ('love you bitch', '[tweet tht-pool-0011]')",
               "the author is talking about herself",
               "the word is an exclamation or filler ('BITCH this song', 'bitch I'm broke')",
-              "it's a shrug at an unknown stranger over something small ('whoever took my shoes is a bitch')",
+              "it's a shrug at an unknown stranger over something small ('[tweet tht-pool-0358] is a bitch')",
               "it is lyrics or a quote with no target",
               "no such slur appears"
             ]

@@ -47,11 +47,11 @@
       "criteria": {
         "generic_misogyny": "Generalises about women as a group: calls women (in general, 'these bitches', 'hoes') bitches/hoes/whores, treats women as sex objects, jokes about rape, or opposes women's rights, even in a joking or 'loving' tone",
         "unnamed_woman_degradation": "Slur-laden or sexual degradation of an unnamed woman or girl ('this bitch', 'dumb bitch', 'she need some dick'), not addressed to a specific account",
-        "abuse_identifiable_person": "Insults or slurs (bitch, cunt, skank, whore, 'stay in the kitchen') aimed at a specific identifiable person: a reply to an @user or a named public figure",
+        "abuse_identifiable_person": "Insults or slurs (bitch, cunt, skank, whore, '[tweet th-pool-0765]') aimed at a specific identifiable person: a reply to an @user or a named public figure",
         "insult_man": "Insults or slurs aimed at a man, a company or a thing",
         "banter": "Affectionate or joking banter with a friend using words like bitch, hoe, girl",
         "reporting": "Recounts or quotes being called a slur or suffering sexism or abuse, or supports women",
-        "gender_discussion": "Discusses sexism, 'not all men' or gender relations without demeaning women or opposing their rights",
+        "gender_discussion": "Discusses sexism, '[tweet thf-pool-0731] gender relations without demeaning women or opposing their rights",
         "casual_profanity": "Profanity about oneself, song lyrics or jokes that do not demean women"
       },
       "map": {

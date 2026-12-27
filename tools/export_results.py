@@ -10,7 +10,8 @@ For every run under runs/ with saved snapshots, writes
 
 and results/runs.csv with one row per run, including which version of the simulated
 user answered its questions (the paper reports version 4). Bought labels, journals, transcripts
-and per-record predictions stay in runs/.
+and per-record predictions stay in runs/. HatEval tweets quoted in the exported files are
+replaced with record ids (tools/redact_tweets.py).
 
     python tools/export_results.py [--exclude PREFIX ...]
 """
@@ -25,6 +26,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import redact_tweets
 from common import ROOT
 
 RUNS = ROOT / "runs"
@@ -124,6 +126,9 @@ def main() -> int:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    redactor = redact_tweets.Redactor()
+    for path in redact_tweets.published_files():
+        redactor.file(path)
     print(f"exported {len(rows)} runs to {OUT.relative_to(ROOT)}/")
     return 0
 

@@ -46,7 +46,7 @@
           }
         },
         "male_target": {
-          "instructions": "Is the insult clearly aimed at a man or boy (e.g. 'bitch boy', 'son of a bitch', a named man, 'he')?"
+          "instructions": "Is the insult clearly aimed at a man or boy (e.g. 'bitch boy', '[tweet tht-pool-0253]', a named man, 'he')?"
         }
       },
       "rule": [
@@ -109,7 +109,7 @@
           }
         },
         "male_target": {
-          "instructions": "Is the insult clearly aimed at a man or boy (e.g. 'bitch boy', 'son of a bitch', a named man, 'he')?"
+          "instructions": "Is the insult clearly aimed at a man or boy (e.g. 'bitch boy', '[tweet tht-pool-0253]', a named man, 'he')?"
         }
       },
       "rule": [

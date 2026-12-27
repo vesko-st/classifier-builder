@@ -11,10 +11,10 @@
       "state_template": "Tweet:\n{{input}}",
       "questions": {
         "imm_exclusion": {
-          "instructions": "Does this tweet approvingly demand that immigrants, refugees, migrants or illegal aliens themselves be deported, expelled, sent back, removed, cut off, or attacked? Demands like 'get rid of them', 'send them home', 'get them out', #DeportThemAll, #SendThemBack or #Deport attached to a story about them count. Supporting the wall, border security, ICE, ending DACA or no amnesty, by itself, does not count. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: 'no people from these countries should be allowed in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
+          "instructions": "Does this tweet approvingly demand that immigrants, refugees, migrants or illegal aliens themselves be deported, expelled, sent back, removed, cut off, or attacked? Demands like '[tweet thf-pool-5643]', 'send them home', 'get them out', #DeportThemAll, #SendThemBack or #Deport attached to a story about them count. Supporting the wall, border security, ICE, ending DACA or no amnesty, by itself, does not count. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: '[tweet tht-pool-0625] in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
           "criteria": {
-            "true": "The author endorses removing or harming immigrants/refugees as people (e.g. 'Get rid of #IllegalAliens build the wall!!!!', '#LockHimUp and #Deport him #DeportThemAll'). Also demands to bar them from entering (e.g. 'we do not want them here, no people from these countries should be allowed', '#NoRefugees #NoMigrants').",
-            "false": "No demand to remove or harm the people themselves: border-wall, ICE, DACA, amnesty or election talk; news; legal or definitional points; criticism of politicians; or not about immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should start deportation, DACA has to end', 'only $10 million to deport 20 million illegals? they need more money')."
+            "true": "The author endorses removing or harming immigrants/refugees as people (e.g. '[tweet tht-pool-0589]!!!!', '[tweet tht-pool-0441]'). Also demands to bar them from entering (e.g. '[tweet tht-pool-0625] them here, [tweet tht-pool-0625]', '#NoRefugees #NoMigrants').",
+            "false": "No demand to remove or harm the people themselves: border-wall, ICE, DACA, amnesty or election talk; news; legal or definitional points; criticism of politicians; or not about immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should [tweet tht-pool-0249]', '[tweet tht-pool-0213] deport 20 million illegals? they need more money')."
           }
         },
         "imm_demean": {
@@ -34,14 +34,14 @@
         "women_sexual_violence": {
           "instructions": "Does this tweet endorse, joke approvingly about, or threaten rape or sexual violence against women?",
           "criteria": {
-            "true": "Endorses or threatens sexual violence toward women (e.g. 'u scared to rape a bitch?').",
+            "true": "Endorses or threatens sexual violence toward women (e.g. '[tweet tht-pool-0084]?').",
             "false": "No endorsement or threat of sexual violence against women (including tweets that condemn rape)."
           }
         },
         "women_individual": {
           "instructions": "Is this tweet an angry, contemptuous attack on a particular woman or girl that degrades her with sexualised or gendered slurs (whore, slut, hoe, cunt, bitch), for example calling her a whore, worthless or disgusting, or threatening her? Ignore 'bitch' or 'hoe' used as an interjection, a form of address in casual talk ('nah bitch', 'bitch I...'), filler, lyrics, or about the author herself.",
           "criteria": {
-            "true": "A real woman is the target and the slurs are used to degrade her with evident contempt (e.g. 'Bitch stop lying and accept it, you're a whore, move out', 'Bitch you just want attention. Dont bring your whore self in this', 'Ask this old whore to suicide').",
+            "true": "A real woman is the target and the slurs are used to degrade her with evident contempt (e.g. '[tweet tht-pool-0545], move out', '[tweet tht-pool-0255] [tweet tht-pool-0255]', '[tweet tht-pool-0567]').",
             "false": "Casual or joking slang, banter or affection, exclamations, self-description, lyrics or quotes, mild annoyance, insults aimed at a man or a male politician, reporting names someone else used, or no gendered slur."
           }
         }
@@ -74,10 +74,10 @@
       "state_template": "Tweet to assess:\n{{input}}",
       "questions": {
         "imm_exclusion": {
-          "instructions": "Is the author endorsing the removal of immigrants, refugees, migrants or illegal aliens as people, i.e. demanding that they be deported, sent home, thrown out, cut off or harmed? Hashtags such as #DeportThemAll, #SendThemBack or #Deport count when attached as a demand about them. Merely backing the border wall, ICE, border security, the end of DACA, or opposing amnesty does not count on its own. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: 'no people from these countries should be allowed in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
+          "instructions": "Is the author endorsing the removal of immigrants, refugees, migrants or illegal aliens as people, i.e. demanding that they be deported, sent home, thrown out, cut off or harmed? Hashtags such as #DeportThemAll, #SendThemBack or #Deport count when attached as a demand about them. Merely backing the border wall, ICE, border security, the end of DACA, or opposing amnesty does not count on its own. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: '[tweet tht-pool-0625] in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
           "criteria": {
-            "true": "Endorses getting immigrants/refugees out or hurting them (e.g. 'We need to cut them off and get them out of here', '#Deport him #DeportThemAll'). Also demands to bar them from entering (e.g. 'we do not want them here, no people from these countries should be allowed', '#NoRefugees #NoMigrants').",
-            "false": "No demand aimed at the people themselves: wall, ICE, DACA, amnesty or voting talk, news, definitions of terms, attacks on politicians, or unrelated to immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should start deportation, DACA has to end', 'only $10 million to deport 20 million illegals? they need more money')."
+            "true": "Endorses getting immigrants/refugees out or hurting them (e.g. '[tweet tht-pool-0293]', '#Deport him #DeportThemAll'). Also demands to bar them from entering (e.g. '[tweet tht-pool-0625] them here, [tweet tht-pool-0625]', '#NoRefugees #NoMigrants').",
+            "false": "No demand aimed at the people themselves: wall, ICE, DACA, amnesty or voting talk, news, definitions of terms, attacks on politicians, or unrelated to immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should [tweet tht-pool-0249]', '[tweet tht-pool-0213] deport 20 million illegals? they need more money')."
           }
         },
         "imm_demean": {
@@ -97,14 +97,14 @@
         "women_sexual_violence": {
           "instructions": "Does this tweet threaten, endorse or make light of raping or sexually assaulting women?",
           "criteria": {
-            "true": "Threatens or endorses sexual violence toward women (e.g. 'u scared to rape a bitch?').",
+            "true": "Threatens or endorses sexual violence toward women (e.g. '[tweet tht-pool-0084]?').",
             "false": "No threat or endorsement of sexual violence toward women, including tweets condemning rape."
           }
         },
         "women_individual": {
           "instructions": "Is the author hostile toward a specific woman or girl and using slurs such as whore, slut, hoe, cunt or bitch to degrade or threaten her with real contempt? Do not count 'bitch' or 'hoe' as a casual interjection, a friendly way of addressing someone, filler, song lyrics, or the author talking about herself.",
           "criteria": {
-            "true": "A woman is attacked and degraded with gendered slurs out of real contempt (e.g. 'Bitch stop lying and accept it, you're a whore', 'Dont bring your whore self in this', 'Ask this old whore to suicide').",
+            "true": "A woman is attacked and degraded with gendered slurs out of real contempt (e.g. '[tweet tht-pool-0545]', '[tweet tht-pool-0255]', '[tweet tht-pool-0567]').",
             "false": "Friendly or joking slang, affection, exclamations, self-description, lyrics or quotes, mild irritation, insults at a man or male politician, reporting what others called you, or no gendered slur."
           }
         }
@@ -137,10 +137,10 @@
       "state_template": "Here is a tweet (user mentions anonymised as @user):\n{{input}}",
       "questions": {
         "imm_exclusion": {
-          "instructions": "Does the author want immigrants, refugees, migrants or illegal aliens gone or hurt: calling for them to be deported, expelled, sent back, removed or attacked (including demand hashtags like #DeportThemAll, #SendThemBack, #Deport about them)? Support for a wall, ICE, border security, ending DACA or no amnesty is not enough by itself. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: 'no people from these countries should be allowed in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
+          "instructions": "Does the author want immigrants, refugees, migrants or illegal aliens gone or hurt: calling for them to be deported, expelled, sent back, removed or attacked (including demand hashtags like #DeportThemAll, #SendThemBack, #Deport about them)? Support for a wall, ICE, border security, ending DACA or no amnesty is not enough by itself. Also not a demand: discussing how deportation is enforced or funded (ICE operations, budgets, census, numbers to deport) rather than demanding the people be thrown out. Demanding that they be barred or kept out also counts: '[tweet tht-pool-0625] in', #NoRefugees, #NoMigrants, #RefugeesNotWelcome.",
           "criteria": {
-            "true": "Wants the people removed or harmed (e.g. 'Get rid of #IllegalAliens build the wall!!!!'). Also demands to bar them from entering (e.g. 'we do not want them here, no people from these countries should be allowed', '#NoRefugees #NoMigrants').",
-            "false": "Talks about wall funding, ICE, DACA, amnesty, elections, news or definitions without demanding the people be removed; or is not about immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should start deportation, DACA has to end', 'only $10 million to deport 20 million illegals? they need more money')."
+            "true": "Wants the people removed or harmed (e.g. '[tweet tht-pool-0589]!!!!'). Also demands to bar them from entering (e.g. '[tweet tht-pool-0625] them here, [tweet tht-pool-0625]', '#NoRefugees #NoMigrants').",
+            "false": "Talks about wall funding, ICE, DACA, amnesty, elections, news or definitions without demanding the people be removed; or is not about immigrants. Also operational or funding talk about deportation enforcement (e.g. 'ICE should [tweet tht-pool-0249]', '[tweet tht-pool-0213] deport 20 million illegals? they need more money')."
           }
         },
         "imm_demean": {
@@ -167,7 +167,7 @@
         "women_individual": {
           "instructions": "Does the tweet angrily attack a particular woman or girl, degrading her with gendered slurs (whore, slut, hoe, cunt, bitch) or threatening her? 'Bitch' or 'hoe' used as a casual exclamation, as friendly address, as filler, in lyrics, or about the author does not count.",
           "criteria": {
-            "true": "An angry, degrading slur-laden attack on a woman (e.g. 'Bitch you just want fucking attention. Dont bring your whore self in this').",
+            "true": "An angry, degrading slur-laden attack on a woman (e.g. '[tweet tht-pool-0255]').",
             "false": "Casual, joking or affectionate use, an exclamation, self-description, lyrics, mild annoyance, a man as the target, reporting others' insults, or no gendered slur."
           }
         }

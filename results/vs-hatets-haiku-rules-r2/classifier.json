@@ -15,7 +15,7 @@
       "instructions": "Does the tweet use slurs (bitch, cunt, etc.) directed in a clearly hostile way at an identifiable individual (not self-reference or generic insult)?"
     },
     "is_self_or_idiom": {
-      "instructions": "Is this self-reference ('I'm that bitch'), idiom ('karma's a bitch'), generic insult not targeting a group, or political criticism without group hostility?"
+      "instructions": "Is this self-reference ('I'm that bitch'), idiom ('[tweet tht-pool-0809]'), generic insult not targeting a group, or political criticism without group hostility?"
     }
   },
   "rule": [

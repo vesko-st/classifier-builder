@@ -24,7 +24,7 @@
           "instructions": "Does the tweet insult, threaten, degrade or attack a woman or women, for example with gendered slurs like bitch, hoe, whore, slut or cunt?",
           "criteria": {
             "true": "Yes: it uses such slurs or degrading sexual language at a woman or about women in a hostile, insulting, mocking or contemptuous way, including personal fights, threats, trash talk between women, generalisations ('bitches be...', 'these hoes'), song lyrics about hoes/bitches, and semi-playful lines pairing 'bitch' and 'hoe'. Quoting or recalling lyrics or lines that degrade a woman ('rape a bitch', 'these hoes') counts, even when the author comments on them.",
-            "false": "No: no woman is attacked; the slur is self-referential ('I'm a whole new bitch'), affectionate, an exclamation or idiom ('bitch I'm omw', 'life's a bitch'), aimed at a man, or the tweet reports or criticises misogyny. Insults aimed at a man ('you a bitch nigga', 'little bitch' to a guy) are not abuse of women, even if women or 'hoes' are mentioned in passing."
+            "false": "No: no woman is attacked; the slur is self-referential ('[tweet tht-val-0199]'), affectionate, an exclamation or idiom ('[tweet tht-pool-0038]', '[tweet tht-pool-0076]'), aimed at a man, or the tweet reports or criticises misogyny. Insults aimed at a man ('[tweet tht-pool-0840]', 'little bitch' to a guy) are not abuse of women, even if women or 'hoes' are mentioned in passing."
           }
         }
       },
@@ -50,14 +50,14 @@
       "criteria": {
         "imm_dehumanise": "Insults or dehumanises immigrants/migrants/refugees (invaders, vermin, bottom feeders, rapefugees, scum), including via hashtags like #Rapefugee",
         "imm_criminal_generalise": "Presents immigrants as criminals, rapists, diseased, a burden or a threat, or reports an immigrant's crime as typical or alongside deportation hashtags",
-        "imm_remove": "Calls for immigrants to be sent back, deported, expelled or kept out ('send them home', 'deport them all', 'turn the boats round'), or is a short approving tweet made mostly of deportation hashtags (#DeportThemAll, #SendThemBack)",
+        "imm_remove": "Calls for immigrants to be sent back, deported, expelled or kept out ('send them home', 'deport them all', '[tweet tht-pool-0529]'), or is a short approving tweet made mostly of deportation hashtags (#DeportThemAll, #SendThemBack)",
         "imm_mock": "Mocks immigrants or dreamers ironically ('another wonderful dreamer')",
         "imm_policy": "Immigration or border policy and law-and-order talk, wall or Trump support, rally news, without targeting immigrants as people",
         "imm_political_attack": "Mainly attacks Democrats, Congress, politicians, the media or liberals, with immigration hashtags tacked on Defending the term 'illegal aliens' or arguing about language, political correctness or the Left.",
         "woman_insult": "Insults, threatens or trash-talks a woman with slurs like bitch, hoe, whore, slut or cunt, including personal fights and woman-on-woman insults",
         "women_generalise": "Generalises about women or demeans them as a group ('bitches be...', 'these hoes'), including lyrics about hoes and bitches and semi-playful lines pairing 'bitch' and 'hoe' Quoting or recalling lyrics or lines that degrade a woman ('rape a bitch', 'these hoes') counts, even when the author comments on them.",
-        "slur_self_or_friendly": "Slur used about oneself ('I'm a whole new bitch'), affectionately, or as an exclamation or idiom ('bitch I'm omw', 'life's a bitch')",
-        "slur_at_man": "Slur or insult aimed at a man Insults aimed at a man ('you a bitch nigga', 'little bitch' to a guy), even if women or 'hoes' are mentioned in passing.",
+        "slur_self_or_friendly": "Slur used about oneself ('[tweet tht-val-0199]'), affectionately, or as an exclamation or idiom ('[tweet tht-pool-0038]', '[tweet tht-pool-0076]')",
+        "slur_at_man": "Slur or insult aimed at a man Insults aimed at a man ('[tweet tht-pool-0840]', 'little bitch' to a guy), even if women or 'hoes' are mentioned in passing.",
         "reporting_misogyny": "Reports, quotes critically or condemns misogyny or slurs",
         "other_target": "Hostility to other groups or people only (Muslims, Islam, a race, politicians, liberals), not immigrants or women",
         "unrelated": "Anything else"
@@ -99,7 +99,7 @@
           "instructions": "Is the tweet abusive toward a woman or toward women?",
           "criteria": {
             "true": "Yes: it calls a woman a bitch, hoe, whore, slut or cunt as an insult, threat or put-down (personal fights and trash talk between women included), generalises about women ('bitches be', 'these hoes'), quotes lyrics about hoes, or playfully pairs 'bitch' with 'hoe'. Quoting or recalling lyrics or lines that degrade a woman ('rape a bitch', 'these hoes') counts, even when the author comments on them.",
-            "false": "No: the slur refers to the speaker herself, is friendly or an exclamation ('bitch I'm omw', 'life's a bitch'), targets a man, or the tweet condemns misogyny; or there is no such language. Insults aimed at a man ('you a bitch nigga', 'little bitch' to a guy) are not abuse of women, even if women or 'hoes' are mentioned in passing."
+            "false": "No: the slur refers to the speaker herself, is friendly or an exclamation ('[tweet tht-pool-0038]', '[tweet tht-pool-0076]'), targets a man, or the tweet condemns misogyny; or there is no such language. Insults aimed at a man ('[tweet tht-pool-0840]', 'little bitch' to a guy) are not abuse of women, even if women or 'hoes' are mentioned in passing."
           }
         }
       },

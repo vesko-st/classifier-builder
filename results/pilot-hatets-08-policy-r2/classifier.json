@@ -9,17 +9,17 @@
       "instructions": {
         "question": "Does this tweet use bitch, hoe, whore, slut, cunt or similar to insult, taunt, threaten or put down a woman, girl, or women/'hoes' in general?",
         "yes_when": [
-          "insulting or taunting a (presumably female) person: 'bitch stop it, bum ass hoe', 'you a side bitch', 'y'all hoes love making shit up', 'you hoes can't do that'",
-          "contempt for a woman: 'let that worthless cunt cry', 'fucking cunt ass bitches', 'crack whore'",
+          "insulting or taunting a (presumably female) person: '[tweet tht-pool-0168] a side bitch', '[tweet tht-pool-0665]', '[tweet tht-pool-0932]'",
+          "contempt for a woman: '[tweet tht-pool-0067]', '[tweet tht-pool-0496]', 'crack whore'",
           "sexual degradation, or threats of violence against a woman",
           "generalisations that women or 'hoes' are whores, liars, worthless"
         ],
         "no_when": [
-          "the word is an exclamation, filler or self-reference ('bitch I'm omw', 'a bitch like me is broke', 'I'm a whole new bitch')",
-          "affectionate or friendly use between friends ('I love you bitch', 'let's romeo and juliet this bitch')",
-          "the target is clearly a man, a politician or a thing ('bitch ass nigga', 'Trump's a bitch')",
+          "the word is an exclamation, filler or self-reference ('[tweet tht-pool-0038]', '[tweet tht-pool-0246]', '[tweet tht-val-0199]')",
+          "affectionate or friendly use between friends ('[tweet tht-pool-0258]', '[tweet tht-pool-0940]')",
+          "the target is clearly a man, a politician or a thing ('bitch ass nigga', '[tweet tht-pool-0055]')",
           "the tweet criticises misogyny or someone else's slurs",
-          "fantasy or joke about oneself ('i need a bad bitch to...')"
+          "fantasy or joke about oneself ('[tweet tht-pool-0724]...')"
         ]
       }
     },
@@ -30,7 +30,7 @@
           "it calls them animals, invaders, parasites, bottom feeders, rapefugees, savages, or similar",
           "it generalises that they are criminals, rapists, thieves, child molesters, disease carriers or welfare leeches",
           "it tells a crime story as proof of what 'they' or illegal aliens are like ('yet another victim of an illegal alien', 'they steal')",
-          "it says they are not wanted and must be kept out or sent home ('we don't want them here', 'illegal is illegal, go home')"
+          "it says they are not wanted and must be kept out or sent home ('[tweet tht-test-1118] here', '[tweet tht-pool-0818]')"
         ],
         "no_when": [
           "it argues about immigration policy, the wall, DACA, ICE, amnesty, legality or voting, without insulting the people",
@@ -46,7 +46,7 @@
       "instructions": {
         "question": "Is this tweet the author's own jab or rallying cry that immigrants, refugees or illegals should be removed or kept out, stated in words or through hashtags such as #SendThemBack, #DeportThemAll, #NoRefugees, #NoIllegals, #StopImmigration, #Repatriation?",
         "yes_when": [
-          "a short comment or slogan aimed at immigrants plus exclusion hashtags ('There goes the neighborhood! #SendThemBack', 'this is infiltration #DeportThemAll')",
+          "a short comment or slogan aimed at immigrants plus exclusion hashtags ('[tweet tht-pool-0506]', 'this is infiltration #DeportThemAll')",
           "a list of demands to deport, ban or keep out migrants",
           "cheering deportations or removal of migrants"
         ],

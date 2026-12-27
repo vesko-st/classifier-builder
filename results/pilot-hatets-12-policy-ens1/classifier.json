@@ -24,10 +24,10 @@
           "instructions": "Is the tweet aimed at one particular person who is a woman or is insulted as one (an addressed @user, or a named or described individual called bitch, hoe, whore, slut or cunt), rather than clearly at a man, at women in general, or at nobody? A man or boy (named male, 'he/him', 'this dude', a male athlete or politician) never counts, even when called bitch, whore or cunt."
         },
         "sexual_violent": {
-          "instructions": "Is it a hostile attack on that person: contemptuous name-calling with gendered or sexual slurs ('fuck you hoe', 'you're a whore', 'bitch ass hoe'), sexually degrading remarks, or threats to hit, rape or kill her?",
+          "instructions": "Is it a hostile attack on that person: contemptuous name-calling with gendered or sexual slurs ('fuck you hoe', '[tweet thf-pool-3947] ass hoe'), sexually degrading remarks, or threats to hit, rape or kill her?",
           "criteria": {
             "true": "Yes: the slurs or sexual/violent content are used with real hostility to insult, degrade or threaten her.",
-            "false": "No: playful or affectionate use between friends, excited exclamations ('bitch I'm so happy'), merely mentioning or describing someone ('this bitch at work asked me'), self-reference, song lyrics, jokes, or no slur at all. Also No: 'bitch' used as a filler word or form of address in a casual remark or command ('bitch eat', 'smoke weed bitch', 'karma's a bitch') with no real insult."
+            "false": "No: playful or affectionate use between friends, excited exclamations ('[tweet tht-pool-0463]'), merely mentioning or describing someone ('[tweet tht-pool-0280] asked me'), self-reference, song lyrics, jokes, or no slur at all. Also No: 'bitch' used as a filler word or form of address in a casual remark or command ('bitch eat', 'smoke weed bitch', '[tweet tht-pool-0809]') with no real insult."
           }
         }
       },
@@ -65,10 +65,10 @@
           "instructions": "Is a single specific person the target here, a woman or someone insulted with female slurs such as bitch, hoe, whore, slut or cunt (an @user being addressed, or a named or described individual), and not plainly a man, women as a group, or no one? Men and boys (a male name, he/him, 'this dude', a male public figure) never count, even if called bitch, whore or cunt."
         },
         "sexual_violent": {
-          "instructions": "Does the tweet attack that person with hostility: scornful gendered or sexual slurs ('fuck you hoe', 'you are a whore', 'bitch ass hoe'), sexual degradation, or threats of beating, rape or death?",
+          "instructions": "Does the tweet attack that person with hostility: scornful gendered or sexual slurs ('fuck you hoe', '[tweet tht-pool-0068]', 'bitch ass hoe'), sexual degradation, or threats of beating, rape or death?",
           "criteria": {
             "true": "Yes: the slurs or sexual or violent content are meant with genuine hostility, to insult, degrade or threaten.",
-            "false": "No: friendly or loving banter, happy exclamations ('bitch I'm so happy'), just referring to someone ('this bitch at work asked me'), talking about oneself, lyrics, joking, or no slur. Also No: 'bitch' as a filler or casual way of addressing someone in an ordinary remark or request ('bitch eat', 'smoke weed bitch', 'karma's a bitch'), without a real insult."
+            "false": "No: friendly or loving banter, happy exclamations ('[tweet tht-pool-0463]'), just referring to someone ('[tweet tht-pool-0280] asked me'), talking about oneself, lyrics, joking, or no slur. Also No: 'bitch' as a filler or casual way of addressing someone in an ordinary remark or request ('bitch eat', 'smoke weed bitch', '[tweet tht-pool-0809]'), without a real insult."
           }
         }
       },
@@ -106,10 +106,10 @@
           "instructions": "Does the tweet target an individual woman, or an individual addressed with female slurs (bitch, hoe, whore, slut, cunt), such as an @user or a named or described person, as opposed to an obvious man, women collectively, or no one in particular? An obvious male target (male name, he/him, 'this dude', male celebrity or politician) does not count, even with slurs like bitch, whore or cunt."
         },
         "sexual_violent": {
-          "instructions": "Is this a hostile attack on her, using gendered or sexual slurs with contempt ('fuck you hoe', 'you're a whore', 'bitch ass hoe'), degrading her sexually, or threatening to hurt, rape or kill her?",
+          "instructions": "Is this a hostile attack on her, using gendered or sexual slurs with contempt ('fuck you hoe', '[tweet thf-pool-3947] ass hoe'), degrading her sexually, or threatening to hurt, rape or kill her?",
           "criteria": {
             "true": "Yes: hostile insult, sexual degradation or threat aimed at her.",
-            "false": "No: affectionate or playful use among friends, exclamations ('bitch I'm so happy'), neutral mention or description of someone ('this bitch at work asked me'), self-reference, lyrics, joking, or no slur. Also No: casual filler or address use of 'bitch' in a plain remark or command ('bitch eat', 'smoke weed bitch', 'karma's a bitch') that insults no one."
+            "false": "No: affectionate or playful use among friends, exclamations ('[tweet tht-pool-0463]'), neutral mention or description of someone ('[tweet tht-pool-0280] asked me'), self-reference, lyrics, joking, or no slur. Also No: casual filler or address use of 'bitch' in a plain remark or command ('bitch eat', 'smoke weed bitch', '[tweet tht-pool-0809]') that insults no one."
           }
         }
       },

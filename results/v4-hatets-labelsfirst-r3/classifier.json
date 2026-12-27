@@ -21,10 +21,10 @@
               "sexual objectification, sexual violence or threats against women"
             ],
             "counts_as_no": [
-              "'bitch' used as an exclamation or filler ('yeah bitch', 'bitch I'm so proud'), not aimed at anyone",
-              "friendly or affectionate address to a friend or fan ('bitch we are getting this', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
-              "self-description or a wish about oneself ('I'm a bad bitch', 'wish I was a heartless cunt')",
-              "figures of speech like 'karma is a bitch', 'life's a bitch', 'don't bitch about it'",
+              "'bitch' used as an exclamation or filler ('yeah bitch', '[tweet tht-pool-0463] proud'), not aimed at anyone",
+              "friendly or affectionate address to a friend or fan ('[tweet tht-pool-0144]', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
+              "self-description or a wish about oneself ('[tweet tht-test-0607]', '[tweet tht-pool-0306] heartless cunt')",
+              "figures of speech like '[tweet tht-pool-0612]', '[tweet tht-pool-0076]', '[tweet th-pool-0695] it'",
               "naming songs, artists or verses the author likes, without addressing anyone",
               "tweets that criticise misogyny"
             ]
@@ -52,7 +52,7 @@
           "instructions": "Is this tweet mainly an attack on politicians, parties, governments, Democrats/liberals, Congress, the media or companies, without itself describing immigrants or refugees as criminals, attackers, or a burden?"
         },
         "male": {
-          "instructions": "Is the insult in this tweet aimed only at a man or boy (e.g. 'bitch boy', a male politician, 'he's a bitch'), with no woman or women being insulted or degraded anywhere in the tweet?"
+          "instructions": "Is the insult in this tweet aimed only at a man or boy (e.g. 'bitch boy', a male politician, '[tweet tht-pool-0092]'), with no woman or women being insulted or degraded anywhere in the tweet?"
         }
       },
       "rule": [
@@ -86,10 +86,10 @@
               "sexual objectification, sexual violence or threats against women"
             ],
             "counts_as_no": [
-              "'bitch' used as an exclamation or filler ('yeah bitch', 'bitch I'm so proud'), not aimed at anyone",
-              "friendly or affectionate address to a friend or fan ('bitch we are getting this', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
-              "self-description or a wish about oneself ('I'm a bad bitch', 'wish I was a heartless cunt')",
-              "figures of speech like 'karma is a bitch', 'life's a bitch', 'don't bitch about it'",
+              "'bitch' used as an exclamation or filler ('yeah bitch', '[tweet tht-pool-0463] proud'), not aimed at anyone",
+              "friendly or affectionate address to a friend or fan ('[tweet tht-pool-0144]', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
+              "self-description or a wish about oneself ('[tweet tht-test-0607]', '[tweet tht-pool-0306] heartless cunt')",
+              "figures of speech like '[tweet tht-pool-0612]', '[tweet tht-pool-0076]', '[tweet th-pool-0695] it'",
               "naming songs, artists or verses the author likes, without addressing anyone",
               "tweets that criticise misogyny"
             ]
@@ -108,7 +108,7 @@
             "counts_as_no": [
               "plain immigration policy talk: build or fund the wall, end DACA, apply legally, enforce the law, support ICE",
               "general political news or campaign posts with immigration hashtags",
-              "insisting on or debating the term 'illegal aliens' (e.g. 'You mean #IllegalAliens right??'), without any further attack on immigrants",
+              "insisting on or debating the term 'illegal aliens' (e.g. '[tweet tht-pool-0676]??'), without any further attack on immigrants",
               "spam or off-topic uses of the hashtags",
               "criticism of anti-immigrant views"
             ]
@@ -152,10 +152,10 @@
               "sexual objectification, sexual violence or threats against women"
             ],
             "counts_as_no": [
-              "'bitch' used as an exclamation or filler ('yeah bitch', 'bitch I'm so proud'), not aimed at anyone",
-              "friendly or affectionate address to a friend or fan ('bitch we are getting this', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
-              "self-description or a wish about oneself ('I'm a bad bitch', 'wish I was a heartless cunt')",
-              "figures of speech like 'karma is a bitch', 'life's a bitch', 'don't bitch about it'",
+              "'bitch' used as an exclamation or filler ('yeah bitch', '[tweet tht-pool-0463] proud'), not aimed at anyone",
+              "friendly or affectionate address to a friend or fan ('[tweet tht-pool-0144]', 'embrace it bitch', 'happy birthday bitch', 'bitch please I love you')",
+              "self-description or a wish about oneself ('[tweet tht-test-0607]', '[tweet tht-pool-0306] heartless cunt')",
+              "figures of speech like '[tweet tht-pool-0612]', '[tweet tht-pool-0076]', '[tweet th-pool-0695] it'",
               "naming songs, artists or verses the author likes, without addressing anyone",
               "tweets that criticise misogyny"
             ]
@@ -174,7 +174,7 @@
             "counts_as_no": [
               "plain immigration policy talk: build or fund the wall, end DACA, apply legally, enforce the law, support ICE",
               "general political news or campaign posts with immigration hashtags",
-              "insisting on or debating the term 'illegal aliens' (e.g. 'You mean #IllegalAliens right??'), without any further attack on immigrants",
+              "insisting on or debating the term 'illegal aliens' (e.g. '[tweet tht-pool-0676]??'), without any further attack on immigrants",
               "spam or off-topic uses of the hashtags",
               "criticism of anti-immigrant views"
             ]

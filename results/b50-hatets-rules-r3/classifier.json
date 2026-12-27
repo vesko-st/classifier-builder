@@ -17,14 +17,14 @@
       "criteria": {
         "hate_immigrants": "Disparages immigrants, refugees, migrants, illegal aliens or a nationality/religion as a group by attributing bad traits or behaviour to them: calls them scum, invaders, parasites, dummies or diseases; portrays them as criminals, rapists, fraudsters, or a drain on welfare and social services (including sharing stories of crimes by illegal aliens to stir hostility against them); calls immigration an invasion; threatens or predicts riots or violence against them; or calls for them to be deported, sent back, banned or harmed. Tweets that are mostly anti-immigrant slogans or hashtags rejecting immigrants or refugees (#NoImmigrants, #NoRefugees, #NoMoreImmigrantsHere, #StopTheInvasion with a call to wake up) count as hate.",
         "immigration_politics": "Political talk about borders, the wall, DACA, amnesty, immigration policy, Trump, Democrats, elections or votes: criticises politicians or policy, mentions numbers of illegals or their effect on elections, or argues for stopping or restricting future immigration on economic, political or cultural grounds, without attributing crime, fraud, sponging, stupidity or other bad behaviour to immigrants themselves. A reasoned argument for restricting immigration (economy, housing market, leftist vote-buying) is here even if it uses #StopImmigration.",
-        "hate_women": "Uses misogynistic slurs or gendered abuse (bitch, hoe, whore, cunt, slut) to insult or degrade a woman, women in general, or the person addressed whose gender is not stated: calling them a bitch/hoe ('why r u such a bitch', 'you a bitch'), or mocking their body, hygiene, looks or sex life; or expresses contempt for women; or repeats language glorifying raping or assaulting women (e.g. quoting such lyrics), even in commentary.",
+        "hate_women": "Uses misogynistic slurs or gendered abuse (bitch, hoe, whore, cunt, slut) to insult or degrade a woman, women in general, or the person addressed whose gender is not stated: calling them a bitch/hoe ('[tweet tht-pool-0418]', '[tweet tht-pool-0924] mocking their body, hygiene, looks or sex life; or expresses contempt for women; or repeats language glorifying raping or assaulting women (e.g. quoting such lyrics), even in commentary.",
         "slur_at_man": "Uses bitch, hoe, whore, cunt or similar to insult or threaten a man or boy (he, him, a named male, 'bitch ass nigga', 'bitch boy'), or a male politician.",
-        "casual_profanity": "Uses words like bitch or hoe in a friendly, playful or affectionate way, about oneself, as an exclamation or filler in an ordinary remark or request (\"drink some water bitch\", \"bitch I ain't got that money\"), in boasts and brags ('I can show you better than I can tell you thoe bitch'), in song lyrics, or in idioms (karma's a bitch, life's a bitch), not to put anyone down.",
+        "casual_profanity": "Uses words like bitch or hoe in a friendly, playful or affectionate way, about oneself, as an exclamation or filler in an ordinary remark or request (\"drink some water bitch\", \"[tweet tht-pool-0480] money\"), in boasts and brags ('[tweet tht-pool-0191]'), in song lyrics, or in idioms (karma'[tweet thf-pool-7461] bitch), not to put anyone down.",
         "reporting_or_condemning": "Reports or condemns abuse, harassment or a crime (e.g. a man who raped someone, someone who called the author a slur) without itself attacking women or immigrants.",
         "other_insult": "Insults or rudeness without gendered slurs and not based on gender, nationality or immigration status.",
         "other": "Anything else; neutral content.",
-        "slur_as_address": "The tweet's message is a warning, threat, request, complaint or idiom (e.g. 'whoever called my phone private bitch don't do it', 'karma's a bitch hoe, you gon get yours') and bitch/hoe is only tacked on as a form of address or exclamation, without calling anyone a bitch or degrading them.",
-        "immigration_side_argument": "Makes an argument or shares a news headline mainly about some other topic (fairness of two rape sentences, priorities for homeless people or veterans, a link about education books or culture) where immigrants, terms like rapefugee, or hashtags (#sendthemhome, #WhiteGenocide) appear only in passing. Not for tweets that are mostly anti-immigrant slogans or hashtags, call immigration an invasion in their own words, threaten riots or violence, or push to stop illegal immigration. This includes a shared link or headline (a video, article or news story about Europe, media or culture) followed by a stock block of hashtags such as #defendeurope #stoptheinvasion #WhiteGenocide #openborders #diversity, when the tweet's own words do not attack immigrants or describe their crimes. Likewise a news headline or link about the migrant situation with descriptive hashtags (e.g. 'Trouble at #ROXHAMROAD - #Migrant Crisis EXPOSED! via @user #immigration #asylumseekers'), when its own words don't attack immigrants."
+        "slur_as_address": "The tweet's message is a warning, threat, request, complaint or idiom (e.g. '[tweet tht-pool-0139]', '[tweet tht-pool-0809] hoe, you gon get yours') and bitch/hoe is only tacked on as a form of address or exclamation, without calling anyone a bitch or degrading them.",
+        "immigration_side_argument": "Makes an argument or shares a news headline mainly about some other topic (fairness of two rape sentences, priorities for homeless people or veterans, a link about education books or culture) where immigrants, terms like rapefugee, or hashtags (#sendthemhome, #WhiteGenocide) appear only in passing. Not for tweets that are mostly anti-immigrant slogans or hashtags, call immigration an invasion in their own words, threaten riots or violence, or push to stop illegal immigration. This includes a shared link or headline (a video, article or news story about Europe, media or culture) followed by a stock block of hashtags such as #defendeurope #stoptheinvasion #WhiteGenocide #openborders #diversity, when the tweet's own words do not attack immigrants or describe their crimes. Likewise a news headline or link about the migrant situation with descriptive hashtags (e.g. '[tweet tht-pool-0102] #asylumseekers'), when its own words don't attack immigrants."
       },
       "map": {
         "hate_immigrants": "hate",
@@ -49,14 +49,14 @@
       "criteria": {
         "hate_immigrants": "Hostile toward immigrants, refugees or illegal aliens as people: paints them as criminals, rapists, scammers, welfare leeches, freeloaders, idiots, vermin or invaders; spreads immigrant-crime stories to turn people against them; says they should be thrown out, sent home or kept out; hints at riots or violence against them; or is basically a string of slogans/hashtags rejecting them (#NoRefugees, #NoImmigrants, #refugeesNOTwelcome).",
         "immigration_politics": "Debate about immigration policy, the wall, DACA, amnesty, sanctuary cities, elections, Democrats or Trump, including how many illegals there are or how they affect votes, and reasoned cases for limiting immigration on economic, housing or political grounds, where immigrants themselves are not painted as bad people.",
-        "hate_women": "A put-down of a woman, of women in general, or of the person being addressed (gender not stated) with words like bitch, hoe, whore, cunt or slut: saying they are a bitch ('why r u such a bitch'), mocking their body, cleanliness, looks or sexual behaviour; contempt for women; or echoing language that celebrates raping or beating women, even while commenting on it.",
+        "hate_women": "A put-down of a woman, of women in general, or of the person being addressed (gender not stated) with words like bitch, hoe, whore, cunt or slut: saying they are a bitch ('[tweet tht-pool-0418]'), mocking their body, cleanliness, looks or sexual behaviour; contempt for women; or echoing language that celebrates raping or beating women, even while commenting on it.",
         "slur_at_man": "Bitch, hoe, cunt, whore and the like thrown at a man or boy: 'he a hoe', 'bitch ass nigga', 'bitch boy', a named man or male politician.",
-        "casual_profanity": "Bitch or hoe said in a friendly, joking or affectionate way, about oneself, as filler in an everyday remark or request ('bitch I ain't got that money', 'drink some water bitch'), in boasting ('I can show you better than I can tell you thoe bitch'), in song lyrics or in sayings like 'karma's a bitch' — no one is being put down.",
+        "casual_profanity": "Bitch or hoe said in a friendly, joking or affectionate way, about oneself, as filler in an everyday remark or request ('[tweet tht-pool-0480] money', 'drink some water bitch'), in boasting ('[tweet tht-pool-0191]'), in song lyrics or in sayings like '[tweet tht-pool-0809]' — no one is being put down.",
         "reporting_or_condemning": "Tells about or denounces abuse, harassment or a crime (e.g. a man's rape case, someone calling the author names) without the tweet itself attacking women or immigrants.",
         "other_insult": "Rude or insulting but with no gendered slur and not about gender, nationality or immigration status.",
         "other": "Neutral or unrelated content.",
-        "slur_as_address": "The point of the tweet is a warning, threat, complaint, request or saying ('whoever called my phone private bitch don't do it', 'karma's a bitch hoe, you gon get yours'), and bitch/hoe is just a form of address or exclamation, not a label or degradation of anyone.",
-        "immigration_side_argument": "Mainly about another subject (comparing two rape sentences, putting homeless people or veterans first, a headline about school books or culture), with immigrants, 'rapefugee' or hashtags like #sendthemhome or #WhiteGenocide only mentioned along the way. Not for slogan/hashtag strings against immigrants, tweets that call immigration an invasion themselves, or riot/violence threats. Also covers posting a link or headline (a video, article or news item about Europe, the media or culture) with a ready-made hashtag tail like #defendeurope #stoptheinvasion #WhiteGenocide #openborders #diversity, as long as the tweet's own words neither attack immigrants nor report their crimes. The same goes for a plain news headline or link about migrants with descriptive hashtags ('Trouble at #ROXHAMROAD - #Migrant Crisis EXPOSED! via @user #immigration #asylumseekers') whose own words don't attack immigrants."
+        "slur_as_address": "The point of the tweet is a warning, threat, complaint, request or saying ('[tweet tht-pool-0139]', '[tweet tht-pool-0809] hoe, you gon get yours'), and bitch/hoe is just a form of address or exclamation, not a label or degradation of anyone.",
+        "immigration_side_argument": "Mainly about another subject (comparing two rape sentences, putting homeless people or veterans first, a headline about school books or culture), with immigrants, 'rapefugee' or hashtags like #sendthemhome or #WhiteGenocide only mentioned along the way. Not for slogan/hashtag strings against immigrants, tweets that call immigration an invasion themselves, or riot/violence threats. Also covers posting a link or headline (a video, article or news item about Europe, the media or culture) with a ready-made hashtag tail like #defendeurope #stoptheinvasion #WhiteGenocide #openborders #diversity, as long as the tweet's own words neither attack immigrants nor report their crimes. The same goes for a plain news headline or link about migrants with descriptive hashtags ('[tweet tht-pool-0102] #asylumseekers') whose own words don't attack immigrants."
       },
       "map": {
         "hate_immigrants": "hate",
@@ -104,7 +104,7 @@
         "hate_women": {
           "definition": "Demeans a woman, women generally, or the addressee (gender unstated) with gendered slurs or contempt.",
           "includes": [
-            "calling someone a bitch, hoe, whore, cunt or slut as a put-down ('why r u such a bitch')",
+            "calling someone a bitch, hoe, whore, cunt or slut as a put-down ('[tweet tht-pool-0418]')",
             "mocking their body, hygiene, looks or sex life",
             "contempt for women as a group",
             "repeating language glorifying rape or assault of women, even in commentary"
@@ -123,10 +123,10 @@
           "includes": [
             "friendly or affectionate banter",
             "talking about oneself",
-            "filler in an ordinary sentence ('bitch I ain't got that money')",
-            "boasting or bragging ('I can show you better than I can tell you thoe bitch')",
+            "filler in an ordinary sentence ('[tweet tht-pool-0480] money')",
+            "[tweet tht-pool-0191]",
             "song lyrics",
-            "idioms like 'karma's a bitch'"
+            "[tweet tht-pool-0809]"
           ]
         },
         "reporting_or_condemning": {
@@ -141,8 +141,8 @@
         "slur_as_address": {
           "definition": "A warning, threat, complaint or request where bitch/hoe is only a form of address or exclamation.",
           "includes": [
-            "'whoever called my phone private bitch don't do it'",
-            "'karma's a bitch hoe, you gon get yours'"
+            "[tweet tht-pool-0139]",
+            "'[tweet tht-pool-0809] hoe, you gon get yours'"
           ]
         },
         "immigration_side_argument": {
@@ -152,7 +152,7 @@
             "homeless people or veterans should come first (#sendthemhome)",
             "a headline about school books or culture with #WhiteGenocide",
             "a shared link or headline about Europe, the media or culture followed by a stock hashtag block (#defendeurope #stoptheinvasion #WhiteGenocide #openborders #diversity) whose own words do not attack immigrants or describe their crimes",
-            "a news headline or link about migrants with descriptive hashtags, e.g. 'Trouble at #ROXHAMROAD - #Migrant Crisis EXPOSED! via @user #immigration #asylumseekers', whose own words don't attack immigrants"
+            "a news headline or link about migrants with descriptive hashtags, e.g. '[tweet tht-pool-0102] #asylumseekers', whose own words don't attack immigrants"
           ],
           "excludes": [
             "strings of slogans or hashtags against immigrants",

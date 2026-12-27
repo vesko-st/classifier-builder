@@ -8,14 +8,14 @@
       "name": "classifier",
       "model": "jev-latest",
       "type": "choice",
-      "instructions": "Classify a tweet as hateful or not. Hate speech targets two groups with hostile degradation: (1) women, via gendered slurs paired with hostility (insults, threats, appearance attacks, stacked slurs); (2) immigrants, via generalizations that degrade them (criminals, invaders, parasites, rapists, lazy, welfare drains, 'can't make it'). Mere presence of slurs is not hate: affectionate language ('You my bff bitch'), self-reference, idioms ('karma's a bitch'), lyrics and exclamations are not_hate. Bare policy views ('#BuildThatWall', enforcement support) are not_hate unless paired with degrading language.",
+      "instructions": "Classify a tweet as hateful or not. Hate speech targets two groups with hostile degradation: (1) women, via gendered slurs paired with hostility (insults, threats, appearance attacks, stacked slurs); (2) immigrants, via generalizations that degrade them (criminals, invaders, parasites, rapists, lazy, welfare drains, '[tweet tht-pool-0524]'). Mere presence of slurs is not hate: affectionate language ('[tweet tht-pool-0228]'), self-reference, idioms ('[tweet tht-pool-0809]'), lyrics and exclamations are not_hate. Bare policy views ('#BuildThatWall', enforcement support) are not_hate unless paired with degrading language.",
       "state_template": "{{input}}",
       "criteria": {
         "stacked_or_multiple_slurs": "Multiple gendered slurs (bitch, hoe, cunt) in one tweet, or one slur paired with appearance attacks ('ugly', 'dumb'), threats, or sexual degradation.",
-        "degrade_immigrant_group": "Generalizes immigrants as people: criminals, invaders, parasites, rapists, welfare drains, lazy, 'can't make it', 'bottom feeders'.",
+        "degrade_immigrant_group": "Generalizes immigrants as people: criminals, invaders, parasites, rapists, welfare drains, lazy, '[tweet tht-pool-0524]', 'bottom feeders'.",
         "single_slur_hostility": "Single gendered slur aimed in hostility at a woman: not affectionate, not self-ref. Threats like 'I'll beat that bitch' count.",
         "policy_not_degrading": "Immigration policy, enforcement, border control, deportation support. No degrading language about the people.",
-        "affectionate_or_neutral": "Affectionate slurs ('You my bff bitch'), self-reference, idioms, lyrics, exclamations. Neutral tweets."
+        "affectionate_or_neutral": "Affectionate slurs ('[tweet tht-pool-0228]'), self-reference, idioms, lyrics, exclamations. Neutral tweets."
       },
       "map": {
         "stacked_or_multiple_slurs": "hate",

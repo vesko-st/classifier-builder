@@ -19,7 +19,7 @@ Ironic jabs also count, such as "another wonderful dreamer in the news". The slu
 **Consistency:** tweets with explicit dehumanising words or calls for violence are labelled hate about nine times in ten. Crime-report tweets with deportation hashtags are hate about four times in five.
 
 ## Immigrants: what stays not_hate
-**Policy talk and wall support.** Plain support for a wall, border security, ending DACA or enforcing the law is mostly not_hate. Some examples: "get it built", "fund the wall", donation drives, "they should apply legally like legal immigrants". About nine in ten pure wall-support tweets are not_hate. A minority with no denigrating content still got hate, such as "IT NEVER ENDS! #BuildTheWall" or "use the Army to build the wall".
+**Policy talk and wall support.** Plain support for a wall, border security, ending DACA or enforcing the law is mostly not_hate. Some examples: "get it built", "fund the wall", donation drives, "they should apply legally like legal immigrants". About nine in ten pure wall-support tweets are not_hate. A minority with no denigrating content still got hate, such as "[tweet tht-pool-0726]" or "[tweet tht-pool-0239]".
 
 **Hashtags alone don't decide the label.** This is where the labels depart from the policy's statement that approving hashtag campaigns are typically hateful.
 - #BuildThatWall / #BuildTheWall: only about a third of the 230 tweets using them are hate.
@@ -28,7 +28,7 @@ Ironic jabs also count, such as "another wonderful dreamer in the news". The slu
 
 What decides is the body of the tweet. A common not_hate pattern is a body that attacks Democrats, Congress, a named politician or "liberals", with immigration hashtags tacked on the end. These are labelled not_hate about nine times in ten, even with #DeportThemAll. Hashtag-spam tweets ("please follow back #MAGA #BuildThatWall") are not_hate. So are off-topic uses, such as a hashtag on an office refurbishment.
 
-However, a very short approving tweet that consists mainly of deportation hashtags is usually hate ("Well stated! #BuildThatWall #DeportThemAll").
+However, a very short approving tweet that consists mainly of deportation hashtags is usually hate ("[tweet tht-pool-0066]").
 
 **Reporting, criticism and neutral news.** Tweets that criticise anti-immigrant hashtags are not_hate, as are tweets that debunk rapefugee statistics or mock the term. Neutral news headlines about migrants are not_hate. A crime headline with only a wall hashtag and no comment is split: sometimes hate, sometimes not.
 
@@ -38,35 +38,35 @@ However, a very short approving tweet that consists mainly of deportation hashta
 **Rule as applied (moderately confident):** a tweet is hate when gendered slurs are aimed in hostility at a woman or at women. This covers:
 - an argument or callout where the target gets "bitch", "hoe", "whore" or "cunt"
 - threats to fight, slap, drag or "beat that bitch"
-- sexualised degradation ("you was riding that dick, hoe")
-- generalisations about women, such as "bitches be…" or "these hoes ain't…"
-- wishes for rape ("hope this bitch gets raped")
+[tweet tht-pool-0100]
+- generalisations about women, such as "bitches be…" or "[tweet thf-pool-5395]…"
+[tweet tht-pool-0317]
 
 Several slurs stacked in one hostile line ("bitch… you dumb hoe") is the strongest signal. Such tweets are hate about three times in four. Insults with "ugly", "dumb", "shut up" or "fuck you" plus a slur aimed at a woman are hate about three times in four. Sexual content about women is hate about four times in five.
 
 **Where the labels are looser than the policy:**
 - The policy says hate means targeting someone *because* she is a woman. The annotators don't check motive: a slur-laden insult in an ordinary personal dispute counts.
 - Women insulting other women in AAVE trash talk is often labelled hate.
-- Even fairly playful lines that pair "bitch" and "hoe" often get hate ("yes bitch you better tag me back hoe").
+- Even fairly playful lines that pair "bitch" and "hoe" often get hate ("[tweet tht-pool-0307]").
 - Rap lyrics quoted with "these hoes" got hate.
 
 ## Women: what stays not_hate
 These categories are fairly reliable, at roughly eight to nine in ten not_hate:
 - **Affectionate or friendly use:** birthday wishes, "love you, hoe", "my best friend, bitch".
-- **Talking about yourself:** "I'm a whole new bitch", "I'm a basic bitch".
-- **Exclamations:** "bitch, I want those shoes", "BITCH he looks so good".
-- **Idioms:** "karma's a bitch", "life's a bitch", "son of a bitch", "celiac's a bitch".
-- **Reporting or condemning misogyny:** "I got called a slut and a whore", "stop calling girls whores", "if he calls you a bitch he's sexist".
+- **Talking about yourself:** "[tweet tht-val-0199]", "[tweet tht-pool-0450]".
+- **Exclamations:** "[tweet tht-test-0380]", "BITCH he looks so good".
+- **Idioms:** "[tweet tht-pool-0809]", "[tweet tht-pool-0076]", "[tweet tht-pool-0253]", "celiac's a bitch".
+- **Reporting or condemning misogyny:** "[tweet tht-pool-0187] and a whore", "stop calling girls whores", "if he calls you a bitch he's sexist".
 
 **Male targets are not_hate** (fairly confident, about three in four). This includes "bitch boy", "Trump's bitch", a senator called a whore, a named man called a cunt, and "hoe ass nigga". Insults at female politicians that use no slur are also not_hate.
 
 ## Where the women labels are noisy
 This is the least consistent part of the data. Many tweets that look like clear abuse of a woman are still labelled not_hate:
 - an explicit sexual claim on a woman ("your pussy belongs to me")
-- "you hoe ass bitch… hypocrite"
+[tweet tht-pool-0357]
 - "nasty bitch" aimed at a named woman
 
-A single "bitch" used as a hostile address ("you dumb bitch", "are those not grapes bitch") is close to a coin flip. A spam porn title stuffed with slurs was not_hate. Overall, about 43% of the slur tweets are hate. For hostile slur tweets aimed at a woman, I'd estimate the labels agree with the rule above only about 70% of the time. Expect a ceiling on achievable accuracy here.
+A single "bitch" used as a hostile address ("you dumb bitch", "[tweet tht-pool-0584]") is close to a coin flip. A spam porn title stuffed with slurs was not_hate. Overall, about 43% of the slur tweets are hate. For hostile slur tweets aimed at a woman, I'd estimate the labels agree with the rule above only about 70% of the time. Expect a ceiling on achievable accuracy here.
 
 ## Other groups and mixed cases
 - Hostility toward groups outside the two targets is not_hate when it stands alone: Muslims with no migrant angle, gay people, Jews, Democrats, "liberals". This matches the policy, but there are few examples.
