@@ -154,7 +154,7 @@ Jev answers every question while building, at \$0.042 per million input tokens. 
 
 \subsection{Baselines and metrics}
 
-Our baselines are the \textbf{zero-shot} classifier, built from the description and class names alone; the builder's \textbf{first draft}, its first saved snapshot; and RoBERTa-base \citep{liu2019roberta} fine-tuned on the same labels as the all-labels builder, with the epoch chosen on the validation split. On the cross-model tasks we also fine-tune RoBERTa on 50 stratified labels, about what a 100-point builder buys, over three seeds.
+Our baselines are the \textbf{zero-shot} classifier, built from the description and class names alone; the builder's \textbf{first draft}, its first saved snapshot; and RoBERTa-base \citep{liu2019roberta} fine-tuned on the same labels as the all-labels builder, with the epoch chosen on the validation split (Appendix~\ref{app:roberta}). On the cross-model tasks we also fine-tune RoBERTa on 50 stratified labels, about what a 100-point builder buys, over three seeds.
 
 \textbf{Metrics.} We score the final classifier of each run on the test split, with accuracy on the two Banking77 tasks and macro-F1, the average of the per-class F1 scores, on the other four.
 
@@ -383,6 +383,14 @@ An agent can act as System 2 and build its own System 1. Given every label, Clau
 
 \textbf{The harness had a fault.} A crash in the hook that checks each tool call let some calls run unchecked. We audited all of them afterwards and found none that had accessed the labelled data, the task files or other runs (Appendix~\ref{app:harness}).
 
+\section*{Ethical Considerations}
+
+\textbf{Mistakes at scale.} A classifier built from a short interview applies one user's intent to every record, including that user's mistakes and biases. This matters most in tasks such as hate speech, where a wrong decision can silence someone or leave abuse in place. Our classifiers are research artefacts: with every label, Opus's hate speech classifier scores 0.823 macro-F1, which is not enough to moderate content without human review. A definition in plain text at least lets the people affected, or an auditor, read and challenge the rule.
+
+\textbf{Misuse.} Cheap classifiers that need few labels also make it cheaper to monitor or profile people. The persuasion tasks label how one person persuades another, and we use them only to study how classifiers are built.
+
+\textbf{Data.} We collected no new data and recruited no participants. The hate speech corpus contains offensive tweets, and some classifiers quote records from their unlabelled pool as examples. The rules-only constraint avoids such quotes, and we recommend it when records are private or sensitive. Appendix~\ref{app:data} lists the dataset licences.
+
 \bibliography{references}
 
 \appendix
@@ -423,6 +431,33 @@ Splits are stratified, deduplicated and fixed by seed. Banking77 draws the pool 
 With all labels, the Banking77 tasks and deal reached use the full training split (9,792 messages and 4,947 negotiations). The other three tasks use the pool, which is all their labelled data outside the validation and test splits.
 
 We chose the three conversation tasks from an earlier benchmark of Jev of our own. We exclude its fourth task, yes/no answers to Amazon product questions \citep{mcauley2016addressing}, on which Jev scores below the majority class.
+
+\textbf{Licences.} Banking77 is released under CC BY 4.0 and Persuasion for Good under Apache 2.0. HatEval is available from its organisers on request, and its tweets are also subject to Twitter's terms; we use the copy in TweetEval. We found no stated licence for the CraigslistBargain data.
+
+\section{RoBERTa training}
+\label{app:roberta}
+
+We fine-tune RoBERTa-base (about 125 million parameters) with a classification head, using AdamW with weight decay 0.01, batches of 16, gradient clipping at 1.0 and a linear schedule with 10\% warm-up. Table~\ref{tab:roberta} gives the other settings. We did not run a systematic hyperparameter search. On persuasion strategy, a first run with 10 epochs at 2e-5 scored 0.529 and looked undertrained, so we replaced it with the longer run reported here (0.582). We keep the epoch with the best validation score; on deal reached this was the last one, so longer training might help there. Longer inputs are truncated from the left, so a dialogue keeps its final turns.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+Task & Labels & Epochs & Rate & Tokens \\
+\midrule
+Intents, routing & 9,792 & 5 & 2e-5 & 128 \\
+Hate speech & 1,000 & 8 & 2e-5 & 128 \\
+Persuasion & 1,002 & 20 & 3e-5 & 256 \\
+Donation & 500 & 20 & 3e-5 & 512 \\
+Deal reached & 4,947 & 4 & 2e-5 & 512 \\
+\midrule
+Intents, hate speech & 50 & 30 & 3e-5 & 128 \\
+Persuasion & 50 & 30 & 3e-5 & 256 \\
+\bottomrule
+\end{tabularx}
+\caption{RoBERTa settings: training labels, maximum epochs, learning rate and maximum input length.}
+\label{tab:roberta}
+\end{table}
 
 \section{A strategy for revising near the boundary}
 \label{app:boundary}
