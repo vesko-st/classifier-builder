@@ -369,7 +369,7 @@ System 2's job continues after deployment: inputs drift, the user's definition c
 
 \section{Conclusion}
 
-A practical agentic system should not spend a frontier model on every repeated judgement. Our experiments demonstrate that a two-system architecture is a practical alternative, and that modern models can operate it successfully: the agent, as System 2, builds the classifiers that a small model runs as System 1. Given every label, Opus 5.5 matches or beats a fine-tuned RoBERTa on six tasks. Without labels, it recovers much of the user's intent from a short interview. The classifiers are text that user and agent can read and revise, and we estimate that they cost 130--150 times less to run on Jev than on Opus.
+A practical agentic system should not spend a frontier model on every repeated judgement. Our experiments demonstrate that a two-system architecture is practical, and that modern models can operate it successfully: the agent, as System 2, builds the classifiers that a small model runs as System 1. Given every label, Opus 5.5 matches or beats a fine-tuned RoBERTa on six tasks. Without labels, it recovers much of the user's intent from a short interview. The classifiers are text that user and agent can read and revise, and we estimate that they cost 130--150 times less to run on Jev than on Opus.
 
 \section*{Limitations}
 
