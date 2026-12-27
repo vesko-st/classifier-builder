@@ -33,7 +33,7 @@ Human cognition offers a parallel in its two modes of thinking \citep{kahneman20
 
 The recent resurgence of classification models such as Jev \citep{typesafe2026} offers an interesting option for the role of System 1 in an agentic system. We call classifiers built on such models \emph{System 1 primitives}: small, reusable judgements that an agent can build, call and revise. They answer a precisely stated question about an input, a choice among options or a yes/no judgement, with a typed answer and a probability, quickly, cheaply and consistently. Encoding a classifier in natural language rather than in parameters, as traditional classifiers fine-tuned from encoders such as BERT and RoBERTa do \citep{devlin2019bert,liu2019roberta}, is a clear advantage for a system controlled by an agent. Both the agent and the user can interpret the rules of such a \textbf{natural-language (NL) classifier}, build and iterate on it, and the system needs no traditional training loop. Put succinctly: the agent can write a decision policy for a classifier, the user can read it, and a change of policy is an edit to a sentence.
 
-In this paper, we explore whether a highly capable model given an NL classifier as a subroutine can act as System 2: interpret labels and user feedback to build a classifier that performs its repeatable judgements. This translates into three research questions:
+We argue that a practical agentic system needs both: a System 2 that reasons, and a System 1 that it builds for the judgements it makes repeatedly. In this paper, we test whether a highly capable model given an NL classifier as a subroutine can act as System 2: interpret labels and user feedback to build a classifier that performs its repeatable judgements. This translates into three research questions:
 
 \begin{itemize}
 \item \textbf{RQ1:} given training labels, can an agent build NL classifiers as effective as a supervised classifier trained on the same labels?
@@ -41,9 +41,7 @@ In this paper, we explore whether a highly capable model given an NL classifier 
 \item \textbf{RQ3:} which interview strategies are most effective at eliciting that intent, and does the answer depend on the task?
 \end{itemize}
 
-We find that a frontier model can use an NL classifier effectively as a System 1 routine. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. Without labelled data, it can recover much of the user's intent from a short interview: with a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. In our tasks, the best strategy depends on the nature of the task: when the user follows a principle they can state, it is better to ask, and when the task turns on preferences that are easier to show, it is better to label a few uncertain examples. We also find that other available options can play the role of System 1 with little difference in accuracy, at a small fraction of the cost: we estimate that Opus 5.5 would cost 130--150 times as much as Jev to run the same classifiers. The System 2 model matters more: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
-
-We start with a review of related work in Section 2. Section 3 formulates budgeted building with a simulated user, and Section 4 describes the toolkit and builder. Section 5 describes the experiments, Section 6 the results, and Section 7 how deployed classifiers could be monitored and updated. Section 8 concludes, followed by the limitations.
+Our experiments show that the two-system architecture is practical, and that modern models can already operate it. On six classification tasks, a frontier model (Claude Opus 5.5) using Jev matches or beats a fine-tuned RoBERTa when both are given a full labelled set. Without labelled data, it can recover much of the user's intent from a short interview: with a budget equivalent to about 50 labels of a simulated user's time, it beats zero-shot wherever the user has something to teach, and on two tasks beats RoBERTa fine-tuned on twenty times as many labels. In our tasks, the best strategy depends on the nature of the task: when the user follows a principle they can state, it is better to ask, and when the task turns on preferences that are easier to show, it is better to label a few uncertain examples. Other small models can replace Jev with little loss in accuracy, while running the same classifiers on Opus 5.5 would cost an estimated 130--150 times as much. The choice of System 2 model matters more: with the same strategy and budget, Sonnet 5.5 builds worse classifiers than Opus 5.5, and Haiku 4.5 worse than both.
 
 \section{Related Work}
 
@@ -331,7 +329,7 @@ USD, highest & 0.45 & 0.97 & 0.36 & 16.7 \\
 \label{tab:8}
 \end{table}
 
-The budgeted classifiers transfer as well. On average, Luna is never more than 0.003 below Jev on any task, and Perplexity's model is never more than 0.4 points below.
+The budgeted classifiers transfer as well. On average, Luna is never more than 0.003 below Jev on any task, and Perplexity's model is never more than 0.4 points below. The architecture therefore does not depend on one System 1 model: another can take its place without rebuilding the classifiers.
 
 \subsection{Cost}
 
@@ -357,7 +355,7 @@ Deal reached & 29.8 & 0.23 & 131 \\
 \label{tab:s2only}
 \end{table}
 
-With 100 points, building costs \$1--5 and takes 9--16 minutes on average, depending on the builder and strategy (Appendix~\ref{app:costs}). All runs in this paper cost about \$1,680 in API calls.
+With 100 points, building costs \$1--5 and takes 9--16 minutes on average, depending on the builder and strategy (Appendix~\ref{app:costs}). Building is a one-off cost of a few dollars, while the saving recurs with every record.
 
 \section{Discussion: monitoring and updating}
 
@@ -548,7 +546,7 @@ Deal reached, free (macro-F1) & 1 & 0.873 & \textbf{0.880} & 0.873 \\
 \section{Building and other costs}
 \label{app:costs}
 
-Table~\ref{tab:10} gives the cost of building in each setting.
+Table~\ref{tab:10} gives the cost of building in each setting. All runs in this paper cost about \$1,680 in API calls.
 
 \textbf{Estimating Opus's cost.} Table~\ref{tab:s2only} uses one budgeted classifier per task, from the run with the middle validation score under the task's chosen strategy. For Opus, we count input tokens on 50 test records per task and assume 35 output tokens per question; with 20 to 50 output tokens, the ratios range from 127 to 151. For Jev, we measure the cost on the full test set.
 
