@@ -63,7 +63,7 @@ A \textbf{user} needs a task done, such as routing their messages to the right t
 
 \textbf{Building from a user interview.} In the budgeted setting (RQ2 and RQ3), the builder starts with no labels and a budget of the user's time: 100 points in the main experiments, and 50 or 200 in Section 6.4. It can ask the user to \textbf{label} a record from the unlabelled pool for 2 points, or \textbf{ask} a question, priced by the effort of answering: 2 points for a question about a single record or a yes/no fact, 5 for a targeted question about a rule or a group of messages, and 10 for an open-ended question such as ``what are the main confusions?''. Requests that would exceed the budget are refused, and unspent points do not affect the score.
 
-\textbf{The simulated user.} Claude Opus 5.5 \citep{anthropic2026} plays the user. A real user knows what they want from a task, but a written guideline rarely spells it out in full: annotators settle cases it does not cover, and apply it more loosely or strictly than it is written. The simulated user therefore has to infer the full intent from the labels. Before any run, the same model studies each task's labelled pool and writes down what it infers, in a private note of 1,200 to 1,600 words on how the labels apply the guideline. When answering, the user sees the task description, the guideline, the note, any records the question mentions and a fixed sample of 150 labelled pool records; where the note and the guideline differ, it follows the note. It never sees validation or test labels. It prices each question and answers as a busy domain expert would: briefly, and only what is asked. Requests for labels always return the gold labels.
+\textbf{The simulated user.} Claude Opus 5.5 \citep{anthropic2026} plays the user. A real user knows what they want from a task, but a written guideline rarely spells it out in full: annotators settle cases it does not cover, and apply it more loosely or strictly than it is written. The simulated user therefore has to infer the full intent from the labels. Before any run, the same model studies each task's labelled pool and writes down what it infers, in a private note of 1,200 to 1,600 words on how the labels apply the guideline. When answering, the user sees the task description, the guideline, the note, any records the question mentions and a fixed sample of 150 labelled pool records; where the note and the guideline differ, it follows the note. It never sees validation or test labels. It prices each question and answers as a busy domain expert would: briefly, and only what is asked. Requests for labels always return the gold labels. An earlier version lacked the note: its answers about edge cases were often stricter than the labels, and builders that followed them lost accuracy. We therefore reran every run that had asked it a question.
 
 \textbf{Evaluation.} The builder saves a \textbf{snapshot} of its classifier, with its own estimate of the score, after its first draft and after every revision it keeps. After the run we score every snapshot on a sealed \textbf{test} split; the final snapshot defines the run's result. A separate validation split is used to tune the baselines and to choose among strategies (Section 5.3). The builder never sees the labels of either split.
 
@@ -182,7 +182,7 @@ Deal reached (macro-F1) & 4,947 & 0.889 & --- & 0.886 & 0.889 & \textbf{0.896} &
 \label{tab:2}
 \end{table*}
 
-\textbf{Using the labels takes a capable builder.} Sonnet is close to Opus on the three tasks where we compare builders, and ahead on persuasion strategy. Haiku gains nothing: with every label it scores no better than with 100 points, and it never improved on its first draft. Its self-assessment was not the problem, since every builder's final estimate was within 0.035 of its test score.
+\textbf{Using the labels takes a capable builder.} Sonnet is close to Opus on the three tasks where we compare builders, and ahead on persuasion strategy. Haiku gains nothing: with every label it scores about the same or worse than with 100 points, and it never improved on its first draft. Its self-assessment was not the problem, since every builder's final estimate was within 0.035 of its test score.
 
 \textbf{Builders converged on similar designs.} Most took up the skill's two tips. Seven of the nine Opus and Sonnet classifiers use options finer than the classes, such as 13 options for the two hate speech classes, and eight of all twelve are ensembles. A strategy that tests each revision more strictly made no difference on average (Appendix~\ref{app:boundary}).
 
@@ -371,7 +371,7 @@ A practical agentic system should not spend a frontier model on every repeated j
 
 \section*{Limitations}
 
-\textbf{The user is simulated.} Every answer comes from Claude Opus 5.5 holding the guideline, a note on how the labels apply it and a labelled sample. What the user knows matters: with an earlier version that lacked the note, answers about edge cases were often stricter than the labels, and builders that followed them lost accuracy. We therefore reran every run that had asked a question. A real user answers less consistently, may not know how their own labels apply the policy, and does not price questions by a fixed rubric. The simulated user is from the same model family as the builders, which may make its answers easier for them to use. We did not run a study with people.
+\textbf{The user is simulated.} Every answer comes from Claude Opus 5.5 holding the guideline, a note on how the labels apply it and a labelled sample. A real user answers less consistently, may not know how their own labels apply the policy, and does not price questions by a fixed rubric. The simulated user is from the same model family as the builders, which may make its answers easier for them to use. We did not run a study with people.
 
 \textbf{The kinds of task are our interpretation.} We named the four kinds of task after seeing the results, and principles and preferences are each represented by one task. The link between kind of task and best strategy needs testing on more tasks.
 
@@ -501,7 +501,7 @@ Banking77 routing & Uncertainty & 87.7 & 87.4 & 0 / 32--44 \\
 Donation outcome & Uncertainty & 0.731 & 0.725 & 0 / 4--22 \\
 \bottomrule
 \end{tabularx}
-\caption{the rules-only constraint against the same strategy without it, Opus builders, 100 points, one rules-only run per cell against the mean and range of the three unconstrained runs of Table~\ref{tab:6}. Records copied are pool records sharing a six-word run with the final definition. Five further matched runs, with strategies that ask questions, used the earlier simulated user and are omitted.}
+\caption{the rules-only constraint against the same strategy without it, Opus builders, 100 points, one rules-only run per cell against the mean of the three unconstrained runs of Table~\ref{tab:6}. Records copied are pool records sharing a six-word run with the final definition. Five further matched runs, with strategies that ask questions, used the earlier simulated user and are omitted.}
 \label{tab:7}
 \end{table*}
 
